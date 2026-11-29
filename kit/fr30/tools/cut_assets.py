@@ -16,12 +16,44 @@ from PIL import Image
 from scipy import ndimage as ndi
 
 ap = argparse.ArgumentParser()
-ap.add_argument('--grocery', required=True)
-ap.add_argument('--ma-page', required=True)
+ap.add_argument('--grocery')
+ap.add_argument('--ma-page')
+ap.add_argument('--clothes', help='21_Clothing_Store.png: adds group c (Mon style); with --merge only this group is (re)written')
+ap.add_argument('--merge', action='store_true')
 ap.add_argument('--out', default=str(pathlib.Path(__file__).parent.parent / 'assets-private' / 'assets.json'))
 ap.add_argument('--preview')
 a = ap.parse_args()
 
+def b64(im):
+    buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
+    return base64.b64encode(buf.getvalue()).decode()
+
+def trim(im):
+    bb = im.getbbox()
+    return im.crop(bb) if bb else im
+
+def cut_clothes(path):
+    sh = Image.open(path).convert('RGBA')
+    al = np.array(sh)[:, :, 3] > 0
+    lb, _ = ndi.label(ndi.binary_dilation(al, structure=np.ones((3, 3))))
+    cs = []
+    for i, sl in enumerate(ndi.find_objects(lb), 1):
+        if ((lb[sl] == i) & al[sl]).sum() >= 60:
+            cs.append((sl[0].start, sl[1].start, sl[0].stop, sl[1].stop))
+    cs.sort(key=lambda c: (c[0] // 24, c[1]))
+    def cc(i):
+        y0, x0, y1, x1 = cs[i]; return (x0, y0, x1, y1)
+    C = {'rack_color': cc(39), 'rack_red': cc(45), 'rack_blue': cc(30), 'rack_dark': cc(73), 'rack_white': cc(74),
+         'coat_a': cc(101), 'coat_b': cc(102), 'coat_c': cc(108), 'coat_d': cc(112),
+         'mann_a': cc(8), 'mann_b': cc(9), 'mann_c': cc(10), 'mann_d': cc(12), 'stand_a': cc(113), 'stand_b': cc(114), 'stand_c': cc(116),
+         'table': cc(62), 'shelf_fold': cc(99), 'fold_a': cc(104), 'fold_b': cc(106), 'fold_c': cc(107),
+         'shoe_a': cc(18), 'shoe_b': cc(19), 'shoe_c': cc(23), 'cubicle': cc(47), 'shelf_hats': cc(54), 'bust_a': cc(85), 'bust_b': cc(87), 'bust_c': cc(88),
+         'mirror_gold': (49, 296, 79, 317), 'mirror_silver': (81, 296, 110, 317), 'mirror_oval': (145, 425, 158, 453), 'mirror_oval2': (146, 472, 158, 492)}
+    return {k: b64(trim(sh.crop(v))) for k, v in C.items()}
+
+if a.merge and a.clothes:
+    outp = pathlib.Path(a.out); d = json.loads(outp.read_text()); d['c'] = cut_clothes(a.clothes)
+    outp.write_text(json.dumps(d, separators=(',', ':'))); print('merged group c:', len(d['c']), 'crops'); raise SystemExit
 sheet = Image.open(a.grocery).convert('RGBA')
 alpha = np.array(sheet)[:, :, 3] > 0
 lab, _ = ndi.label(ndi.binary_dilation(alpha, structure=np.ones((3, 3))))
@@ -55,14 +87,6 @@ CROPS = {
     'bread_g': (80, 465, 96, 479), 'bread_h': (96, 465, 112, 479),
 }
 
-def trim(im):
-    bb = im.getbbox()
-    return im.crop(bb) if bb else im
-
-def b64(im):
-    buf = io.BytesIO(); im.save(buf, 'PNG', optimize=True)
-    return base64.b64encode(buf.getvalue()).decode()
-
 out = {'g': {}}
 for name, spec in CROPS.items():
     box = comp(spec) if isinstance(spec, int) else spec
@@ -76,6 +100,7 @@ for k in 'pktl':
 m = re.search(r"@font-face\{font-family:Pix;font-weight:400;src:url\(data:font/woff2;base64,([A-Za-z0-9+/=]+)\)", page)
 out['font'] = m.group(1)
 
+if a.clothes: out['c'] = cut_clothes(a.clothes)
 pathlib.Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 pathlib.Path(a.out).write_text(json.dumps(out, separators=(',', ':')))
 print('wrote', a.out, len(json.dumps(out)) // 1024, 'KB;', len(out['g']), 'grocery crops')

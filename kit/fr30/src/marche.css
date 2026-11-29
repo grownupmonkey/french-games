@@ -22,7 +22,7 @@ button:disabled{opacity:.45;cursor:default}
 
 #hud{position:absolute;left:24px;bottom:20px;display:flex;gap:14px}
 #hud.top{left:auto;right:24px;top:84px;bottom:auto}
-.hint.top{bottom:auto;top:84px}
+.hint.top{bottom:auto;top:150px}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(31,42,68,.92);color:#fbf3e4;border:3px solid var(--gold);border-radius:30px;padding:8px 24px;font-size:26px;pointer-events:none;white-space:nowrap}
 .wsign{position:absolute;transform:translateX(-50%);color:#fff7e4;border:3px solid var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);padding:2px 16px 4px;font-size:27px;white-space:nowrap;pointer-events:none;border-radius:4px}
 .wsign.small{font-size:22px;padding:0 12px 2px}

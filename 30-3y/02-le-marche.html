@@ -27,7 +27,7 @@ button:disabled{opacity:.45;cursor:default}
 
 #hud{position:absolute;left:24px;bottom:20px;display:flex;gap:14px}
 #hud.top{left:auto;right:24px;top:84px;bottom:auto}
-.hint.top{bottom:auto;top:84px}
+.hint.top{bottom:auto;top:150px}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(31,42,68,.92);color:#fbf3e4;border:3px solid var(--gold);border-radius:30px;padding:8px 24px;font-size:26px;pointer-events:none;white-space:nowrap}
 .wsign{position:absolute;transform:translateX(-50%);color:#fff7e4;border:3px solid var(--ink);box-shadow:0 4px 0 rgba(0,0,0,.35);padding:2px 16px 4px;font-size:27px;white-space:nowrap;pointer-events:none;border-radius:4px}
 .wsign.small{font-size:22px;padding:0 12px 2px}
@@ -494,7 +494,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- images (all sprites are embedded in the page) ---------- */
 const IM={};
 function loadAll(){const jobs=[];
-  for(const grp of ['g','p','k','t','l'])for(const k in ASSETS[grp])jobs.push(new Promise(r=>{const i=new Image();i.onload=()=>r();i.onerror=()=>r();i.src='data:image/png;base64,'+ASSETS[grp][k];IM[grp+'_'+k]=i;}));
+  for(const grp of Object.keys(ASSETS))for(const k in ASSETS[grp])jobs.push(new Promise(r=>{const i=new Image();i.onload=()=>r();i.onerror=()=>r();i.src='data:image/png;base64,'+ASSETS[grp][k];IM[grp+'_'+k]=i;}));
   return Promise.all(jobs);}
 const drawIm=(k,x,y,s=1,flip=false,a=1)=>{const i=IM[k];if(!i||!i.width)return;ctx.save();if(a!==1)ctx.globalAlpha=a;
   if(flip){ctx.translate(Math.round(x)+i.width*s,0);ctx.scale(-1,1);ctx.drawImage(i,0,Math.round(y),i.width*s,i.height*s);}else ctx.drawImage(i,Math.round(x),Math.round(y),i.width*s,i.height*s);ctx.restore();};
