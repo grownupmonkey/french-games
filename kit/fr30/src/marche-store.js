@@ -34,14 +34,14 @@ function wShadow(g,cx,cy,rx,ry){g.save();g.fillStyle='rgba(40,25,12,.26)';g.begi
 function drawLegumesWorld(g){
   wShadow(g,70,BASE+1,60,3);
   const crates=[['crate_brown1',10],['crate_green2',26],['crate_teal',58],['crate_brown2',74],['crate_green2',90],['crate_teal',122]];
-  const piles=[['pile_grape',9,47],['pile_red',33,42],['pile_lemon',58,47],['pile_yellow',75,46],['pile_lime',93,43],['pile_pink',109,45],['pile_cherry',121,48]];
+  const piles=[['pile_grape',10,54],['pile_red',26,53],['pile_lemon',58,52],['pile_yellow',74,49],['pile_lime',90,48],['pile_pink',104,56],['pile_cherry',123,51]];
   crates.forEach(([k,x],n)=>{const i=IM['g_'+k];if(i)gP(g,k,x,BASE-i.height+1,'bac'+(n+1));});
   piles.forEach(([k,x,y],n)=>gP(g,k,x,y,'fruits'+(n+1)+'.'+k.replace('pile_','')));
 }
 function drawBoulangeWorld(g){
   wShadow(g,187,BASE+1,46,3);
   gP(g,'bakery_counter',151,BASE-40+1,'boulangerie.comptoir');
-  [['bread_a',160],['bread_b',176],['bread_c',192],['bread_e',208]].forEach(([k,x])=>gP(g,k,x,BASE-34,'boulangerie.'+k));
+  [['bread_a',160],['bread_b',176],['bread_c',192],['bread_e',206]].forEach(([k,x])=>gP(g,k,x,BASE-34,'boulangerie.'+k));
 }
 function frameBox(g,x,y,w,h,body,glass){
   g.fillStyle='#8e96ad';g.fillRect(x,y,w,h);g.fillStyle='#c7cde0';g.fillRect(x+1,y+1,w-2,h-2);g.fillStyle='#6c7590';g.fillRect(x+1,y+h-3,w-2,3);
@@ -67,9 +67,9 @@ function drawEpicerieWorld(g){
 }
 /* things that stand in front of the wall and must be depth-sorted with people */
 const PROPS=[
-  {k:'island',ax:244,ay:170,base:176,draw(){wS(244,176,28,4);drawIm('g_bench',222,154);drawIm('g_flowers',228,134);drawIm('g_plants_row',233,140);}},
+  {k:'island',ax:244,ay:170,base:176,draw(){wS(244,176,28,4);gP(ctx,'bench',222,154,'ilot.banc');gP(ctx,'flowers',228,137,'ilot.fleurs');gP(ctx,'plants_row',233,150,'ilot.plantes');}},
   {k:'cart1',ax:176,ay:222,base:228,draw(){wS(176,229,9,2);drawIm('g_cart_blue',167,203);}},
-  {k:'cart2',ax:198,ay:228,base:234,draw(){wS(198,235,9,2);drawIm('g_cart_red',189,209);}},
+  {k:'cart2',ax:198,ay:222,base:228,draw(){wS(198,229,9,2);drawIm('g_cart_red',189,203);}},
   {k:'plantL',ax:133,ay:96,base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
   {k:'plantR',ax:234,ay:96,base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
   {k:'counter',ax:440,ay:215,base:222,draw(){wS(424,223,36,3);drawIm('g_counter_white',392,198);drawIm('g_counter_white',424,198);drawIm('g_register',436,181);}}
