@@ -583,17 +583,18 @@ function plRefresh(){if(!plPanel)return;const seen=plSeen();
   const mv=Object.keys(PLO).filter(n=>PLO[n][0]||PLO[n][1]);
   plPanel.querySelector('#plList').innerHTML=seen.map(n=>{const p=PLREG[n];return`<div class="plr${n===PLSEL?' sel':''}${PLO[n]&&(PLO[n][0]||PLO[n][1])?' mv':''}" data-n="${n}"><b>${n}</b><span>${Math.round(p.x)}, ${Math.round(p.y)}</span></div>`;}).join('')||'<i>Rien à placer ici.</i>';
   plPanel.querySelector('#plCount').textContent=mv.length?mv.length+' déplacé'+(mv.length>1?'s':''):'rien déplacé';}
-function plText(){const lines=[];for(const n of Object.keys(PLO)){const o=PLO[n];if(!(o[0]||o[1]))continue;const p=PLREG[n];const nx=p?Math.round(p.x):'?',ny=p?Math.round(p.y):'?';lines.push(n+' = '+nx+', '+ny+(p?'   (avant: '+p.dx+', '+p.dy+')':'   (décalage '+o[0]+', '+o[1]+')'));}
+function plText(){const lines=[];for(const n of Object.keys(PLO)){const o=PLO[n];if(!(o[0]||o[1]))continue;const p=PLREG[n];const nx=p?Math.round(p.x):'?',ny=p?Math.round(p.y):'?';lines.push(n+' = '+nx+', '+ny+(p?'   (avant: '+Math.round(p.dx)+', '+Math.round(p.dy)+')':'   (décalage '+o[0]+', '+o[1]+')'));}
   return lines.length?'Placement — '+GAME_ID+'\n'+lines.join('\n'):'Aucun changement.';}
 function plToggle(on){PLACTIVE=on;if(on&&!plPanel){
-  const st=document.createElement('style');st.textContent='#plPanel{position:fixed;left:10px;top:10px;z-index:99999;width:280px;max-height:80vh;overflow:auto;background:rgba(20,28,48,.94);color:#fbf3e4;border:2px solid #ff4fa3;border-radius:10px;padding:10px;font:13px system-ui,sans-serif}#plPanel h4{margin:0 0 4px;font-size:14px;color:#ff9ccb}#plPanel p{margin:2px 0 6px;opacity:.85}#plPanel .plr{display:flex;justify-content:space-between;gap:6px;padding:3px 6px;border-radius:6px;cursor:pointer}#plPanel .plr.sel{background:#ff4fa3;color:#1f2a44}#plPanel .plr.mv b{color:#ffd24a}#plPanel .plr.sel.mv b{color:#1f2a44}#plPanel button{margin:6px 6px 0 0;padding:5px 10px;border-radius:999px;border:0;background:#f2c14e;color:#1f2a44;font-weight:700;cursor:pointer}#plPanel button.alt{background:transparent;color:#fbf3e4;border:1px solid #fbf3e4}';
+  const st=document.createElement('style');st.textContent='#plPanel{position:fixed;right:10px;top:10px;z-index:99999;width:280px;max-height:80vh;overflow:auto;background:rgba(20,28,48,.94);color:#fbf3e4;border:2px solid #ff4fa3;border-radius:10px;padding:10px;font:13px system-ui,sans-serif}#plPanel h4{margin:0 0 4px;font-size:14px;color:#ff9ccb}#plPanel p{margin:2px 0 6px;opacity:.85}#plPanel .plr{display:flex;justify-content:space-between;gap:6px;padding:3px 6px;border-radius:6px;cursor:pointer}#plPanel .plr.sel{background:#ff4fa3;color:#1f2a44}#plPanel .plr.mv b{color:#ffd24a}#plPanel .plr.sel.mv b{color:#1f2a44}#plPanel button{margin:6px 6px 0 0;padding:5px 10px;border-radius:999px;border:0;background:#f2c14e;color:#1f2a44;font-weight:700;cursor:pointer}#plPanel button.alt{background:transparent;color:#fbf3e4;border:1px solid #fbf3e4}';
   document.head.appendChild(st);
   plPanel=document.createElement('div');plPanel.id='plPanel';
-  plPanel.innerHTML='<h4>Mode placement <span id="plCount" style="font-weight:400;opacity:.8"></span></h4><p>Glisse un point rose. Flèches = 1 px (Maj = 5). P pour fermer.</p><div id="plList"></div><button id="plCopy">Copier</button><button id="plReset" class="alt">Réinitialiser</button><button id="plClose" class="alt">Fermer</button>';
+  plPanel.innerHTML='<h4>Mode placement <span id="plCount" style="font-weight:400;opacity:.8"></span></h4><p>Glisse un point rose. Flèches = 1 px (Maj = 5). P pour fermer.</p><div id="plList"></div><button id="plCopy">Copier</button><button id="plReset" class="alt">Réinitialiser</button><button id="plSide" class="alt">Côté ⇄</button><button id="plClose" class="alt">Fermer</button>';
   document.body.appendChild(plPanel);
   plPanel.addEventListener('click',e=>{const r=e.target.closest('.plr');if(r){PLSEL=r.dataset.n;plRefresh();}});
   plPanel.querySelector('#plCopy').onclick=()=>{const t=plText();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{plPanel.querySelector('#plCopy').textContent='Copié ✓';},()=>{prompt('Copie ce texte :',t);});setTimeout(()=>{const b=plPanel.querySelector('#plCopy');if(b)b.textContent='Copier';},1500);};
   plPanel.querySelector('#plReset').onclick=()=>{PLO={};plSave();plRefresh();};
+  plPanel.querySelector('#plSide').onclick=()=>{const l=plPanel.style.left==='10px';plPanel.style.left=l?'auto':'10px';plPanel.style.right=l?'10px':'auto';};
   plPanel.querySelector('#plClose').onclick=()=>plToggle(false);
   setInterval(()=>{if(PLACTIVE)plRefresh();},400);}
   if(plPanel)plPanel.style.display=on?'':'none';if(on)plRefresh();}
@@ -618,6 +619,8 @@ function cartAdd(id,d){const n=Math.max(0,(G.cart[id]||0)+d);if(n)G.cart[id]=n;e
 /* ---------- the store room ---------- */
 const WALL_B=64,BASE=84;                                  /* wall meets floor at y 64; furniture against the wall stands on y 84 */
 const gI=(g,k,x,y)=>{const i=IM['g_'+k];if(i&&i.width)g.drawImage(i,Math.round(x),Math.round(y));};
+/* gP: like gI, but the piece can be moved in placement mode (nm = its name). Anchor = bottom centre. */
+const gP=(g,k,x,y,nm,img)=>{const i=img||IM['g_'+k];if(!i||!i.width)return;const[px,py]=place('marché.'+nm,x+i.width/2,y+i.height,i.height);g.drawImage(i,Math.round(px-i.width/2),Math.round(py-i.height));};
 const ZONES={legumes:[8,132],boulange:[138,236],laitier:[242,334],epicerie:[340,468]};
 let STOREBG=null,STOREL=null;
 function buildStoreBG(){
@@ -635,42 +638,43 @@ function buildStoreBG(){
   const fg=g.createLinearGradient(0,66,0,100);fg.addColorStop(0,'rgba(60,40,20,.22)');fg.addColorStop(1,'rgba(60,40,20,0)');g.fillStyle=fg;g.fillRect(0,66,W,34);
   /* doormat */
   g.fillStyle='#7a4a3a';g.fillRect(70,252,64,14);g.fillStyle='#a8644a';g.fillRect(71,253,62,12);g.fillStyle='#e8c8a0';for(let x=74;x<130;x+=6)g.fillRect(x,257,3,3);
-  drawLegumesWorld(g);drawBoulangeWorld(g);drawLaitierWorld(g);drawEpicerieWorld(g);
   return c;
 }
+/* the four stands are drawn live (not baked) so their pieces can be moved in placement mode */
+function bgDraw(){ctx.drawImage(STOREBG,0,0);drawLegumesWorld(ctx);drawBoulangeWorld(ctx);drawLaitierWorld(ctx);drawEpicerieWorld(ctx);}
 function wShadow(g,cx,cy,rx,ry){g.save();g.fillStyle='rgba(40,25,12,.26)';g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill();g.restore();}
 function drawLegumesWorld(g){
   wShadow(g,70,BASE+1,60,3);
   const crates=[['crate_brown1',10],['crate_green2',26],['crate_teal',58],['crate_brown2',74],['crate_green2',90],['crate_teal',122]];
   const piles=[['pile_grape',9,47],['pile_red',33,42],['pile_lemon',58,47],['pile_yellow',75,46],['pile_lime',93,43],['pile_pink',109,45],['pile_cherry',121,48]];
-  for(const[k,x]of crates){const i=IM['g_'+k];if(i)gI(g,k,x,BASE-i.height+1);}
-  for(const[k,x,y]of piles)gI(g,k,x,y);
+  crates.forEach(([k,x],n)=>{const i=IM['g_'+k];if(i)gP(g,k,x,BASE-i.height+1,'bac'+(n+1));});
+  piles.forEach(([k,x,y],n)=>gP(g,k,x,y,'fruits'+(n+1)+'.'+k.replace('pile_','')));
 }
 function drawBoulangeWorld(g){
   wShadow(g,187,BASE+1,46,3);
-  gI(g,'bakery_counter',151,BASE-40+1);
-  [['bread_a',160],['bread_b',176],['bread_c',192],['bread_e',208]].forEach(([k,x])=>gI(g,k,x,BASE-34));
+  gP(g,'bakery_counter',151,BASE-40+1,'boulangerie.comptoir');
+  [['bread_a',160],['bread_b',176],['bread_c',192],['bread_e',208]].forEach(([k,x])=>gP(g,k,x,BASE-34,'boulangerie.'+k));
 }
 function frameBox(g,x,y,w,h,body,glass){
   g.fillStyle='#8e96ad';g.fillRect(x,y,w,h);g.fillStyle='#c7cde0';g.fillRect(x+1,y+1,w-2,h-2);g.fillStyle='#6c7590';g.fillRect(x+1,y+h-3,w-2,3);
   g.fillStyle=glass;g.fillRect(x+4,y+4,w-8,h-9);
 }
 function drawLaitierWorld(g){
-  const x=246,y=20,w=84,h=66;wShadow(g,x+w/2,y+h+1,w/2+2,3);
+  const w=84,h=66,[fpx,fpy]=place('marché.frigo.cadre',246+w/2,20+h,h),x=Math.round(fpx-w/2),y=Math.round(fpy-h);wShadow(g,x+w/2,y+h+1,w/2+2,3);
   frameBox(g,x,y,w,h,'#c7cde0','#d8eef6');
   const grad=g.createLinearGradient(x,y,x,y+h);grad.addColorStop(0,'rgba(255,255,255,.35)');grad.addColorStop(1,'rgba(150,200,230,.15)');g.fillStyle=grad;g.fillRect(x+4,y+4,w-8,h-9);
   const rows=[['lait1','lait2','laitsl','creme'],['oeuf12','oeuf6','parm100','ched200'],['mozza250','beurre','yogourt','parmbl']];
-  rows.forEach((row,r)=>{const by=y+4+(r+1)*19+r*0;row.forEach((id,i)=>{g.drawImage(SPR(id),x+6+i*19,by-19);});g.fillStyle='#9fc4d4';g.fillRect(x+4,by,w-8,2);g.fillStyle='#e9f6fb';g.fillRect(x+4,by,w-8,1);});
+  rows.forEach((row,r)=>{const by=y+4+(r+1)*19+r*0;row.forEach((id,i)=>{gP(g,null,x+6+i*19,by-19,'frigo.'+id,SPR(id));});g.fillStyle='#9fc4d4';g.fillRect(x+4,by,w-8,2);g.fillStyle='#e9f6fb';g.fillRect(x+4,by,w-8,1);});
   g.fillStyle='rgba(255,255,255,.22)';for(let k=0;k<3;k++){g.beginPath();g.moveTo(x+10+k*26,y+4);g.lineTo(x+18+k*26,y+4);g.lineTo(x+8+k*26,y+h-6);g.lineTo(x+k*26,y+h-6);g.fill();}
   g.fillStyle='#6c7590';g.fillRect(x+w/2-1,y+4,2,h-9);g.fillStyle='#fffaf0';g.fillRect(x+w/2-5,y+h/2-6,1,10);g.fillRect(x+w/2+4,y+h/2-6,1,10);
   g.fillStyle='#3a86d4';g.fillRect(x+w/2-12,y+1,24,3);
 }
 function drawEpicerieWorld(g){
-  const x=346,y=22,w=118,h=64;wShadow(g,x+w/2,y+h+1,w/2+2,3);
+  const w=118,h=64,[epx,epy]=place('marché.etagere.cadre',346+w/2,22+h,h),x=Math.round(epx-w/2),y=Math.round(epy-h);wShadow(g,x+w/2,y+h+1,w/2+2,3);
   g.fillStyle='#7a4a22';g.fillRect(x,y,w,h);g.fillStyle='#a8743a';g.fillRect(x+2,y+2,w-4,h-3);g.fillStyle='#f1e6cc';g.fillRect(x+4,y+4,w-8,h-8);
   for(let yy=y+6;yy<y+h-4;yy+=4)for(let xx=x+6;xx<x+w-6;xx+=4){g.fillStyle='rgba(120,90,50,.18)';g.fillRect(xx,yy,1,1);}
   const rows=[['spag500','spag1k','fusilli','tomcon','sauce'],['huileo','huilec','vinaigre','boulleg','boulpou'],['boulleg5','farine','sel','riz']];
-  rows.forEach((row,r)=>{const by=y+4+(r+1)*19+2*r-1;row.forEach((id,i)=>g.drawImage(SPR(id),x+8+i*21+(row.length<5?10:0),by-19));
+  rows.forEach((row,r)=>{const by=y+4+(r+1)*19+2*r-1;row.forEach((id,i)=>gP(g,null,x+8+i*21+(row.length<5?10:0),by-19,'etagere.'+id,SPR(id)));
     g.fillStyle='#8a5a2a';g.fillRect(x+4,by,w-8,3);g.fillStyle='#c08a4e';g.fillRect(x+4,by,w-8,1);g.fillStyle='rgba(40,25,12,.25)';g.fillRect(x+4,by+3,w-8,1);});
 }
 /* things that stand in front of the wall and must be depth-sorted with people */
@@ -722,7 +726,7 @@ function moveMe(vx,vy,dt){const sp=70,n=Math.hypot(vx,vy)||1;let nx=me.x+vx/n*sp
   if(!blocked(nx,me.y))me.x=nx;else if(me.tx!=null)me.tx=null;if(!blocked(me.x,ny))me.y=ny;else if(me.tx!=null)me.tx=null;
   me.anim='walk';me.dir=Math.abs(vx)>Math.abs(vy)?(vx>0?0:2):(vy>0?3:1);}
 function drawStore(){
-  ctx.drawImage(STOREBG,0,0);
+  bgDraw();
   /* string lights */
   for(let x=10;x<W;x+=22){const y=4+Math.round(Math.sin(x*.07)*2+2);ctx.fillStyle='#4a3a2a';ctx.fillRect(x,y,1,2);ctx.fillStyle=(Math.floor(T*1.4+x*.03)%2)?'#ffe9a8':'#ffd77a';ctx.fillRect(x-1,y+2,3,3);}
   if(hover&&HOT[hover]&&hover!=='caisse'){const r=HOT[hover].r;ctx.save();ctx.strokeStyle='rgba(255,236,160,'+(.65+.25*Math.sin(T*6))+')';ctx.lineWidth=1;ctx.strokeRect(r[0]+.5,r[1]+.5,r[2]-r[0],r[3]-r[1]);ctx.fillStyle='rgba(255,236,160,.10)';ctx.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.restore();}
@@ -1055,7 +1059,7 @@ function newGame(){G.recipe=pickRecipe();LS.set(SAVE+'.last',G.recipe.id);G.cart
 /* ---------- title ---------- */
 function startTitle(){
   mode='title';clearUI();if(!STOREBG){STOREBG=buildStoreBG();STOREL=lightLayer('rgb(250,242,230)',[[70,46,90,'255,236,190',.30],[187,40,70,'255,224,170',.34],[288,40,70,'200,230,255',.25],[404,44,86,'255,230,180',.30]]);}
-  onFrame=()=>{ctx.drawImage(STOREBG,0,0);const list=PROPS.map(p=>({y:p.base,f:()=>p.draw()}));list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
+  onFrame=()=>{bgDraw();const list=PROPS.map(p=>({y:p.base,f:()=>p.draw()}));list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
     shadow(300,206,6,2,.3);spr(AV.me||(AV.me=compose(look)),'walk',3,Math.floor(T*8),300+Math.sin(T*.8)*0,206);applyLight(STOREL,.5,'30,18,10');ctx.fillStyle='rgba(20,12,30,.45)';ctx.fillRect(0,0,W,H);};
   const have=!!savedLook()&&!!look.name,best=LS.get(SAVE+'.best',0);
   el(`<div class="title"><div class="tlogo">Le marché</div><div class="tsub">La colocation · jeu 2</div><p class="tp">Ce soir, c’est ton tour de faire le souper. Lis bien les étiquettes !</p>
@@ -1066,7 +1070,7 @@ function startTitle(){
 
 /* ---------- avatar creator (same parts as Ma semaine; the avatar is shared between the 30-3Y games) ---------- */
 let crDir=3;
-function startCreator(){mode='creator';clearUI();onFrame=()=>{ctx.drawImage(STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.7)';ctx.fillRect(0,0,W,H);};buildCreator();}
+function startCreator(){mode='creator';clearUI();onFrame=()=>{bgDraw();ctx.fillStyle='rgba(20,12,30,.7)';ctx.fillRect(0,0,W,H);};buildCreator();}
 function prevCanvas(l,dir){const c=document.createElement('canvas');c.width=16;c.height=32;c.className='pv';const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(compose(l),dir*6*16,0,16,32,0,0,16,32);return c;}
 function buildCreator(){closePanel('creator');
   const cl=()=>JSON.parse(JSON.stringify(look)),R=n=>Array.from({length:n},(_,k)=>k+1);
@@ -1089,7 +1093,7 @@ function buildCreator(){closePanel('creator');
 
 /* ---------- intro: Inès gives you the list ---------- */
 function startIntro(){
-  newGame();mode='intro';clearUI();onFrame=()=>{ctx.drawImage(STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.6)';ctx.fillRect(0,0,W,H);};
+  newGame();mode='intro';clearUI();onFrame=()=>{bgDraw();ctx.fillStyle='rgba(20,12,30,.6)';ctx.fillRect(0,0,W,H);};
   const R=G.recipe;
   const e=el(`<div class="intro"><div class="ines"><canvas id="inCv" width="16" height="32"></canvas></div><div class="ibox"><b>Inès</b><p>Salut ${esc(look.name||'')} ! ${esc(R.intro)}</p><p>Voici la liste pour : <em>${esc(R.nom)}</em>.</p><p class="small">Ça fait ${R.serves} personnes. Lis bien les étiquettes : le format, les ingrédients, ce qui est écrit en petit.</p><button class="btn" id="inGo">Aller au marché →</button></div></div>`);
   const g=$('#inCv').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(AV.ines,3*6*16,0,16,32,0,0,16,32);
@@ -1098,7 +1102,7 @@ function startIntro(){
 
 /* ---------- reflection (English is fine here) ---------- */
 function startReflect(){
-  mode='reflect';clearUI();onFrame=()=>{ctx.drawImage(DBG||STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.78)';ctx.fillRect(0,0,W,H);};
+  mode='reflect';clearUI();onFrame=()=>{if(DBG)ctx.drawImage(DBG,0,0);else bgDraw();ctx.fillStyle='rgba(20,12,30,.78)';ctx.fillRect(0,0,W,H);};
   const labels=['The ingredients','The size or weight','The price per 100 g','The best-before date','The tags (végétarien, sans lactose…)'];
   const words=['une douzaine','une demi-douzaine','un demi-litre','un quart de litre','un demi-kilo','une cuillère à soupe'];
   const chips=a=>a.map(x=>`<button class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('');
@@ -1115,7 +1119,7 @@ function startReflect(){
 const scoreNow=()=>Math.max(40,100-Math.min(40,10*G.lineErr)-Math.min(20,4*G.cookErr));
 function startBilan(){
   mode='bilan';clearUI();const score=scoreNow(),stars=score>=90?3:score>=75?2:1,best=Math.max(LS.get(SAVE+'.best',0),score);LS.set(SAVE+'.best',best);
-  onFrame=()=>{ctx.drawImage(DBG||STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.72)';ctx.fillRect(0,0,W,H);};
+  onFrame=()=>{if(DBG)ctx.drawImage(DBG,0,0);else bgDraw();ctx.fillStyle='rgba(20,12,30,.72)';ctx.fillRect(0,0,W,H);};
   try{if(window.GVJetons&&!startBilan.paid){startBilan.paid=1;GVJetons.award(GAME_ID,score/100);}}catch(e){}
   const msg=score>=90?'Un souper parfait : liste, étiquettes et quantités, tout y est.':score>=75?'Très bon souper ! Quelques détails à revoir dans les étiquettes ou les quantités.':'Le souper est servi. La prochaine fois, relis la liste et les étiquettes avec plus de calme.';
   el(`<div class="bilan"><h2>Bilan du souper</h2><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div><div class="bscore">${score} <small>/ 100</small></div><p>${msg}</p>

@@ -5,7 +5,7 @@ function newGame(){G.recipe=pickRecipe();LS.set(SAVE+'.last',G.recipe.id);G.cart
 /* ---------- title ---------- */
 function startTitle(){
   mode='title';clearUI();if(!STOREBG){STOREBG=buildStoreBG();STOREL=lightLayer('rgb(250,242,230)',[[70,46,90,'255,236,190',.30],[187,40,70,'255,224,170',.34],[288,40,70,'200,230,255',.25],[404,44,86,'255,230,180',.30]]);}
-  onFrame=()=>{ctx.drawImage(STOREBG,0,0);const list=PROPS.map(p=>({y:p.base,f:()=>p.draw()}));list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
+  onFrame=()=>{bgDraw();const list=PROPS.map(p=>({y:p.base,f:()=>p.draw()}));list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
     shadow(300,206,6,2,.3);spr(AV.me||(AV.me=compose(look)),'walk',3,Math.floor(T*8),300+Math.sin(T*.8)*0,206);applyLight(STOREL,.5,'30,18,10');ctx.fillStyle='rgba(20,12,30,.45)';ctx.fillRect(0,0,W,H);};
   const have=!!savedLook()&&!!look.name,best=LS.get(SAVE+'.best',0);
   el(`<div class="title"><div class="tlogo">Le marché</div><div class="tsub">La colocation · jeu 2</div><p class="tp">Ce soir, c’est ton tour de faire le souper. Lis bien les étiquettes !</p>
@@ -16,7 +16,7 @@ function startTitle(){
 
 /* ---------- avatar creator (same parts as Ma semaine; the avatar is shared between the 30-3Y games) ---------- */
 let crDir=3;
-function startCreator(){mode='creator';clearUI();onFrame=()=>{ctx.drawImage(STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.7)';ctx.fillRect(0,0,W,H);};buildCreator();}
+function startCreator(){mode='creator';clearUI();onFrame=()=>{bgDraw();ctx.fillStyle='rgba(20,12,30,.7)';ctx.fillRect(0,0,W,H);};buildCreator();}
 function prevCanvas(l,dir){const c=document.createElement('canvas');c.width=16;c.height=32;c.className='pv';const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(compose(l),dir*6*16,0,16,32,0,0,16,32);return c;}
 function buildCreator(){closePanel('creator');
   const cl=()=>JSON.parse(JSON.stringify(look)),R=n=>Array.from({length:n},(_,k)=>k+1);
@@ -39,7 +39,7 @@ function buildCreator(){closePanel('creator');
 
 /* ---------- intro: Inès gives you the list ---------- */
 function startIntro(){
-  newGame();mode='intro';clearUI();onFrame=()=>{ctx.drawImage(STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.6)';ctx.fillRect(0,0,W,H);};
+  newGame();mode='intro';clearUI();onFrame=()=>{bgDraw();ctx.fillStyle='rgba(20,12,30,.6)';ctx.fillRect(0,0,W,H);};
   const R=G.recipe;
   const e=el(`<div class="intro"><div class="ines"><canvas id="inCv" width="16" height="32"></canvas></div><div class="ibox"><b>Inès</b><p>Salut ${esc(look.name||'')} ! ${esc(R.intro)}</p><p>Voici la liste pour : <em>${esc(R.nom)}</em>.</p><p class="small">Ça fait ${R.serves} personnes. Lis bien les étiquettes : le format, les ingrédients, ce qui est écrit en petit.</p><button class="btn" id="inGo">Aller au marché →</button></div></div>`);
   const g=$('#inCv').getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(AV.ines,3*6*16,0,16,32,0,0,16,32);
@@ -48,7 +48,7 @@ function startIntro(){
 
 /* ---------- reflection (English is fine here) ---------- */
 function startReflect(){
-  mode='reflect';clearUI();onFrame=()=>{ctx.drawImage(DBG||STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.78)';ctx.fillRect(0,0,W,H);};
+  mode='reflect';clearUI();onFrame=()=>{if(DBG)ctx.drawImage(DBG,0,0);else bgDraw();ctx.fillStyle='rgba(20,12,30,.78)';ctx.fillRect(0,0,W,H);};
   const labels=['The ingredients','The size or weight','The price per 100 g','The best-before date','The tags (végétarien, sans lactose…)'];
   const words=['une douzaine','une demi-douzaine','un demi-litre','un quart de litre','un demi-kilo','une cuillère à soupe'];
   const chips=a=>a.map(x=>`<button class="chip" data-v="${esc(x)}">${esc(x)}</button>`).join('');
@@ -65,7 +65,7 @@ function startReflect(){
 const scoreNow=()=>Math.max(40,100-Math.min(40,10*G.lineErr)-Math.min(20,4*G.cookErr));
 function startBilan(){
   mode='bilan';clearUI();const score=scoreNow(),stars=score>=90?3:score>=75?2:1,best=Math.max(LS.get(SAVE+'.best',0),score);LS.set(SAVE+'.best',best);
-  onFrame=()=>{ctx.drawImage(DBG||STOREBG,0,0);ctx.fillStyle='rgba(20,12,30,.72)';ctx.fillRect(0,0,W,H);};
+  onFrame=()=>{if(DBG)ctx.drawImage(DBG,0,0);else bgDraw();ctx.fillStyle='rgba(20,12,30,.72)';ctx.fillRect(0,0,W,H);};
   try{if(window.GVJetons&&!startBilan.paid){startBilan.paid=1;GVJetons.award(GAME_ID,score/100);}}catch(e){}
   const msg=score>=90?'Un souper parfait : liste, étiquettes et quantités, tout y est.':score>=75?'Très bon souper ! Quelques détails à revoir dans les étiquettes ou les quantités.':'Le souper est servi. La prochaine fois, relis la liste et les étiquettes avec plus de calme.';
   el(`<div class="bilan"><h2>Bilan du souper</h2><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div><div class="bscore">${score} <small>/ 100</small></div><p>${msg}</p>
