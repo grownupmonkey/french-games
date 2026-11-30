@@ -26,9 +26,9 @@ def page(tpl, **parts):
 target = (sys.argv[2] if len(sys.argv) > 2 else 'marche')
 TARGETS = {
     'marche': dict(title='Le marché — La colocation', out='02-le-marche.html', css=['marche.css'], data='marche-data.js',
-                   art=['marche-art.js'], engine=['marche-core.js', 'marche-store.js', 'marche-cook.js', 'marche-end.js'], groups=['g', 'p', 'k', 't', 'l']),
+                   art=['marche-art.js'], engine=['marche-core.js', 'place.js', 'marche-store.js', 'marche-cook.js', 'marche-end.js'], groups=['g', 'p', 'k', 't', 'l']),
     'style': dict(title='Mon style — La colocation', out='03-mon-style.html', css=['marche.css', 'style.css'], data='style-data.js',
-                  art=['marche-art.js', 'style-art.js'], engine=['marche-core.js', 'style-shop.js', 'style-end.js'], groups=['g', 'c', 'l']),
+                  art=['marche-art.js', 'style-art.js'], engine=['marche-core.js', 'place.js', 'style-shop.js', 'style-end.js'], groups=['g', 'c', 'l']),
 }
 T = TARGETS[target]
 assets = {k: v for k, v in assets.items() if k in T['groups']}

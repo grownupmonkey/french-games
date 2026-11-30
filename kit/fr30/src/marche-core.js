@@ -78,4 +78,4 @@ function speak(x,y,text,ms=3200,cls=''){const b=el(`<div class="speech ${cls}" s
 
 /* ---------- main loop ---------- */
 let mode='title',T=0,lastT=0,onFrame=null;
-function frame(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=n;T+=dt;try{if(onFrame)onFrame(dt);}catch(e){console.error(e);}requestAnimationFrame(frame);}
+function frame(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=n;T+=dt;try{if(onFrame)onFrame(dt);if(typeof PLACTIVE!=='undefined'&&PLACTIVE)plDraw();}catch(e){console.error(e);}requestAnimationFrame(frame);}

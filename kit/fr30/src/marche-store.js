@@ -64,12 +64,12 @@ function drawEpicerieWorld(g){
 }
 /* things that stand in front of the wall and must be depth-sorted with people */
 const PROPS=[
-  {k:'island',base:176,draw(){wS(244,176,28,4);drawIm('g_bench',222,154);drawIm('g_flowers',228,134);drawIm('g_plants_row',233,140);}},
-  {k:'cart1',base:228,draw(){wS(176,229,9,2);drawIm('g_cart_blue',167,203);}},
-  {k:'cart2',base:234,draw(){wS(198,235,9,2);drawIm('g_cart_red',189,209);}},
-  {k:'plantL',base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
-  {k:'plantR',base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
-  {k:'counter',base:222,draw(){wS(424,223,36,3);drawIm('g_counter_white',392,198);drawIm('g_counter_white',424,198);drawIm('g_register',436,181);}}
+  {k:'island',ax:244,ay:170,base:176,draw(){wS(244,176,28,4);drawIm('g_bench',222,154);drawIm('g_flowers',228,134);drawIm('g_plants_row',233,140);}},
+  {k:'cart1',ax:176,ay:222,base:228,draw(){wS(176,229,9,2);drawIm('g_cart_blue',167,203);}},
+  {k:'cart2',ax:198,ay:228,base:234,draw(){wS(198,235,9,2);drawIm('g_cart_red',189,209);}},
+  {k:'plantL',ax:133,ay:96,base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
+  {k:'plantR',ax:234,ay:96,base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
+  {k:'counter',ax:440,ay:215,base:222,draw(){wS(424,223,36,3);drawIm('g_counter_white',392,198);drawIm('g_counter_white',424,198);drawIm('g_register',436,181);}}
 ];
 function wS(cx,cy,rx,ry){shadow(cx,cy,rx,ry,.24);}
 const HOT={
@@ -116,11 +116,11 @@ function drawStore(){
   for(let x=10;x<W;x+=22){const y=4+Math.round(Math.sin(x*.07)*2+2);ctx.fillStyle='#4a3a2a';ctx.fillRect(x,y,1,2);ctx.fillStyle=(Math.floor(T*1.4+x*.03)%2)?'#ffe9a8':'#ffd77a';ctx.fillRect(x-1,y+2,3,3);}
   if(hover&&HOT[hover]&&hover!=='caisse'){const r=HOT[hover].r;ctx.save();ctx.strokeStyle='rgba(255,236,160,'+(.65+.25*Math.sin(T*6))+')';ctx.lineWidth=1;ctx.strokeRect(r[0]+.5,r[1]+.5,r[2]-r[0],r[3]-r[1]);ctx.fillStyle='rgba(255,236,160,.10)';ctx.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.restore();}
   /* depth-sorted: props, cashier, me */
-  const list=PROPS.map(p=>({y:p.base,f:()=>p.draw()}));
-  list.push({y:cash.y,f:()=>{shadow(cash.x,cash.y+1,6,2);spr(AV.cash,'idle',cash.dir,Math.floor(T*4),cash.x,cash.y);}});
+  const list=PROPS.map(p=>({y:p.base,f:()=>{const[px,py]=place('boutique.'+p.k,p.ax,p.ay,34);ctx.save();ctx.translate(px-p.ax,py-p.ay);p.draw();ctx.restore();}}));
+  list.push({y:cash.y,f:()=>{const[cx,cy]=place('caissier',cash.x,cash.y,32);shadow(cx,cy+1,6,2);spr(AV.cash,'idle',cash.dir,Math.floor(T*4),cx,cy);}});
   list.push({y:me.y,f:()=>{shadow(me.x,me.y+1,6,2,.32);spr(AV.me,me.anim,me.dir,Math.floor(T*8),me.x,me.y);}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
-  if(hover==='caisse')bubble('dots',cash.x,cash.y-32);
+  if(hover==='caisse'){const[cx,cy]=place('caissier',cash.x,cash.y,32);bubble('dots',cx,cy-32);}
   applyLight(STOREL,.34,'30,18,10');
   /* basket button badge etc. handled by HUD */
 }

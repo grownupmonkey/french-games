@@ -46,10 +46,10 @@ function buildStoreBG(){
 /* things that stand in front of the wall and must be depth-sorted with people */
 function wS(cx,cy,rx,ry){shadow(cx,cy,rx,ry,.24);}
 const PROPS=[
-  {k:'island',base:176,draw(){wS(244,177,30,4);drawIm('c_table',222,160);drawIm('c_table',246,160);drawIm('c_fold_b',220,147);drawIm('c_fold_a',242,137);drawIm('c_stand_a',270,140);}},
-  {k:'plantL',base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
-  {k:'plantR',base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
-  {k:'cabine',base:216,draw(){wS(440,217,26,3);drawIm('c_cubicle',420,127);drawIm('c_mirror_oval',402,188);}}
+  {k:'island',ax:244,ay:170,base:176,draw(){wS(244,177,30,4);drawIm('c_table',222,160);drawIm('c_table',246,160);drawIm('c_fold_b',220,147);drawIm('c_fold_a',242,137);drawIm('c_stand_a',270,140);}},
+  {k:'plantL',ax:133,ay:96,base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
+  {k:'plantR',ax:234,ay:96,base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
+  {k:'cabine',ax:440,ay:200,base:216,draw(){wS(440,217,26,3);drawIm('c_cubicle',420,127);drawIm('c_mirror_oval',402,188);}}
 ];
 const HOT={
   hauts:{r:[8,38,132,88],stand:[70,100],tag:'Hauts'},
@@ -92,7 +92,7 @@ function drawStore(){
   ctx.drawImage(STOREBG,0,0);
   for(let x=10;x<W;x+=22){const y=4+Math.round(Math.sin(x*.07)*2+2);ctx.fillStyle='#4a3a2a';ctx.fillRect(x,y,1,2);ctx.fillStyle=(Math.floor(T*1.4+x*.03)%2)?'#ffe9a8':'#ffd77a';ctx.fillRect(x-1,y+2,3,3);}
   if(hover&&HOT[hover]){const r=HOT[hover].r;ctx.save();ctx.strokeStyle='rgba(255,236,160,'+(.65+.25*Math.sin(T*6))+')';ctx.lineWidth=1;ctx.strokeRect(r[0]+.5,r[1]+.5,r[2]-r[0],r[3]-r[1]);ctx.fillStyle='rgba(255,236,160,.10)';ctx.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.restore();}
-  const list=PROPS.map(p=>({y:p.base,f:()=>p.draw()}));
+  const list=PROPS.map(p=>({y:p.base,f:()=>{const[px,py]=place('boutique.'+p.k,p.ax,p.ay,34);ctx.save();ctx.translate(px-p.ax,py-p.ay);p.draw();ctx.restore();}}));
   list.push({y:me.y,f:()=>{shadow(me.x,me.y+1,6,2,.32);spr(AV.me,me.anim,me.dir,Math.floor(T*8),me.x,me.y);}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
   applyLight(STOREL,.34,'40,20,20');

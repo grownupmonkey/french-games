@@ -189,10 +189,11 @@ function frameEvent(dt){
   /* the other person */
   let ox=360,oy=206,oc=bi,od=3;
   if(E.id==='entrevue'){oc=AV.cash;ox=345;oy=168;}else if(E.id==='soccer'){oc=AV.cash;ox=360;oy=214;}
+  [ox,oy]=place('ev.'+E.id+'.autre',ox,oy,90);
   if(E.id==='entrevue'){shadow(ox,oy+1,8,2,.2);spr(oc,'idle',3,Math.floor(T*4),ox,oy,3);ctx.fillStyle='#5a3a20';ctx.fillRect(270,168,150,8);ctx.fillStyle='#8a5a30';ctx.fillRect(270,160,150,10);ctx.fillStyle='#b07a40';ctx.fillRect(270,160,150,2);}
   else{shadow(ox,oy+1,9,2.4,.28);spr(oc,'idle',od,Math.floor(T*4),ox,oy,3);}
   /* me: walks in, then stands at x=200 */
-  const wx=Math.min(1,t/1.5),mx=-40+(200+40)*(1-Math.pow(1-wx,2)),my=222,walking=wx<1;
+  const [fx0,fy0]=place('ev.'+E.id+'.moi',200,222,90);const wx=Math.min(1,t/1.5),mx=-40+(fx0+40)*(1-Math.pow(1-wx,2)),my=fy0,walking=wx<1;
   const bob=walking?Math.abs(Math.sin(T*9))*3:0;
   let img=DRESS,col=null;
   const f=S.fxs,done=S.step>=S.res.length-1;
