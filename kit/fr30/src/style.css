@@ -1,0 +1,24 @@
+/* ===== Mon style: additions to marche.css ===== */
+.sizes{display:flex;align-items:center;gap:8px;margin-right:auto}
+.szb{width:56px;height:48px;font:inherit;font-size:30px;background:var(--paper);border:3px solid var(--ink);border-radius:6px;box-shadow:0 4px 0 #a89468;cursor:pointer;color:var(--ink)}
+.szb:hover{background:#fff3d6}.szb.sel{background:var(--amber);box-shadow:0 4px 0 #8a5a1f}
+.needchip{display:inline-block;padding:1px 12px 3px;border:3px solid var(--ink);border-radius:14px;margin:4px 6px 0 0;background:#fff3d6;font-size:21px}
+.needchip.got{background:#bfe3b4}
+.evrow{display:flex;align-items:center;gap:12px}.evrow canvas{width:48px;height:48px;image-rendering:pixelated}
+.slotempty{width:58px;height:62px;border:3px dashed #b9a07a;border-radius:6px;display:grid;place-items:center;font-size:13px;color:#9a8460;text-align:center;line-height:1}
+.crow.empty{opacity:.7}
+.fitcard{display:flex;gap:30px;width:1080px;background:#fffaf0;border:5px solid var(--ink);border-radius:8px;padding:26px 30px;box-shadow:0 10px 0 rgba(0,0,0,.35);align-items:center}
+.mirror{width:300px;text-align:center}
+.mglass{width:250px;height:470px;margin:0 auto;background:linear-gradient(120deg,#e4eef8 0%,#b4cbe0 55%,#d6e6f2 100%);border:11px solid #d9b34a;outline:4px solid #8a6a2a;border-radius:125px 125px 14px 14px;display:grid;place-items:end center;padding-bottom:22px;box-shadow:inset 0 0 0 4px rgba(255,255,255,.55),inset 14px 0 30px rgba(255,255,255,.35),0 10px 0 rgba(0,0,0,.25);position:relative;overflow:hidden}
+.mglass:after{content:"";position:absolute;left:-30px;top:-20px;width:70px;height:600px;background:rgba(255,255,255,.28);transform:rotate(18deg);pointer-events:none}
+#fitCv{width:176px;height:352px;image-rendering:pixelated;filter:drop-shadow(0 10px 0 rgba(30,40,70,.25))}
+.mfoot{margin-top:14px;font-size:26px;color:#6a4a28}
+.fitside{flex:1}.fitside h2{margin:0 0 6px;font-size:42px}
+.fitev{font-size:23px;margin-bottom:8px;color:#6a4a28}
+.frow{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:7px 0;border-bottom:2px dashed #cdb98c;font-size:26px}
+.frow b{width:190px}.frow em{color:#b3261e;font-style:normal;font-size:23px}.frow.none{opacity:.55}
+.fitmiss{margin:14px 0 6px;font-size:27px}
+.evcap{position:absolute;left:50%;top:36px;transform:translateX(-50%);text-align:center;background:rgba(31,42,68,.9);border:4px solid #fbf3e4;border-radius:10px;padding:8px 30px 12px;color:#fbf3e4}
+.evcapt{font-size:42px}.evcaps{font-size:26px;color:#f2c14e}
+.evnext{position:absolute;right:40px;bottom:36px}
+.badge.ok{background:#2f9e44}
