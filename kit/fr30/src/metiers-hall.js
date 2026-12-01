@@ -30,11 +30,11 @@ function buildHallBG(){
     for(let x=x0+2,i=0;x<x1-2;x+=11,i++){g.fillStyle=i%2?'#fffaf0':b.col;g.fillRect(x,6,Math.min(11,x1-2-x),16);g.fillStyle='rgba(0,0,0,.10)';g.fillRect(x,19,Math.min(11,x1-2-x),3);}
     g.fillStyle=lite(b.col,-.25);g.fillRect(x0+2,3,w-4,3);
     g.fillStyle=b.col;g.fillRect(x0+4,88,w-8,6);g.fillStyle=lite(b.col,.3);g.fillRect(x0+4,88,w-8,1);}
-  const S=(id,list)=>list.forEach(([k,cx,by])=>{const x0=ZN[id][0];g.fillStyle='rgba(40,25,12,.2)';const i=IM['m_'+k];if(i&&i.width){g.beginPath();g.ellipse(x0+cx,by+1,i.width*.42,2,0,0,7);g.fill();}P(g,k,x0+cx,by);});
-  S('hopital',[['h_cabinet',22,86],['h_bed',58,87],['h_skel',88,86],['h_plant_s',112,86],['h_monitor',40,56]]);
-  S('ecole',[['c_board_green',20,80],['c_globe',50,76],['c_shelf',80,86]]);
-  S('gym',[['g_mirror',26,60],['g_bench',32,87],['g_multi',58,87],['g_ball_blue',78,87],['g_ball_red',88,88]]);
-  S('glacier',[['i_menu_pink',30,50],['i_freezer_a',46,86],['i_cone_red',24,70],['i_cone_van',80,68],['i_sign',100,60]]);
+  const S=(id,list)=>list.forEach(([k,cx,by,wall])=>{const x0=ZN[id][0];g.fillStyle='rgba(40,25,12,.2)';const i=IM['m_'+k];if(i&&i.width){if(!wall){g.beginPath();g.ellipse(x0+cx,by+1,i.width*.42,2,0,0,7);g.fill();}else if(wall===2){g.fillStyle='#5a5f70';g.fillRect(x0+cx-1,by,2,3);}}P(g,k,x0+cx,by);});
+  S('hopital',[['h_cabinet',22,86],['h_bed',58,87],['h_skel',88,86],['h_plant_s',112,86],['h_monitor',58,44,2]]);
+  S('ecole',[['c_board_green',22,86],['c_globe',52,86],['c_shelf',84,86]]);
+  S('gym',[['g_mirror',26,60,1],['g_bench',32,87],['g_multi',58,87],['g_ball_blue',78,87],['g_ball_red',88,88]]);
+  S('glacier',[['i_menu_pink',26,52,1],['i_freezer_a',46,86],['i_cone_red',62,56,1],['i_cone_van',80,56,1],['i_sign',112,86]]);
   /* two plants + a bench by the entrance */
   for(const x of[168,312]){g.fillStyle='rgba(40,25,12,.2)';g.beginPath();g.ellipse(x,218,8,2,0,0,7);g.fill();P(g,'h_plant_big',x,218);}
   return g.canvas;
