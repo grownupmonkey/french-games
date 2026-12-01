@@ -1,5 +1,5 @@
 /* ===== Le salon des métiers: data (booths, questions, uniforms) ===== */
-const SAVE='jeuxFr30.metiers',GAME_ID='les-metiers';
+const SAVE='jeuxFr30.metiers',GAME_ID='les-metiers',PL_VER='1';
 /* uniforms: painted onto the shared avatar with style-art's dressedFrame (same overlays as Mon style) */
 const GARM={
   u_h:{t:'tshirt',col:'#3fa7a0'},u_hb:{t:'jogger',col:'#3fa7a0'},u_hs:{t:'sneaker',col:'#f2f2f2'},

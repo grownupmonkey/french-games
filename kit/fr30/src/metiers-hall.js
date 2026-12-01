@@ -30,15 +30,20 @@ function buildHallBG(){
     for(let x=x0+2,i=0;x<x1-2;x+=11,i++){g.fillStyle=i%2?'#fffaf0':b.col;g.fillRect(x,6,Math.min(11,x1-2-x),16);g.fillStyle='rgba(0,0,0,.10)';g.fillRect(x,19,Math.min(11,x1-2-x),3);}
     g.fillStyle=lite(b.col,-.25);g.fillRect(x0+2,3,w-4,3);
     g.fillStyle=b.col;g.fillRect(x0+4,88,w-8,6);g.fillStyle=lite(b.col,.3);g.fillRect(x0+4,88,w-8,1);}
-  const S=(id,list)=>list.forEach(([k,cx,by,wall])=>{const x0=ZN[id][0];g.fillStyle='rgba(40,25,12,.2)';const i=IM['m_'+k];if(i&&i.width){if(!wall){g.beginPath();g.ellipse(x0+cx,by+1,i.width*.42,2,0,0,7);g.fill();}else if(wall===2){g.fillStyle='#5a5f70';g.fillRect(x0+cx-1,by,2,3);}}P(g,k,x0+cx,by);});
-  S('hopital',[['h_cabinet',22,86],['h_bed',58,87],['h_skel',88,86],['h_plant_s',112,86],['h_monitor',58,44,2]]);
-  S('ecole',[['c_board_easel',24,86],['c_globe',58,86],['c_shelf',84,86]]);
-  S('gym',[['g_mirror',26,60,1],['g_bench',32,87],['g_multi',58,87],['g_ball_blue',78,87],['g_ball_red',88,88]]);
-  S('glacier',[['i_menu_pink',26,52,1],['i_freezer_a',46,86],['i_cone_red',62,56,1],['i_cone_van',80,56,1],['i_sign',112,86]]);
-  /* two plants + a bench by the entrance */
-  for(const x of[168,312]){g.fillStyle='rgba(40,25,12,.2)';g.beginPath();g.ellipse(x,218,8,2,0,0,7);g.fill();P(g,'h_plant_big',x,218);}
   return g.canvas;
 }
+/* the hall's props are drawn live (not baked) so placement mode (?place) can move them. wall: 1 = hangs on the wall, 2 = on a bracket */
+const HALLP={
+  hopital:[['h_cabinet',22,86],['h_bed',58,87],['h_skel',88,86],['h_plant_s',112,86],['h_monitor',58,44,2]],
+  ecole:[['c_board_easel',24,86],['c_globe',58,86],['c_shelf',84,86]],
+  gym:[['g_mirror',26,60,1],['g_bench',32,87],['g_multi',58,87],['g_ball_blue',78,87],['g_ball_red',88,88]],
+  glacier:[['i_menu_pink',26,52,1],['i_freezer_a',46,86],['i_cone_red',62,56,1],['i_cone_van',80,56,1],['i_sign',112,86]]};
+function hallProp(g,name,k,cx,by,wall){const i=IM['m_'+k];if(!i||!i.width)return;const[px,py]=place(name,cx,by,i.height);
+  if(!wall){g.fillStyle='rgba(40,25,12,.2)';g.beginPath();g.ellipse(px,py+1,i.width*.42,2,0,0,7);g.fill();}else if(wall===2){g.fillStyle='#5a5f70';g.fillRect(Math.round(px)-1,Math.round(py),2,3);}
+  g.drawImage(i,Math.round(px-i.width/2),Math.round(py-i.height));}
+function drawHallProps(g){
+  for(const id of ORDER)for(const[k,cx,by,wall]of HALLP[id])hallProp(g,'salon.'+id+'.'+k,k,ZN[id][0]+cx,by,wall);
+  hallProp(g,'salon.plante.gauche','h_plant_big',168,218);hallProp(g,'salon.plante.droite','h_plant_big',312,218);}
 function startHall(first){
   mode='hall';clearUI();if(!HALLBG){HALLBG=buildHallBG();HALLL=lightLayer('rgb(250,244,234)',[[70,46,90,'255,236,200',.28],[187,46,70,'255,230,190',.28],[288,46,70,'255,230,200',.26],[404,46,86,'255,226,200',.28]]);}
   onFrame=frameHall;signs();buildHallHud();
@@ -50,7 +55,7 @@ function frameHall(dt){
   let vx=0,vy=0;if(keys.ArrowLeft||keys.a)vx-=1;if(keys.ArrowRight||keys.d)vx+=1;if(keys.ArrowUp||keys.w)vy-=1;if(keys.ArrowDown||keys.s)vy+=1;
   if(vx||vy){me.tx=null;moveMe(vx,vy,dt);}
   else if(me.tx!=null){const dx=me.tx-me.x,dy=me.ty-me.y,d=Math.hypot(dx,dy);if(d<2){me.tx=null;me.anim='idle';const f=me.onArrive;me.onArrive=null;if(f)f();}else moveMe(dx/d,dy/d,dt);}else me.anim='idle';
-  ctx.drawImage(HALLBG,0,0);
+  ctx.drawImage(HALLBG,0,0);drawHallProps(ctx);
   for(let x=10;x<W;x+=22){const y=2+Math.round(Math.sin(x*.07)*1.5+1.5);ctx.fillStyle='#4a3a2a';ctx.fillRect(x,y,1,2);}
   if(hover&&ZN[hover]){const z=ZN[hover];ctx.save();ctx.strokeStyle='rgba(255,236,160,'+(.65+.25*Math.sin(T*6))+')';ctx.lineWidth=1;ctx.strokeRect(z[0]+.5,22.5,z[1]-z[0]-1,70);ctx.restore();}
   for(const id of ORDER)if(G.done[id]){const cx=(ZN[id][0]+ZN[id][1])/2;ctx.fillStyle='#3aa65a';ctx.fillRect(cx-5,92,11,9);ctx.fillStyle='#fff';ctx.fillRect(cx-3,96,2,2);ctx.fillRect(cx-1,98,2,2);ctx.fillRect(cx+1,95,2,2);ctx.fillRect(cx+3,93,1,2);}
@@ -83,16 +88,22 @@ function roomBG(id){if(ROOMS[id])return ROOMS[id];
   const sh=(cx,by,rx)=>{g.fillStyle='rgba(30,18,10,.24)';g.beginPath();g.ellipse(cx,by,rx,4,0,0,7);g.fill();};
   const WALLK=/^(h_monitor|c_blackboard|g_mirror|i_menu_|i_fridge_top)/;
   const put=(k,cx,by)=>{const i=IM['m_'+k];if(i&&i.width&&!WALLK.test(k))sh(cx,by+1,i.width*.8);P2(g,k,cx,by);};
-  if(id==='hopital'){wall('#dff0ec','#9fd2c8','#eef4f4','#e2ecee',124);
-    put('h_monitor',165,62);put('h_cabinet',92,150);put('h_bed',165,152);put('h_medshelf',255,148);put('h_skel',330,150);put('h_plant_big',432,152);}
-  else if(id==='ecole'){wall('#f0e6cc','#b9895a','#d9b98a','#cfae7e',126);
-    put('c_blackboard',130,92);put('c_board_easel',250,152);put('c_globe',345,110);put('c_teacher_desk',350,150);put('c_shelf',440,152);put('c_sdesk_a',50,156);put('c_sdesk_b',108,160);}
-  else if(id==='gym'){wall('#e6e9f2','#59607a','#5a6078','#51576f',126);
-    put('g_mirror',140,100);put('g_mirror',250,100);put('g_bench',60,152);put('g_multi',330,152);put('g_treadmill',410,152);put('g_rack_db',250,150);
-    g.drawImage(IM.m_g_mat_red,150,196,IM.m_g_mat_red.width*1.4,IM.m_g_mat_red.height*1.0);}
-  else{wall('#fdeef0','#f0b4c6','#fbf3ea','#f2e4dc',126);
-    put('i_menu_pink',140,92);put('i_menu_gold',330,92);put('i_fridge_top',235,112);put('i_freezer_a',250,152);put('i_mach_a',110,152);put('i_table',430,160);put('i_chair_a',398,162);put('i_chair_b',462,162);}
+  if(id==='hopital')wall('#dff0ec','#9fd2c8','#eef4f4','#e2ecee',124);
+  else if(id==='ecole')wall('#f0e6cc','#b9895a','#d9b98a','#cfae7e',126);
+  else if(id==='gym')wall('#e6e9f2','#59607a','#5a6078','#51576f',126);
+  else wall('#fdeef0','#f0b4c6','#fbf3ea','#f2e4dc',126);
   ROOMS[id]=c;return c;}
+/* the booth rooms' props are live too, so ?place can move them. wall = no floor shadow */
+const ROOMP={
+  hopital:[['h_monitor',165,62,1],['h_cabinet',92,150],['h_bed',165,152],['h_medshelf',255,148],['h_skel',330,150],['h_plant_big',432,152]],
+  ecole:[['c_blackboard',130,92,1],['c_board_easel',250,152],['c_globe',345,110],['c_teacher_desk',350,150],['c_shelf',440,152],['c_sdesk_a',50,156],['c_sdesk_b',108,160]],
+  gym:[['g_mirror',140,100,1],['g_mirror',250,100,1],['g_bench',60,152],['g_multi',330,152],['g_treadmill',410,152],['g_rack_db',250,150],['g_mat_red',181,232,3]],
+  glacier:[['i_menu_pink',140,92,1],['i_menu_gold',330,92,1],['i_fridge_top',235,112,1],['i_freezer_a',250,152],['i_mach_a',110,152],['i_table',430,160],['i_chair_a',398,162],['i_chair_b',462,162]]};
+function drawRoomProps(id){
+  ROOMP[id].forEach(([k,cx,by,flag],n)=>{const i=IM['m_'+k];if(!i||!i.width)return;
+    const sx=flag===3?1.4:2,sy=flag===3?1:2,w=i.width*sx,h=i.height*sy,[px,py]=place('salle.'+id+'.'+k+(ROOMP[id].findIndex(r=>r[0]===k)<n?'.'+(n+1):''),cx,by,h);
+    if(!flag){ctx.fillStyle='rgba(30,18,10,.24)';ctx.beginPath();ctx.ellipse(px,py+1,i.width*1.6,4,0,0,7);ctx.fill();}
+    ctx.imageSmoothingEnabled=false;ctx.drawImage(i,Math.round(px-w/2),Math.round(py-h),w,h);});}
 let B=null;
 function startBooth(id){
   const b=BOOTH[id];B={id,b,qi:0,tries:0,t0:T,state:'greet',pins:[],bub:null,said:null,done:false,rec:compose(b.rec)};
@@ -103,7 +114,7 @@ function startBooth(id){
 }
 function speakAt(x,y,t,ms){speak(x,y,t,ms||2400);}
 function frameBooth(){
-  const id=B.id,b=B.b;ctx.drawImage(roomBG(id),0,0);
+  const id=B.id,b=B.b;ctx.drawImage(roomBG(id),0,0);drawRoomProps(id);
   /* recruiter (right) and me (left): both 2x on the same floor line */
   const rx=372,ry=166,mx=132,my=166;
   shadow(rx,ry+1,14,3.4,.3);spr(B.rec,'idle',3,Math.floor(T*3),rx,ry-6,3);
