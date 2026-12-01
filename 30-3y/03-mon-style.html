@@ -212,7 +212,7 @@ window.GVJetons = (function () {
 })();
 
 /* ===== Mon style: data. Garments (read the label!), shop stations, events with their rules ===== */
-const SAVE='jeuxFr30.style',GAME_ID='mon-style';
+const SAVE='jeuxFr30.style',GAME_ID='mon-style',PL_VER='2';
 const SIZES=['S','M','L'];
 const SLOTS={haut:'un haut',manteau:'un manteau',bas:'un bas',souliers:'des chaussures',accessoire:'un accessoire'};
 const SLOT_N={haut:'Haut',manteau:'Manteau',bas:'Bas',souliers:'Chaussures',accessoire:'Accessoire'};
@@ -802,11 +802,11 @@ function cabineArt(){return CABN||(CABN=mk(44,78,A=>{
 const PROPS=[
   {k:'table1',ax:234,ay:179,base:176,draw(){wS(236,178,14,3);drawIm('c_table',222,160);}},
   {k:'table2',ax:258,ay:179,base:176,draw(){wS(260,178,14,3);drawIm('c_table',246,160);}},
-  {k:'pile1',ax:234,ay:169,base:177,draw(){drawIm('c_fold_a',220,148);}},
-  {k:'pile2',ax:258,ay:169,base:177,draw(){drawIm('c_fold_b',244,155);}},
-  {k:'buste',ax:276,ay:179,base:176,draw(){wS(276,179,7,2);drawIm('c_stand_a',270,140);}},
-  {k:'plantL',ax:133,ay:96,base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
-  {k:'plantR',ax:234,ay:96,base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
+  {k:'pile1',ax:234,ay:169,dx:0,dy:7,base:177,draw(){drawIm('c_fold_a',220,148);}},
+  {k:'pile2',ax:258,ay:169,dx:0,dy:4,base:177,draw(){drawIm('c_fold_b',244,155);}},
+  {k:'buste',ax:276,ay:179,dx:2,dy:4,base:176,draw(){wS(276,179,7,2);drawIm('c_stand_a',270,140);}},
+  {k:'plantL',ax:133,ay:96,dx:1,dy:-9,base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
+  {k:'plantR',ax:234,ay:96,dx:5,dy:-10,base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
   {k:'cabine',ax:440,ay:200,base:216,draw(){wS(440,217,26,3);ctx.drawImage(cabineArt(),418,138);drawIm('c_mirror_oval',402,188);}}
 ];
 const HOT={
@@ -850,7 +850,7 @@ function drawStore(){
   ctx.drawImage(STOREBG,0,0);
   for(let x=10;x<W;x+=22){const y=4+Math.round(Math.sin(x*.07)*2+2);ctx.fillStyle='#4a3a2a';ctx.fillRect(x,y,1,2);ctx.fillStyle=(Math.floor(T*1.4+x*.03)%2)?'#ffe9a8':'#ffd77a';ctx.fillRect(x-1,y+2,3,3);}
   if(hover&&HOT[hover]){const r=HOT[hover].r;ctx.save();ctx.strokeStyle='rgba(255,236,160,'+(.65+.25*Math.sin(T*6))+')';ctx.lineWidth=1;ctx.strokeRect(r[0]+.5,r[1]+.5,r[2]-r[0],r[3]-r[1]);ctx.fillStyle='rgba(255,236,160,.10)';ctx.fillRect(r[0],r[1],r[2]-r[0],r[3]-r[1]);ctx.restore();}
-  const list=PROPS.map(p=>({y:p.base,f:()=>{const[px,py]=place('boutique.'+p.k,p.ax,p.ay,34);ctx.save();ctx.translate(px-p.ax,py-p.ay);p.draw();ctx.restore();}}));
+  const list=PROPS.map(p=>({y:p.base+(p.dy||0),f:()=>{const[px,py]=place('boutique.'+p.k,p.ax+(p.dx||0),p.ay+(p.dy||0),34);ctx.save();ctx.translate(px-p.ax,py-p.ay);p.draw();ctx.restore();}}));
   list.push({y:me.y,f:()=>{shadow(me.x,me.y+1,6,2,.32);spr(AV.me,me.anim,me.dir,Math.floor(T*8),me.x,me.y);}});
   list.sort((a,b)=>a.y-b.y).forEach(o=>o.f());
   applyLight(STOREL,.34,'40,20,20');

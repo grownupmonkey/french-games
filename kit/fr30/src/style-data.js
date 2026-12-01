@@ -1,5 +1,5 @@
 /* ===== Mon style: data. Garments (read the label!), shop stations, events with their rules ===== */
-const SAVE='jeuxFr30.style',GAME_ID='mon-style';
+const SAVE='jeuxFr30.style',GAME_ID='mon-style',PL_VER='2';
 const SIZES=['S','M','L'];
 const SLOTS={haut:'un haut',manteau:'un manteau',bas:'un bas',souliers:'des chaussures',accessoire:'un accessoire'};
 const SLOT_N={haut:'Haut',manteau:'Manteau',bas:'Bas',souliers:'Chaussures',accessoire:'Accessoire'};
