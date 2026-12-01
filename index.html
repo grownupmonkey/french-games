@@ -1367,7 +1367,10 @@ function showGain(){
 addEventListener('pageshow', () => { S = loadS(); updateTokens(); applyEquipped(); showGain(); });
 addEventListener('storage', e => { if (e.key === KEY){ S = loadS(); updateTokens(true); } });
 
-applyEquipped(); updateTokens(); goHome(); welcome();
+applyEquipped(); updateTokens(); goHome();
+/* #10 / #20 / #30 (from a game's "← Les jeux" button) opens that level's selection screen directly */
+{const h = location.hash.replace('#', '');
+ if (h === '10') goRing10(); else if (h === '20') goGlobe(); else if (h === '30') goRing30(); else welcome();}
 requestAnimationFrame(loop);
 </script>
 </body>
