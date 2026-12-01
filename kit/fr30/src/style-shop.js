@@ -37,9 +37,9 @@ function buildStoreBG(){
   cI(g,'mirror_gold',172,28);cI(g,'mirror_silver',398,28);
   /* the four racks */
   wShadow(g,70,BASE+1,60,3);wShadow(g,187,BASE+1,52,3);wShadow(g,288,BASE+1,48,3);wShadow(g,404,BASE+1,66,3);
-  row(g,[['rack_color',10],['rack_blue',32],['rack_white',56],['rack_red',86],['stand_a',110],['stand_b',122]]);
+  row(g,[['rack_color',8],['rack_blue',32],['rack_white',56],['rack_red',86],['stand_a',110],['stand_b',122]]);
   row(g,[['coat_a',140],['coat_b',168],['coat_c',186],['coat_d',209]]);
-  row(g,[['rack_dark',246],['rack_color',274],['rack_red',296],['stand_c',320]]);
+  row(g,[['rack_dark',244],['rack_color',272],['rack_red',296],['stand_c',322]]);
   row(g,[['shelf_hats',346],['table',430],['shoe_a',434,-9],['shoe_b',444,-9],['bust_a',456],['bust_b',456,0]]);
   return c;
 }

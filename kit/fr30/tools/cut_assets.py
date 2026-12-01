@@ -32,6 +32,8 @@ def trim(im):
     bb = im.getbbox()
     return im.crop(bb) if bb else im
 
+RACKS = ('rack_color', 'rack_red', 'rack_dark')
+
 def cut_clothes(path):
     sh = Image.open(path).convert('RGBA')
     al = np.array(sh)[:, :, 3] > 0
@@ -49,7 +51,22 @@ def cut_clothes(path):
          'table': cc(62), 'shelf_fold': cc(99), 'fold_a': (cc(104)[0], cc(104)[1], cc(104)[2], cc(104)[1] + 21), 'fold_b': cc(106), 'fold_c': cc(107),
          'shoe_a': cc(18), 'shoe_b': cc(19), 'shoe_c': cc(23), 'cubicle': cc(47), 'shelf_hats': (cc(54)[0], cc(54)[1], cc(54)[0] + 66, cc(54)[3]), 'bust_a': cc(85), 'bust_b': cc(87), 'bust_c': cc(88),
          'mirror_gold': (49, 296, 79, 317), 'mirror_silver': (81, 296, 111, 317), 'mirror_oval': (144, 422, 160, 454), 'mirror_oval2': (146, 472, 158, 492)}
-    return {k: b64(trim(sh.crop(v))) for k, v in C.items()}
+    out = {k: trim(sh.crop(v)) for k, v in C.items() if k not in RACKS}
+    # the pack draws the rails as separate pieces, so three racks hang their clothes from nothing: put a rail on them
+    rod = sh.crop((148, 252, 172, 256))                      # the rail of rack_blue: 24x4
+    def with_rail(box, width, offx, clear=()):
+        spr = sh.crop(box); sp = spr.load()
+        for (x0, x1, y0, y1) in clear:
+            for y in range(y0, y1):
+                for x in range(x0, x1): sp[x, y] = (0, 0, 0, 0)
+        im = Image.new('RGBA', (width, 3 + spr.height), (0, 0, 0, 0))
+        im.alpha_composite(rod.crop((0, 0, 4, 4)), (0, 0)); im.alpha_composite(rod.crop((20, 0, 24, 4)), (width - 4, 0))
+        for i in range(width - 8): im.alpha_composite(rod.crop((4 + i % 16, 0, 5 + i % 16, 4)), (4 + i, 0))
+        im.alpha_composite(spr, (offx, 3)); return trim(im)
+    out['rack_color'] = with_rail(C['rack_color'], 24, 2)
+    out['rack_red'] = with_rail(C['rack_red'], 24, 2)
+    out['rack_dark'] = with_rail(C['rack_dark'], 28, 0, clear=[(0, 4, 0, 4), (24, 28, 0, 4)])
+    return {k: b64(out[k]) for k in C}
 
 if a.merge and a.clothes:
     outp = pathlib.Path(a.out); d = json.loads(outp.read_text()); d['c'] = cut_clothes(a.clothes)
