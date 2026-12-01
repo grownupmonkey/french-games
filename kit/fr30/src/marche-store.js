@@ -34,7 +34,7 @@ function wShadow(g,cx,cy,rx,ry){g.save();g.fillStyle='rgba(40,25,12,.26)';g.begi
 function drawLegumesWorld(g){
   wShadow(g,70,BASE+1,60,3);
   const crates=[['crate_brown1',10],['crate_green2',26],['crate_teal',58],['crate_brown2',74],['crate_green2',90],['crate_teal',122]];
-  const piles=[['pile_grape',25,51],['pile_red',42,52],['pile_lemon',58,54],['pile_yellow',73,52],['pile_lime',87,53],['pile_pink',105,55],['pile_cherry',123,56]];
+  const piles=[['pile_grape',26,57],['pile_red',41,55],['pile_lemon',58,54],['pile_yellow',73,52],['pile_lime',90,55],['pile_pink',105,55],['pile_cherry',122,54]];
   crates.forEach(([k,x],n)=>{const i=IM['g_'+k];if(i)gP(g,k,x,BASE-i.height+1,'bac'+(n+1));});
   piles.forEach(([k,x,y],n)=>gP(g,k,x,y,'fruits'+(n+1)+'.'+k.replace('pile_','')));
 }
