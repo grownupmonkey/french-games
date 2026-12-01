@@ -48,4 +48,6 @@ if(PL_URL){
   addEventListener('mouseup',e=>{if(PLDRAG){plSave();PLDRAG=null;plRefresh();e.stopImmediatePropagation();}},true);
   addEventListener('click',e=>{if(PLACTIVE&&!e.target.closest('#plPanel')){const[x,y]=plPos(e);if(plPick(x,y)||PLDRAG){e.stopImmediatePropagation();e.preventDefault();}}},true);
 }
+/* with ?place the panel opens by itself (P still toggles it), so it is obvious the page is the new version */
+if(PL_URL)setTimeout(()=>{try{plToggle(true);}catch(e){}},700);
 window.__pl={text:plText,get O(){return PLO;}};

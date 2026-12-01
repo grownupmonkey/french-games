@@ -3,7 +3,7 @@ function ensureHall(){if(!HALLBG){HALLBG=buildHallBG();HALLL=lightLayer('rgb(250
 /* ---------- title ---------- */
 function startTitle(){
   mode='title';clearUI();ensureHall();
-  onFrame=()=>{ctx.drawImage(HALLBG,0,0);shadow(300,206,6,2,.3);spr(AV.me||(AV.me=compose(look)),'walk',3,Math.floor(T*8),300,206);applyLight(HALLL,.5,'40,20,20');ctx.fillStyle='rgba(30,12,30,.45)';ctx.fillRect(0,0,W,H);};
+  onFrame=()=>{ctx.drawImage(HALLBG,0,0);drawHallProps(ctx);shadow(300,206,6,2,.3);spr(AV.me||(AV.me=compose(look)),'walk',3,Math.floor(T*8),300,206);applyLight(HALLL,.5,'40,20,20');ctx.fillStyle='rgba(30,12,30,.45)';ctx.fillRect(0,0,W,H);};
   const have=!!savedLook()&&!!look.name,best=LS.get(SAVE+'.best',0);
   el(`<div class="title"><div class="tlogo">Le salon des métiers</div><div class="tsub">La colocation · jeu 4</div><p class="tp">Visite quatre stands, parle de ton avenir et reçois un tampon à chaque stand !</p>
     <div class="tbtns">${have?`<button class="btn" id="tGo">Jouer avec ${esc(look.name)}</button><button class="btn sec" id="tAv">Changer d’avatar</button>`:`<button class="btn" id="tAv">Créer mon avatar</button>`}</div>

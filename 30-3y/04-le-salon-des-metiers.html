@@ -725,6 +725,8 @@ if(PL_URL){
   addEventListener('mouseup',e=>{if(PLDRAG){plSave();PLDRAG=null;plRefresh();e.stopImmediatePropagation();}},true);
   addEventListener('click',e=>{if(PLACTIVE&&!e.target.closest('#plPanel')){const[x,y]=plPos(e);if(plPick(x,y)||PLDRAG){e.stopImmediatePropagation();e.preventDefault();}}},true);
 }
+/* with ?place the panel opens by itself (P still toggles it), so it is obvious the page is the new version */
+if(PL_URL)setTimeout(()=>{try{plToggle(true);}catch(e){}},700);
 window.__pl={text:plText,get O(){return PLO;}};
 /* ===== Le salon des métiers: the fair hall (walk), the four booths (questions), the stamp card ===== */
 const G={done:{},first:0,tries:0,plan:{},pick:null,reflect:{}};
@@ -889,7 +891,7 @@ function ensureHall(){if(!HALLBG){HALLBG=buildHallBG();HALLL=lightLayer('rgb(250
 /* ---------- title ---------- */
 function startTitle(){
   mode='title';clearUI();ensureHall();
-  onFrame=()=>{ctx.drawImage(HALLBG,0,0);shadow(300,206,6,2,.3);spr(AV.me||(AV.me=compose(look)),'walk',3,Math.floor(T*8),300,206);applyLight(HALLL,.5,'40,20,20');ctx.fillStyle='rgba(30,12,30,.45)';ctx.fillRect(0,0,W,H);};
+  onFrame=()=>{ctx.drawImage(HALLBG,0,0);drawHallProps(ctx);shadow(300,206,6,2,.3);spr(AV.me||(AV.me=compose(look)),'walk',3,Math.floor(T*8),300,206);applyLight(HALLL,.5,'40,20,20');ctx.fillStyle='rgba(30,12,30,.45)';ctx.fillRect(0,0,W,H);};
   const have=!!savedLook()&&!!look.name,best=LS.get(SAVE+'.best',0);
   el(`<div class="title"><div class="tlogo">Le salon des métiers</div><div class="tsub">La colocation · jeu 4</div><p class="tp">Visite quatre stands, parle de ton avenir et reçois un tampon à chaque stand !</p>
     <div class="tbtns">${have?`<button class="btn" id="tGo">Jouer avec ${esc(look.name)}</button><button class="btn sec" id="tAv">Changer d’avatar</button>`:`<button class="btn" id="tAv">Créer mon avatar</button>`}</div>
