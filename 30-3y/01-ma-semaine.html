@@ -182,9 +182,9 @@ const ROW={idle:0,walk:1,sit:2,phone:3};
 function spr(c,anim,dir,fr,x,y,a){const col=anim==='phone'?4+(fr%6):anim==='sit'?(dir*3)%12:dir*6+(fr%6);ctx.save();if(a!=null)ctx.globalAlpha=a;ctx.drawImage(c,col*16,ROW[anim]*32,16,32,Math.round(x-8),Math.round(y-30),16,32);ctx.restore();}
 /* ---------- scene ---------- */
 const RX0=48,RX1=432,WALL_Y=48,FLOOR_Y=80,FLOOR_B=240;
-const WALLO=[['k_fridge',52,88],['k_counter',74,88],['k_counter',106,88],['k_stove',138,90],['k_hood',140,62],['k_sink',158,88],['k_counter',189,88],['k_paint2',232,60],['p_window_curtain',206,74],['p_door',322,82],['p_window_red',374,72],['p_bookshelf',386,100]];
-const FLOORO=[['p_table_big',161,194],['k_chair_r',147,192],['k_chair_r',201,192,1],['p_fruit1',172,178],['p_sofa_grey',296,214],['p_plant_big',394,232],['p_plant_small',284,104],['k_counter',392,128]];
-const SPOTS={fridge:{box:[52,51,72,88],stand:[62,102],tag:'Frigo'},board:{box:[246,52,278,74],stand:[262,98],tag:'Tableau d’affichage'},cal:{box:[286,54,304,72],stand:[296,98],tag:'Calendrier — mon horaire'},door:{box:[322,55,354,82],stand:[338,98],tag:'Porte'},desk:{box:[392,112,420,128],stand:[406,150],tag:'Bureau'},phone:{box:[318,192,336,210],stand:[328,226],tag:'Téléphone'}};
+const WALLO=[['k_fridge',53,87],['k_counter',74,88],['k_counter',106,88],['k_stove',138,90],['k_hood',140,62],['k_sink',108,78],['k_counter',160,88],['k_paint2',211,66],['p_window_curtain',158,75],['p_door',322,80],['p_window_red',374,72]];
+const FLOORO=[['p_table_big',161,194],['k_chair_r',147,192],['k_chair_r',201,192,1],['p_fruit1',172,178],['p_sofa_grey',296,214],['p_plant_big',394,232],['p_plant_small',374,122],['k_counter',388,125],['p_bookshelf',56,191]];
+const SPOTS={fridge:{box:[53,50,73,87],stand:[62,102],tag:'Frigo'},board:{box:[246,52,278,74],stand:[262,98],tag:'Tableau d’affichage'},cal:{box:[286,54,304,72],stand:[296,98],tag:'Calendrier — mon horaire'},door:{box:[322,55,354,82],stand:[338,98],tag:'Porte'},desk:{box:[388,109,416,125],stand:[406,150],tag:'Bureau'},phone:{box:[318,192,336,210],stand:[328,226],tag:'Téléphone'}};
 const ST={cuisine:[140,106],table:[182,190],desk:[406,150],door:[338,98],home:[260,156],ines:[196,110],theo:[240,150]};
 const GAME_ID='ma-semaine';
 let T=0,scene={me:{x:260,y:160,dir:3,anim:'idle',a:1,vis:true,tx:null,ty:null,onArrive:null},npcs:[],bubbles:[],hour:19,loc:null,shake:0};
