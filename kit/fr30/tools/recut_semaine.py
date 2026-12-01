@@ -44,8 +44,15 @@ def hood():                                 # chimney extended so it reaches the
     h = K.crop((176, 481, 192, 496)); top = h.crop((0, 3, 16, 4)); im = Image.new('RGBA', (16, 18), (0, 0, 0, 0))
     for i in range(3): im.paste(top, (0, i))
     im.paste(h, (0, 3)); return im
-new = {('k', 'fridge'): K.crop((144, 375, 160, 410)), ('k', 'stove'): K.crop((128, 178, 145, 202)), ('k', 'hood'): hood(),
-       ('p', 'sofa_grey'): L.crop((15, 452, 64, 478)), ('p', 'desk_green'): paint(30, 20, desk), ('p', 'rug_red'): paint(64, 40, rug)}
+def counter():                              # the pack's counter has no top edge: add a countertop slab with an outline
+    c = K.crop((162, 118, 191, 132)); im = Image.new('RGBA', (29, 17), (0, 0, 0, 0)); im.paste(c, (0, 3))
+    d = hx('#3a3a50')
+    for x in range(29): im.putpixel((x, 0), d)
+    for x in range(1, 28): im.putpixel((x, 1), hx('#f2d9a6')); im.putpixel((x, 2), hx('#d9a566'))
+    for y in range(1, 3): im.putpixel((0, y), d); im.putpixel((28, y), d)
+    return im
+new = {('k', 'fridge'): K.crop((144, 375, 160, 410)), ('k', 'stove'): K.crop((128, 178, 144, 202)), ('k', 'hood'): hood(),
+       ('k', 'counter'): counter(), ('p', 'sofa_grey'): L.crop((15, 452, 64, 478)), ('p', 'desk_green'): paint(30, 20, desk), ('p', 'rug_red'): paint(64, 40, rug)}
 s = page.read_text(); j = s.index('{', s.index('ASSETS=')); A, n = json.JSONDecoder().raw_decode(s[j:])
 for (g, k), im in new.items(): A[g][k] = b64(im)
 page.write_text(s[:j] + json.dumps(A, separators=(',', ':')) + s[j + n:])
