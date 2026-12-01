@@ -1,6 +1,6 @@
 /* ===== Le marché: data. Products (what the labels say), the four rayons, three recipes with their lists and cooking steps. ===== */
 const SAVE = 'jeuxFr30.marche';
-const GAME_ID = 'le-marche';
+const GAME_ID = 'le-marche', PL_VER = '2';
 
 /* Products. size = what the pack says; amt/u = the same thing as a number so quantities can be checked (u: g, mL, u = pièces).
    art = [painter, options] (see marche-art.js). tags = chips on the label. ing = « Ingrédients ». bb = meilleur avant. */

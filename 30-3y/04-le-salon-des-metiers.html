@@ -661,7 +661,7 @@ function frame(n){const dt=Math.min(.05,(n-lastT)/1000||0);lastT=n;T+=dt;try{if(
    Drag a point (ring) to move a sprite or prop, arrow keys nudge by 1 px (Shift = 5 px).
    "Copier" gives a list of the new coordinates. Moves are kept in this browser only until they are copied into the code. */
 const PL_URL=/[?&]place\b/.test(location.search);
-const PLKEY='jeuxFr30.place.'+GAME_ID;
+const PLKEY='jeuxFr30.place.'+GAME_ID+(typeof PL_VER!=='undefined'?'.'+PL_VER:'');/* PL_VER: bump when positions are baked into the code, so old saved moves stop stacking on top */
 let PLO={};try{PLO=JSON.parse(localStorage.getItem(PLKEY)||'{}');}catch(e){}
 const PLREG={};let PLACTIVE=false,PLSEL=null,PLDRAG=null,PLHOVER=null;
 /* place(name,x,y,h): the (possibly moved) position of something. h = how tall it is, for grabbing. */
