@@ -32,7 +32,7 @@ function buildHallBG(){
     g.fillStyle=b.col;g.fillRect(x0+4,88,w-8,6);g.fillStyle=lite(b.col,.3);g.fillRect(x0+4,88,w-8,1);}
   const S=(id,list)=>list.forEach(([k,cx,by,wall])=>{const x0=ZN[id][0];g.fillStyle='rgba(40,25,12,.2)';const i=IM['m_'+k];if(i&&i.width){if(!wall){g.beginPath();g.ellipse(x0+cx,by+1,i.width*.42,2,0,0,7);g.fill();}else if(wall===2){g.fillStyle='#5a5f70';g.fillRect(x0+cx-1,by,2,3);}}P(g,k,x0+cx,by);});
   S('hopital',[['h_cabinet',22,86],['h_bed',58,87],['h_skel',88,86],['h_plant_s',112,86],['h_monitor',58,44,2]]);
-  S('ecole',[['c_board_green',22,86],['c_globe',52,86],['c_shelf',84,86]]);
+  S('ecole',[['c_board_easel',24,86],['c_globe',58,86],['c_shelf',84,86]]);
   S('gym',[['g_mirror',26,60,1],['g_bench',32,87],['g_multi',58,87],['g_ball_blue',78,87],['g_ball_red',88,88]]);
   S('glacier',[['i_menu_pink',26,52,1],['i_freezer_a',46,86],['i_cone_red',62,56,1],['i_cone_van',80,56,1],['i_sign',112,86]]);
   /* two plants + a bench by the entrance */
@@ -81,11 +81,12 @@ function roomBG(id){if(ROOMS[id])return ROOMS[id];
   const wall=(wc,tc,fl1,fl2,fy)=>{g.fillStyle=wc;g.fillRect(0,0,W,fy);g.fillStyle=tc;g.fillRect(0,fy-30,W,30);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,fy-31,W,2);g.fillStyle='rgba(40,25,12,.22)';g.fillRect(0,fy-4,W,4);
     for(let y=fy,r=0;y<H;y+=16,r++)for(let x=0,k=0;x<W;x+=16,k++){g.fillStyle=((r+k)%2)?fl1:fl2;g.fillRect(x,y,16,16);g.fillStyle='rgba(0,0,0,.06)';g.fillRect(x,y,16,1);g.fillRect(x,y,1,16);}};
   const sh=(cx,by,rx)=>{g.fillStyle='rgba(30,18,10,.24)';g.beginPath();g.ellipse(cx,by,rx,4,0,0,7);g.fill();};
-  const put=(k,cx,by)=>{const i=IM['m_'+k];if(i&&i.width)sh(cx,by+1,i.width*.8);P2(g,k,cx,by);};
+  const WALLK=/^(h_monitor|c_blackboard|g_mirror|i_menu_|i_fridge_top)/;
+  const put=(k,cx,by)=>{const i=IM['m_'+k];if(i&&i.width&&!WALLK.test(k))sh(cx,by+1,i.width*.8);P2(g,k,cx,by);};
   if(id==='hopital'){wall('#dff0ec','#9fd2c8','#eef4f4','#e2ecee',124);
-    put('h_monitor',210,100);put('h_cabinet',92,150);put('h_bed',165,152);put('h_medshelf',255,148);put('h_skel',330,150);put('h_plant_big',432,152);}
+    put('h_monitor',165,62);put('h_cabinet',92,150);put('h_bed',165,152);put('h_medshelf',255,148);put('h_skel',330,150);put('h_plant_big',432,152);}
   else if(id==='ecole'){wall('#f0e6cc','#b9895a','#d9b98a','#cfae7e',126);
-    put('c_blackboard',130,92);put('c_board_green',250,152);put('c_globe',345,110);put('c_teacher_desk',350,150);put('c_shelf',440,152);put('c_sdesk_a',50,156);put('c_sdesk_b',108,160);}
+    put('c_blackboard',130,92);put('c_board_easel',250,152);put('c_globe',345,110);put('c_teacher_desk',350,150);put('c_shelf',440,152);put('c_sdesk_a',50,156);put('c_sdesk_b',108,160);}
   else if(id==='gym'){wall('#e6e9f2','#59607a','#5a6078','#51576f',126);
     put('g_mirror',140,100);put('g_mirror',250,100);put('g_bench',60,152);put('g_multi',330,152);put('g_treadmill',410,152);put('g_rack_db',250,150);
     g.drawImage(IM.m_g_mat_red,150,196,IM.m_g_mat_red.width*1.4,IM.m_g_mat_red.height*1.0);}

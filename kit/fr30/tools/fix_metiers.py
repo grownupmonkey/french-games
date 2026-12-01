@@ -14,4 +14,12 @@ for k in ('c_board_green', 'c_globe', 'c_globe2'):
     keep = 1 + int(np.argmax(ndi.sum(a[:, :, 3] > 0, lab, range(1, n + 1))))
     a[lab != keep] = 0; im = Image.fromarray(a); im = im.crop(im.getbbox())
     b = io.BytesIO(); im.save(b, 'PNG', optimize=True); m[k] = base64.b64encode(b.getvalue()).decode(); print('cleaned', k, im.size)
+# the pack bakes a flat grey shadow under many props; the game draws its own, so a doubled shadow shows
+for k in m:
+    im = Image.open(io.BytesIO(base64.b64decode(m[k]))).convert('RGBA'); a = np.array(im)
+    sh = (a[:, :, 0] == 167) & (a[:, :, 1] == 151) & (a[:, :, 2] == 150) & (a[:, :, 3] > 0)
+    if not sh.any(): continue
+    a[sh] = 0; im = Image.fromarray(a); bb = im.getbbox()
+    if not bb: continue
+    b = io.BytesIO(); im.crop(bb).save(b, 'PNG', optimize=True); m[k] = base64.b64encode(b.getvalue()).decode(); print('shadow off', k, int(sh.sum()))
 open(p, 'w').write(json.dumps(d, separators=(',', ':')))
