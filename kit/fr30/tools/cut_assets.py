@@ -46,9 +46,9 @@ def cut_clothes(path):
     C = {'rack_color': cc(39), 'rack_red': cc(45), 'rack_blue': cc(30), 'rack_dark': cc(73), 'rack_white': cc(74),
          'coat_a': cc(101), 'coat_b': cc(102), 'coat_c': cc(108), 'coat_d': cc(112),
          'mann_a': cc(8), 'mann_b': cc(9), 'mann_c': cc(10), 'mann_d': cc(12), 'stand_a': cc(113), 'stand_b': cc(114), 'stand_c': cc(116),
-         'table': cc(62), 'shelf_fold': cc(99), 'fold_a': cc(104), 'fold_b': cc(106), 'fold_c': cc(107),
-         'shoe_a': cc(18), 'shoe_b': cc(19), 'shoe_c': cc(23), 'cubicle': cc(47), 'shelf_hats': cc(54), 'bust_a': cc(85), 'bust_b': cc(87), 'bust_c': cc(88),
-         'mirror_gold': (49, 296, 79, 317), 'mirror_silver': (81, 296, 110, 317), 'mirror_oval': (145, 425, 158, 453), 'mirror_oval2': (146, 472, 158, 492)}
+         'table': cc(62), 'shelf_fold': cc(99), 'fold_a': (cc(104)[0], cc(104)[1], cc(104)[2], cc(104)[1] + 21), 'fold_b': cc(106), 'fold_c': cc(107),
+         'shoe_a': cc(18), 'shoe_b': cc(19), 'shoe_c': cc(23), 'cubicle': cc(47), 'shelf_hats': (cc(54)[0], cc(54)[1], cc(54)[0] + 66, cc(54)[3]), 'bust_a': cc(85), 'bust_b': cc(87), 'bust_c': cc(88),
+         'mirror_gold': (49, 296, 79, 317), 'mirror_silver': (81, 296, 111, 317), 'mirror_oval': (144, 422, 160, 454), 'mirror_oval2': (146, 472, 158, 492)}
     return {k: b64(trim(sh.crop(v))) for k, v in C.items()}
 
 if a.merge and a.clothes:

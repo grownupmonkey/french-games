@@ -45,11 +45,28 @@ function buildStoreBG(){
 }
 /* things that stand in front of the wall and must be depth-sorted with people */
 function wS(cx,cy,rx,ry){shadow(cx,cy,rx,ry,.24);}
+/* the fitting booth is painted here (the pack's cubicle piece is built from loose parts that do not line up) */
+let CABN=null;
+function cabineArt(){return CABN||(CABN=mk(44,78,A=>{
+  const wall='#e6cfc4',wood='#a8743a',cur='#8f9cc4';
+  A.rect(4,7,39,72,wall);for(let x=12;x<=34;x+=11)A.fill(x,9,x,70,shade(wall,-.14));
+  A.rect(8,56,35,59,'#b98450');A.fill(9,60,10,68,'#8a5a2a');A.fill(33,60,34,68,'#8a5a2a');A.fill(9,59,34,59,shade('#b98450',-.3));
+  A.fill(29,13,34,14,'#c9c2b4');A.rect(28,15,35,30,'#f2eee4');A.fill(28,28,35,30,shade('#f2eee4',-.18));
+  A.rect(0,3,3,76,wood);A.rect(40,3,43,76,wood);
+  A.rect(0,0,43,7,'#8a5a2a');A.fill(2,2,41,2,'#c08a4e');
+  A.fill(2,27,41,27,'#c9c2b4');
+  for(const[x0,x1]of[[4,15],[28,39]]){
+    A.rect(x0,28,x1,72,cur);
+    for(let x=x0;x<=x1;x++){const k=(x-x0)%3;A.fill(x,29,x,72,k===0?shade(cur,-.2):k===1?shade(cur,.14):cur);}
+    for(let x=x0+1;x<=x1;x+=3)A.fill(x,26,x,28,'#e8c070');
+    A.fill(x0,72,x1,73,shade(cur,-.35));}
+  A.rect(0,73,43,77,'#7a4a22');A.fill(0,73,43,73,'#a8743a');
+}));}
 const PROPS=[
-  {k:'island',ax:244,ay:170,base:176,draw(){wS(244,177,30,4);drawIm('c_table',222,160);drawIm('c_table',246,160);drawIm('c_fold_b',220,147);drawIm('c_fold_a',242,137);drawIm('c_stand_a',270,140);}},
+  {k:'island',ax:244,ay:170,base:176,draw(){wS(244,177,30,4);drawIm('c_table',222,160);drawIm('c_table',246,160);drawIm('c_fold_a',220,141);drawIm('c_fold_b',244,148);drawIm('c_stand_a',270,140);}},
   {k:'plantL',ax:133,ay:96,base:100,draw(){wS(136,101,6,2);drawIm('g_plant2',131,86);}},
   {k:'plantR',ax:234,ay:96,base:100,draw(){wS(237,101,6,2);drawIm('g_plant1',232,86);}},
-  {k:'cabine',ax:440,ay:200,base:216,draw(){wS(440,217,26,3);drawIm('c_cubicle',420,127);drawIm('c_mirror_oval',402,188);}}
+  {k:'cabine',ax:440,ay:200,base:216,draw(){wS(440,217,26,3);ctx.drawImage(cabineArt(),418,138);drawIm('c_mirror_oval',402,188);}}
 ];
 const HOT={
   hauts:{r:[8,38,132,88],stand:[70,100],tag:'Hauts'},
