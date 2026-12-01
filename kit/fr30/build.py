@@ -29,6 +29,8 @@ TARGETS = {
                    art=['marche-art.js'], engine=['marche-core.js', 'place.js', 'marche-store.js', 'marche-cook.js', 'marche-end.js'], groups=['g', 'p', 'k', 't', 'l']),
     'style': dict(title='Mon style — La colocation', out='03-mon-style.html', css=['marche.css', 'style.css'], data='style-data.js',
                   art=['marche-art.js', 'style-art.js'], engine=['marche-core.js', 'place.js', 'style-shop.js', 'style-end.js'], groups=['g', 'c', 'l']),
+    'metiers': dict(title='Le salon des métiers — La colocation', out='04-le-salon-des-metiers.html', css=['marche.css', 'metiers.css'], data='metiers-data.js',
+                    art=['marche-art.js', 'style-art.js'], engine=['marche-core.js', 'place.js', 'metiers-hall.js', 'metiers-end.js'], groups=['g', 'c', 'l', 'm']),
 }
 T = TARGETS[target]
 assets = {k: v for k, v in assets.items() if k in T['groups']}
