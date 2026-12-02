@@ -248,15 +248,17 @@ function startWeek(){mode='week';clearUI();const a=APP(G.choice),W=weekOf(a),A=s
 const W_=480;
 function fitOf(id){const a=APP(id);let needs=0,wish=0,mood=0;const fails=[];
   Object.keys(a.facts).forEach(f=>{if(!holds(a,f))return;const F=a.facts[f];if(F.kind==='bad'&&F.crit)F.crit.forEach(c=>{if(!fails.includes(c))fails.push(c);});if(F.wish&&G.wish&&F.wish[G.wish])wish+=F.wish[G.wish];if(F.wk)mood+=F.wk.mood||0;});
-  needs=NEEDS.length-fails.length;return{needs,fails,wish,mood};}
+  /* the week's mood: a bad surprise you saw coming counts half */
+  const wk=Object.keys(a.facts).filter(f=>holds(a,f)&&a.facts[f].wk).map(f=>{const m=a.facts[f].wk.mood||0,k=G.known[id].includes(f);return k&&m<0?Math.ceil(m/2):m;});
+  needs=NEEDS.length-fails.length;return{needs,fails,wish,mood:wk.reduce((x,y)=>x+y,0)};}
 function startVerdict(){mode='verdict';clearUI();const a=APP(G.choice),fit=fitOf(a.id),known=G.known[a.id],all=Object.keys(a.facts).filter(f=>holds(a,f));
   onFrame=()=>drawFlat(sheet(a),T);
-  const missed=all.filter(f=>!known.includes(f));const great=fit.fails.length===0&&fit.wish>=0,bad=fit.fails.includes('chat')||fit.fails.length>=2;
+  const missed=all.filter(f=>!known.includes(f));const great=fit.fails.length===0&&fit.wish>=0&&fit.mood>=0,bad=fit.fails.includes('chat')||fit.fails.length>=2||fit.mood<=-4;G.verdict=great?'great':bad?'bad':'mixed';
   const verdict=great?`« ${a.name}, c’est la coloc parfaite ! Merci, tu as bien choisi. »`:bad?`« Hum… ${a.name} est sympa, mais on va avoir des problèmes. La prochaine fois, on pose plus de questions ! »`:`« ${a.name} n’est pas parfait${a.g==='f'?'e':''}, mais personne n’est parfait. On va s’arranger ! »`;
   el(`<div class="overlay side" id="vdp"><div class="checkcard"><h2>Le verdict d’Inès</h2><p class="memo">${esc(verdict)}</p>
     <div class="kcols"><div><h3>Ce qu’on savait</h3>${known.map(f=>`<p>✓ ${esc(a.facts[f].t)}</p>`).join('')||'<p>—</p>'}</div><div><h3>Ce qu’on ne savait pas</h3>${missed.map(f=>`<p>? ${esc(a.facts[f].t)}</p>`).join('')||'<p>Rien !</p>'}</div></div>
     <div class="cbtns"><button class="btn" id="vdGo">Continuer →</button></div></div></div>`);
-  $('#vdGo').onclick=()=>fadeTo(startReflect,500);}
+  G.verdictText=verdict;$('#vdGo').onclick=()=>fadeTo(startReflect,500);}
 
 /* ---------- reflection and bilan ---------- */
 function startReflect(){mode='reflect';clearUI();onFrame=()=>{drawFlat(null,T);ctx.fillStyle='rgba(20,12,30,.78)';ctx.fillRect(0,0,W,H);};
@@ -278,11 +280,26 @@ function startBilan(){mode='bilan';clearUI();onFrame=()=>{drawFlat(sheet(APP(G.c
   el(`<div class="bilan"><h2>Bilan · La nouvelle coloc</h2><div class="stars">${'★'.repeat(stars)}<i>${'★'.repeat(3-stars)}</i></div><div class="bscore">${S.total} <small>/ 100</small></div>
     <div class="bstats"><div><b>${S.lang}</b><span>Langue (questions et phrases)</span></div><div><b>${S.enq}</b><span>Enquête (faits importants)</span></div><div><b>${S.col}</b><span>La coloc (${esc(a.name)})</span></div></div>
     <p class="small">${G.q.ok} questions bien construites, ${G.q.bad} « Pardon ? » · ${G.typ.n} phrases écrites</p>
-    <div class="cbtns"><button class="btn" id="bAgain">Nouvelle partie (autres surprises !)</button></div><a class="bhome" href="../index.html">← Retour aux jeux</a></div>`);
-  $('#bAgain').onclick=()=>{startBilan.paid=0;newGame();fadeTo(startIntro);};}
+    <div class="cbtns"><button class="btn sec" id="bPic">Télécharger ma fiche de coloc</button><button class="btn" id="bAgain">Nouvelle partie (autres surprises !)</button></div><a class="bhome" href="../index.html">← Retour aux jeux</a></div>`);
+  $('#bPic').onclick=()=>downloadFiche(S);$('#bAgain').onclick=()=>{startBilan.paid=0;newGame();fadeTo(startIntro);};}
+function wrapText(g,t,x,y,w,lh){const words=t.split(' ');let line='';for(const wd of words){const test=line?line+' '+wd:wd;if(g.measureText(test).width>w&&line){g.fillText(line,x,y);y+=lh;line=wd;}else line=test;}if(line){g.fillText(line,x,y);y+=lh;}return y;}
+function downloadFiche(S){const a=APP(G.choice),c=document.createElement('canvas');c.width=900;c.height=1240;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  g.fillStyle='#fbf3e4';g.fillRect(0,0,900,1240);g.fillStyle=a.col;g.fillRect(0,0,900,96);g.fillStyle='#fff';g.font='700 46px Pix, monospace';g.textAlign='center';g.fillText('FICHE DE COLOC',450,64);
+  g.fillStyle='#efe6d2';g.fillRect(40,130,220,300);g.drawImage(sheet(a),3*6*16,0,16,32,78,136,144,288);
+  g.textAlign='left';g.fillStyle='#2a1c10';g.font='700 44px Pix, monospace';g.fillText(a.name+', '+a.age+' ans',290,180);g.font='28px Pix, monospace';g.fillStyle='#6a4a28';g.fillText(a.job,290,222);
+  g.fillStyle='#2a1c10';g.font='24px Pix, monospace';let y=wrapText(g,'Choisi'+(a.g==='f'?'e':'')+' par '+(look.name||'toi')+' et Inès. Ton souhait : '+((WISHES.find(w=>w.id===G.wish)||{}).t||'—')+'.',290,270,570,32);
+  g.font='italic 24px Pix, monospace';y=wrapText(g,(G.mail||[]).join(' '),290,y+10,570,32);
+  g.font='700 30px Pix, monospace';g.fillStyle='#2a7a44';g.fillText('Ce qu’on savait',40,480);g.fillStyle='#a8452e';g.fillText('Les surprises',470,480);
+  g.font='22px Pix, monospace';g.fillStyle='#2a1c10';const known=G.known[a.id],all=Object.keys(a.facts).filter(f=>holds(a,f)),miss=all.filter(f=>!known.includes(f)&&a.facts[f].wk);
+  let y1=520;known.slice(0,8).forEach(f=>{y1=wrapText(g,'✓ '+a.facts[f].t,40,y1,400,28)+6;});let y2=520;miss.slice(0,8).forEach(f=>{y2=wrapText(g,'! '+a.facts[f].t,470,y2,400,28)+6;});
+  const yy=Math.max(y1,y2)+30;g.fillStyle='#1f2a44';g.fillRect(40,yy,820,4);g.font='700 28px Pix, monospace';g.fillStyle='#2a1c10';g.fillText('Le verdict d’Inès :',40,yy+50);
+  g.font='24px Pix, monospace';const ye=wrapText(g,G.verdictText||'',40,yy+90,820,32);
+  g.font='700 30px Pix, monospace';g.textAlign='center';g.fillText('Score : '+S.total+' / 100   ·   Langue '+S.lang+'   ·   Enquête '+S.enq+'   ·   Coloc '+S.col,450,Math.min(1200,ye+50));
+  const out=document.createElement('canvas');out.width=900;out.height=Math.min(1240,ye+100);out.getContext('2d').drawImage(c,0,0);
+  out.toBlob(bl=>{const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download='fiche-de-coloc-'+a.id+'.png';document.body.appendChild(l);l.click();setTimeout(()=>{URL.revokeObjectURL(l.href);l.remove();},500);});}
 
 /* ---------- start (test hooks: #hub, #iv:<id>, #visit:<id>, #decide, #week:<id>, #bilan, #creator) ---------- */
-window.__G=()=>G;window.__cscene=(id,app,V,t)=>cScene(id,sheet(APP(app)),t||.5,V).toDataURL();window.__room=(app,V)=>{G.V[app]=V;return roomCanvas(APP(app)).toDataURL();};window.__zones=()=>ZONES;window.__check=check;window.__parse=t=>parseQ(t.map(x=>({t:x})));
+window.__G=()=>G;window.__cscene=(id,app,V,t)=>cScene(id,sheet(APP(app)),t||.5,V).toDataURL();window.__room=(app,V)=>{G.V[app]=V;return roomCanvas(APP(app)).toDataURL();};window.__zones=()=>ZONES;window.__fiche=()=>{const S=scores();const o=URL.createObjectURL;let got=null;URL.createObjectURL=b=>{got=b;return o.call(URL,b);};downloadFiche(S);return 1;};window.__check=check;window.__parse=t=>parseQ(t.map(x=>({t:x})));
 Promise.all([loadAll(),document.fonts?document.fonts.load('28px Pix'):0]).then(()=>{buildAv();newGame();requestAnimationFrame(frame);window.__ready=1;
   const[h,b]=location.hash.replace('#','').split(':');if(h)G.wish='calme';
   const A=b&&G.apps.includes(b)?b:G.apps[0];

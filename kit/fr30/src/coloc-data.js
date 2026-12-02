@@ -146,7 +146,7 @@ const POOL=[
    {z:'book',name:'le cahier',t:V=>'Un vieux cahier de recettes de sa grand-mère, plein de taches de sauce.',f:V=>['cuisine']}]}
 },
 /* ------------------------------------------------------------------ Chloé ------------------------------------------------------------------ */
-{id:'chloe',name:'Chloé',g:'f',age:24,job:'influenceuse',look:{body:8,eyes:6,hair:[5,3],outfit:[4,3]},col:'#e0588a',
+{id:'chloe',name:'Chloé',g:'f',age:24,job:'influenceuse',look:{body:1,eyes:6,hair:[5,3],outfit:[4,3]},col:'#e0588a',
  vary:{chat:[true,true,false]},
  avail:[[0,19,22],[1,17,22],[2,11,22],[3,10,18]],
  msg:V=>'Coucou ! Moi, c’est Chloé, 24 ans. Je fais des vidéos de mode et de cuisine pour mes 12 000 abonnés ! Je suis drôle, sociable et toujours de bonne humeur. Je suis libre presque tout le temps : jeudi soir, vendredi soir, samedi (11 h–22 h) et dimanche (10 h–18 h). Écris-moi !',
@@ -245,6 +245,112 @@ const POOL=[
    {z:'micro',name:'le micro-ondes',t:V=>'Un micro-ondes avec une étiquette : « À BENOÎT – NE PAS FAIRE DISPARAÎTRE ».',f:V=>['micro']},
    {z:'books',name:'les cahiers',t:V=>'Des cahiers de comptes très bien rangés. Et des reçus de loyer : tous payés le 1er.',f:V=>['loyer','compt']},
    {z:'hat',name:'le chapeau',t:V=>'Un chapeau haut-de-forme. Dedans… un autre chapeau.',f:V=>['magie']}]}
+},
+/* ------------------------------------------------------------------ Amira ------------------------------------------------------------------ */
+{id:'amira',name:'Amira',g:'f',age:23,job:'infirmière',look:{body:6,eyes:5,hair:[6,3],outfit:[5,1]},col:'#3aa6a0',
+ vary:{julien:['souvent','souvent','rare']},
+ avail:[[0,19,22],[1,18,21],[2,14,20],[3,10,13]],
+ msg:V=>'Bonjour ! Je m’appelle Amira, j’ai 23 ans et je suis infirmière à l’hôpital. Je travaille souvent la nuit, alors je suis très discrète. Je cuisine santé et je cours tous les matins. Je suis libre jeudi soir, vendredi soir (18 h–21 h), samedi après-midi (14 h–20 h) et dimanche matin (10 h–13 h).',
+ facts:{
+  infirm:{t:'Elle est infirmière et travaille souvent la nuit.',kind:'neutral'},
+  julien:{t:'Son copain Julien est là presque tous les jours… et il ne paie pas de loyer.',kind:'bad',wish:{calme:-1},if:V=>V.julien==='souvent',
+    wk:{d:1,scene:'w_shower',k:'Mardi : Julien est là, comme prévu. Vous avez fixé une règle : trois soirs par semaine, maximum.',u:'Mardi, 7 h : un inconnu sort de la douche. « Salut, moi c’est Julien ! » Il mange ton yogourt et repart avec ta serviette.',mood:-3}},
+  julienrare:{t:'Son copain Julien habite à Québec : il vient rarement.',kind:'good',if:V=>V.julien==='rare',wk:{d:4,scene:'w_julien',k:'Vendredi : Julien arrive de Québec pour la fin de semaine. Il apporte des cretons pour tout le monde !',u:'Vendredi : Julien arrive de Québec pour la fin de semaine. Il apporte des cretons pour tout le monde !',mood:1}},
+  nuit:{t:'Elle dort le jour, de 9 h à 16 h.',kind:'neutral',wk:{d:2,scene:'w_sleepday',k:'Mercredi après-midi : Amira dort. Vous parlez tout bas, comme prévu.',u:'Mercredi après-midi : tu passes l’aspirateur… Amira sort de sa chambre, les yeux rouges : « Je DORS ! »',mood:-1}},
+  propre:{t:'Elle est très propre et organisée.',kind:'good'},
+  loyer:{t:'Elle paie toujours son loyer à temps.',kind:'good',crit:['loyer'],wk:{d:5,scene:'w_rent',k:'Le 1er : le loyer d’Amira est payé, avec un petit mot gentil.',u:'Le 1er : le loyer d’Amira est payé, avec un petit mot gentil.',mood:1}},
+  cuisine:{t:'Elle cuisine des repas santé… et elle partage.',kind:'good',wish:{cuisine:1},wk:{d:3,scene:'w_lentils',k:'Jeudi : Amira prépare une soupe aux lentilles pour tout le monde. Inès en reprend trois fois.',u:'Jeudi : Amira prépare une soupe aux lentilles pour tout le monde. Inès en reprend trois fois.',mood:2}},
+  course:{t:'Elle court 10 km tous les matins.',kind:'good',wish:{sport:1},wk:{d:6,scene:'w_run',k:'Dimanche matin : Amira t’invite à courir avec elle. Après 2 km, tu marches. Elle rit gentiment.',u:'Dimanche matin : Amira t’invite à courir avec elle. Après 2 km, tu marches. Elle rit gentiment.',mood:1}},
+  stable:{t:'Elle a un poste permanent à l’hôpital : elle veut rester.',kind:'good'},
+  nochat:{t:'Elle n’a pas d’animaux.',kind:'good',crit:['chat']},
+  calme:{t:'Elle est calme et discrète.',kind:'good',wish:{calme:1}},
+  serieuse:{t:'Elle est sérieuse : elle n’aime pas les fêtes.',kind:'neutral',wish:{drole:-1}}
+ },
+ ans:{
+  habite:V=>({a:'J’habite avec ma sœur, mais elle déménage à Toronto. L’appartement est trop cher pour moi seule.'}),
+  travail:V=>({a:'Je suis infirmière à l’hôpital Notre-Dame. Je travaille souvent la nuit.',f:['infirm'],note:{m:['{S} est infirmière.','{S} travaille souvent la nuit.','{S} travaille la nuit.','{S} est infirmière à l’hôpital.'],v:['est','travaille']}}),
+  leve:V=>({a:'Ça dépend ! Après une nuit de travail, je me couche à 9 h et je me lève à 16 h.',f:['nuit'],note:{m:['{S} dort le jour.','{S} se lève à 16 h.','{S} se couche à 9 h.'],v:['dort','lève','couche']}}),
+  couche:V=>({a:'Quand je ne travaille pas, je me couche vers 22 h. Je suis très calme.',f:['calme']}),
+  animaux:V=>({a:'Non, pas d’animaux. Avec mon horaire, c’est impossible.',f:['nochat'],note:{m:['{S} n’a pas d’animaux.','{S} n’a pas d’animal.'],v:['a']}}),
+  musique:V=>({a:'J’écoute de la musique avec des écouteurs. Je ne veux déranger personne.',f:['calme']}),
+  cuisine:V=>({a:'Oui ! Je fais des repas santé : des soupes, des salades, du riz. Et je partage toujours !',f:['cuisine'],note:{m:['{S} cuisine des repas santé.','{S} cuisine souvent.','{S} fait des repas santé.','{S} partage ses repas.'],v:['cuisine','fait','partage']}}),
+  amis:V=>V.julien==='souvent'?({a:'Pas vraiment… Il y a seulement mon copain, Julien. Il vient… de temps en temps.'}):({a:'Rarement. Mon copain Julien habite à Québec, alors il vient une fin de semaine par mois.',f:['julienrare']}),
+  loyer:V=>({a:'Oui, toujours le premier. Je suis très organisée.',f:['loyer','propre'],note:{m:['{S} paie toujours son loyer à temps.','{S} paie son loyer le premier du mois.','{S} paie son loyer à temps.'],v:['paie']}}),
+  menage:V=>({a:'Oui, chaque semaine. À l’hôpital, tout doit être propre… chez moi aussi !',f:['propre']}),
+  sport:V=>({a:'Je cours 10 km tous les matins. Tu veux venir avec moi ?',f:['course'],note:{m:['{S} court tous les matins.','{S} court 10 km tous les matins.','{S} fait de la course.'],v:['court','fait']}}),
+  quitte:V=>({a:'Ma sœur part à Toronto pour son travail. Je ne peux pas payer le loyer seule.'}),
+  ancien:V=>V.julien==='souvent'?({a:'Je trouvais ma sœur super… mais elle disait que Julien était toujours là. Je ne comprends pas pourquoi !',f:['julien']}):({a:'Ma sœur est ma meilleure amie. On faisait la cuisine ensemble tous les dimanches.',f:['cuisine']}),
+  petit:V=>({a:'Quand j’étais petite, je soignais mes poupées. Je voulais déjà être infirmière !'}),
+  weekend:V=>V.julien==='souvent'?({a:'Le samedi, je vais au marché avec Julien. Le dimanche, je cours et je cuisine… avec Julien.',f:['julien']}):({a:'Le samedi, je vais au marché Jean-Talon. Le dimanche, je cours et je cuisine pour la semaine.',f:['cuisine']}),
+  futur:V=>({a:'L’année prochaine, je resterai à l’hôpital : j’ai un poste permanent. Je ferai peut-être une maîtrise.',f:['stable']}),
+  coloc:V=>({a:'J’aimerais une coloc calme, où on respecte le sommeil des autres.',f:['nuit','serieuse']})
+ },
+ posts:V=>[{scene:'p_run',cap:'6 h du matin : 10 km avant d’aller dormir !',f:['course']},{scene:'p_lentils',cap:'Soupe aux lentilles pour toute la semaine. Qui en veut ?',f:['cuisine']},
+   V.julien==='souvent'?{scene:'p_couple',cap:'Julien et moi, encore une soirée à la maison. (Il habite presque ici !)',f:['julien']}:{scene:'p_couple',cap:'Julien est venu de Québec ! Une fin de semaine par mois, c’est court…',f:['julienrare']}],
+ ref:{who:'Yasmine, sa sœur',a:V=>V.julien==='souvent'?'Amira est parfaite : propre, gentille, elle paie toujours. Mais son copain Julien… il habitait chez nous sans payer ! Il mangeait tout.':'Ma sœur ? La meilleure coloc du monde. Mais attention : quand elle dort le jour, il faut être silencieux !',f:V=>V.julien==='souvent'?['loyer','julien']:['loyer','nuit']},
+ gossip:{who:'M. Nguyen, le concierge de son immeuble',a:V=>V.julien==='souvent'?'Le jeune homme, Julien ? Je pensais qu’il habitait ici ! Il a même un double des clés.':'Mademoiselle Amira ? Très discrète. Je la vois partir à l’hôpital le soir.',f:V=>V.julien==='souvent'?['julien']:['infirm','calme']},
+ room:{style:'amira',clues:[
+   {z:'brush',name:'les brosses à dents',t:V=>V.julien==='souvent'?'Deux brosses à dents, un rasoir et un chandail d’homme sur la chaise. Hum…':'Une seule brosse à dents. Tout est parfaitement rangé.',f:V=>V.julien==='souvent'?['julien']:['propre']},
+   {z:'curtain',name:'les rideaux',t:V=>'Des rideaux très épais et noirs : pour dormir le jour.',f:V=>['nuit']},
+   {z:'boxes',name:'les boîtes repas',t:V=>'Des boîtes repas pour toute la semaine : riz, soupe, salade.',f:V=>['cuisine']},
+   {z:'bib',name:'le dossard',t:V=>'Un dossard au mur : « Marathon de Montréal – 3 h 52 ».',f:V=>['course']},
+   {z:'uniform',name:'l’uniforme',t:V=>'Un uniforme d’infirmière, bien repassé, et un horaire de nuit.',f:V=>['infirm']}]}
+},
+/* ------------------------------------------------------------------ Léo ------------------------------------------------------------------ */
+{id:'leo',name:'Léo',g:'m',age:19,job:'étudiant en informatique',look:{body:4,eyes:1,hair:[3,1],outfit:[3,3]},col:'#5aa469',
+ vary:{serpent:[true,false],crie:[true,false]},
+ avail:[[0,19,22],[1,18,22],[2,15,20],[3,15,20]],
+ msg:V=>'Salut ! Je m’appelle Léo, j’ai 19 ans. J’étudie l’informatique à l’université. Je suis relax, drôle et je ne fais jamais de problèmes. Mes parents paient mon loyer, donc pas de stress ! Je suis libre jeudi et vendredi soir, samedi et dimanche après-midi (15 h–20 h).',
+ facts:{
+  etud:{t:'Il étudie l’informatique à l’université.',kind:'neutral'},
+  parents:{t:'Ses parents paient son loyer, toujours à temps.',kind:'good',crit:['loyer'],wk:{d:5,scene:'w_rent',k:'Le 1er : le loyer de Léo arrive… avec un message de sa mère : « Mange des légumes, mon chéri ! »',u:'Le 1er : le loyer de Léo arrive… avec un message de sa mère : « Mange des légumes, mon chéri ! »',mood:1}},
+  crie:{t:'Il joue en ligne la nuit et il crie très fort.',kind:'bad',crit:['bruit'],wish:{calme:-1},if:V=>V.crie,
+    wk:{d:0,scene:'w_gamenoise',k:'Lundi, 1 h : Léo joue en ligne… avec le casque que vous lui avez acheté. Silence !',u:'Lundi, 1 h du matin : « GO GO GO ! NOOOON ! » Léo joue en ligne. Inès tape sur le mur.',mood:-2}},
+  casque:{t:'Il joue avec un casque, très silencieusement.',kind:'good',crit:['bruit'],if:V=>!V.crie,wk:{d:0,scene:'w_gamequiet',k:'Lundi soir : Léo joue avec son casque. On entend seulement des petits clics.',u:'Lundi soir : Léo joue avec son casque. On entend seulement des petits clics.',mood:1}},
+  serpent:{t:'Il a un serpent, Spaghetti.',kind:'bad',if:V=>V.serpent,
+    wk:{d:3,scene:'w_snake',k:'Jeudi : vous saviez pour Spaghetti, alors son terrarium est bien fermé. Inès lui dit même bonjour.',u:'Jeudi matin : Inès ouvre le tiroir des ustensiles… Spaghetti, le serpent de Léo, est dedans ! Elle crie si fort que M. Côté appelle la police.',mood:-3}},
+  jouet:{t:'Le « serpent » de ses photos est un jouet en caoutchouc.',kind:'neutral',if:V=>!V.serpent,wk:{d:3,scene:'w_snake',k:'Jeudi : Léo cache son serpent en caoutchouc dans le frigo. Vous le saviez : vous riez.',u:'Jeudi : Inès ouvre le frigo… un serpent ! Elle crie. C’est un jouet en caoutchouc. Léo rit pendant une heure.',mood:0}},
+  nouilles:{t:'Il mange des nouilles instantanées à tous les repas.',kind:'neutral',wish:{cuisine:-1},wk:{d:2,scene:'w_noodles',k:'Mercredi : Léo cuisine… des nouilles instantanées. Il dit que c’est « gastronomique ».',u:'Mercredi : Léo cuisine… des nouilles instantanées. Il dit que c’est « gastronomique ».',mood:0}},
+  drole:{t:'Il est très drôle et toujours de bonne humeur.',kind:'good',wish:{drole:1},wk:{d:1,scene:'w_games',k:'Mardi soir : Léo organise une soirée jeux de société. Même Inès gagne une partie !',u:'Mardi soir : Léo organise une soirée jeux de société. Même Inès gagne une partie !',mood:2}},
+  stable:{t:'Il étudie ici encore trois ans.',kind:'good'},
+  sport:{t:'Il ne fait pas de sport : « Mes doigts font de l’exercice ! »',kind:'neutral',wish:{sport:-1}},
+  midi:{t:'Il se lève à midi.',kind:'neutral'},
+  nochat:{t:'Il n’a pas de chat.',kind:'good',crit:['chat']},
+  vaisselle:{t:'Il laisse sa vaisselle dans l’évier… pendant des jours.',kind:'bad',wk:{d:4,scene:'w_dishes',k:'Vendredi : la règle de la vaisselle fonctionne ! Léo lave… une assiette.',u:'Vendredi : l’évier est plein. Il y a quelque chose de vert dans un bol. Ça bouge ?',mood:-1}}
+ },
+ ans:{
+  habite:V=>({a:'J’habite en résidence à l’université. Ma chambre est minuscule : mon ordi prend toute la place !'}),
+  travail:V=>({a:'Je suis étudiant en informatique. Plus tard, je veux créer des jeux vidéo.',f:['etud'],note:{m:['{S} étudie l’informatique.','{S} est étudiant en informatique.','{S} étudie l’informatique à l’université.'],v:['étudie','est']}}),
+  leve:V=>({a:'Je me lève à midi. Mes cours commencent à 13 h, c’est parfait !',f:['midi']}),
+  couche:V=>V.crie?({a:'Je me couche vers 2 h. Le soir, je joue en ligne avec mes amis. On s’amuse beaucoup… on crie un peu.',f:['crie'],note:{m:['{S} se couche vers 2 h.','{S} se couche à 2 h.','{S} joue en ligne le soir.','{S} crie un peu la nuit.'],v:['couche','joue','crie']}})
+                  :({a:'Je me couche vers 1 h. Je joue un peu en ligne, mais avec mon casque. Personne ne m’entend.',f:['casque'],note:{m:['{S} se couche vers 1 h.','{S} se couche à 1 h.','{S} joue avec un casque.'],v:['couche','joue']}}),
+  animaux:V=>V.serpent?({a:'Oui ! J’ai un serpent, Spaghetti. Il est super gentil. Il dort dans un terrarium… normalement.',f:['serpent','nochat'],note:{m:['{S} a un serpent.','{S} a un serpent qui s’appelle Spaghetti.'],v:['a']}})
+                      :({a:'Non. Le serpent sur mes photos ? C’est un jouet en caoutchouc. Je fais des blagues avec !',f:['jouet','nochat'],note:{m:['{S} n’a pas d’animaux.','{S} n’a pas d’animal.'],v:['a']}}),
+  musique:V=>({a:'J’écoute de la musique de jeux vidéo. C’est la meilleure musique du monde !'}),
+  cuisine:V=>({a:'Je fais des nouilles instantanées. Il y a quatre saveurs, alors c’est varié !',f:['nouilles'],note:{m:['{S} mange des nouilles instantanées.','{S} fait des nouilles instantanées.','{S} ne cuisine pas.','{S} ne cuisine jamais.'],v:['mange','fait','cuisine']}}),
+  amis:V=>({a:'Mes amis viennent jouer à des jeux de société le mardi. Tu peux jouer avec nous !',f:['drole']}),
+  loyer:V=>({a:'Oui ! Mes parents paient le premier du mois. Ma mère est très organisée.',f:['parents'],note:{m:['Ses parents paient son loyer.','Ses parents paient son loyer à temps.','Ses parents paient son loyer le premier du mois.','{S} paie toujours son loyer à temps.'],v:['paient','paie']}}),
+  menage:V=>({a:'Euh… oui. Une fois par mois. Ou deux. La vaisselle, c’est plus difficile.',f:['vaisselle']}),
+  sport:V=>({a:'Non. Mes doigts font de l’exercice sur le clavier, ça compte ?',f:['sport']}),
+  quitte:V=>({a:'En résidence, on n’a pas le droit d’avoir… certaines choses. Et la cuisine est trop petite.'}),
+  ancien:V=>V.crie?({a:'Je trouvais mon coloc de résidence cool, mais il se plaignait du bruit la nuit. Je ne sais pas pourquoi !',f:['crie']}):({a:'Je trouvais mon coloc génial. On jouait ensemble tous les soirs… en silence, avec nos casques.',f:['casque']}),
+  petit:V=>({a:'Quand j’étais petit, je démontais les ordinateurs de mon père. Il n’était pas toujours content !'}),
+  weekend:V=>({a:'Le samedi, je dors. Le dimanche, je joue à des jeux vidéo. Parfois, je vais chez mes parents pour manger un vrai repas.',f:['nouilles']}),
+  futur:V=>({a:'L’année prochaine, je ferai un stage dans une compagnie de jeux vidéo. Et je resterai ici trois ans, jusqu’à la fin de mes études.',f:['stable'],note:{m:['{S} restera ici trois ans.','{S} fera un stage.','{S} fera un stage dans une compagnie de jeux vidéo.'],v:['restera','fera']}}),
+  coloc:V=>({a:'J’aimerais une coloc relax, avec des gens qui aiment jouer. Et un bon internet !',f:['drole']})
+ },
+ posts:V=>[{scene:'p_snake',cap:V.serpent?'Spaghetti dit bonjour à mes abonnés !':'Mon nouveau « serpent » ! Ma mère a crié. Trop drôle.',f:[V.serpent?'serpent':'jouet']},
+   {scene:'p_gaming',cap:V.crie?'3 h du matin : on a gagné le tournoi !!! Mes voisins ne sont pas contents.':'Tournoi en ligne ce soir. Casque sur la tête, silence total.',f:[V.crie?'crie':'casque']},
+   {scene:'p_noodles',cap:'Souper gastronomique : nouilles poulet ET nouilles bœuf.',f:['nouilles']}],
+ ref:{who:'Thomas, son coloc de résidence',a:V=>(V.crie?'Léo est super drôle, vraiment. Mais la nuit… « GO GO GO ! » à 3 h du matin. J’ai acheté des bouchons d’oreilles.':'Léo ? Le coloc le plus drôle ! La vaisselle, par contre…')+(V.serpent?' Et Spaghetti s’est échappé deux fois.':''),f:V=>(V.crie?['crie','drole']:['drole','vaisselle']).concat(V.serpent?['serpent']:[])},
+ gossip:{who:'Mme Simard, la responsable de la résidence',a:V=>V.serpent?'Léo ? On a trouvé un serpent dans la salle de lavage. Les animaux sont interdits ici !':'Léo ? Gentil garçon. Il a fait peur à tout le monde avec un serpent en caoutchouc !',f:V=>V.serpent?['serpent']:['jouet']},
+ room:{style:'leo',clues:[
+   {z:'terra',name:'le terrarium',t:V=>V.serpent?'Un terrarium avec une lampe chaude. Dedans, un serpent orange qui te regarde. Sur la vitre : « SPAGHETTI ».':'Un terrarium vide… avec un serpent en caoutchouc et une note : « Pour faire peur à maman ».',f:V=>V.serpent?['serpent']:['jouet']},
+   {z:'desk',name:'l’ordinateur',t:V=>V.crie?'Deux gros haut-parleurs et un micro. Pas de casque.':'Un casque avec micro, très confortable. Les haut-parleurs sont débranchés.',f:V=>V.crie?['crie']:['casque']},
+   {z:'cups',name:'les verres',t:V=>'Une pyramide de verres de nouilles instantanées. Très impressionnante.',f:V=>['nouilles']},
+   {z:'dishes',name:'la vaisselle',t:V=>'Une pile de vaisselle sale… depuis combien de jours ?',f:V=>['vaisselle']},
+   {z:'games',name:'les jeux',t:V=>'Une montagne de jeux de société. Sur une boîte : « Mardi soir, 19 h ! »',f:V=>['drole']}]}
 }
-];/* agreement for text about the student: {masc|fém} */
+];
+/* agreement for text about the student: {masc|fém} */
 const ag=s=>s.replace(/\{([^|}]*)\|([^}]*)\}/g,(m,a,b)=>(typeof look!=='undefined'&&look.g==='f')?b:a);
