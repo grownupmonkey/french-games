@@ -43,6 +43,7 @@ Les élèves créent leur voyageur (prénom, genre, teint) dans `voyage.html`. L
 | 30-2 | La colocation : Le marché | `30-3y/02-le-marche.html` | https://grownupmonkey.github.io/french-games/30-3y/02-le-marche.html |
 | 30-3 | La colocation : Mon style | `30-3y/03-mon-style.html` | https://grownupmonkey.github.io/french-games/30-3y/03-mon-style.html |
 | 30-3 | La colocation : Le salon des métiers | `30-3y/04-le-salon-des-metiers.html` | https://grownupmonkey.github.io/french-games/30-3y/04-le-salon-des-metiers.html |
+| 30-3 | La colocation : Photos d’enfance | `30-3y/05-photos-denfance.html` | https://grownupmonkey.github.io/french-games/30-3y/05-photos-denfance.html |
 
 ## Crédits (30-3Y)
 

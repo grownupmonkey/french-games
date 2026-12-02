@@ -14,7 +14,7 @@ const rnd=a=>a[Math.floor(Math.random()*a.length)];
 /* ---------- images (all sprites are embedded in the page) ---------- */
 const IM={};
 function loadAll(){const jobs=[];
-  for(const grp of Object.keys(ASSETS))for(const k in ASSETS[grp])jobs.push(new Promise(r=>{const i=new Image();i.onload=()=>r();i.onerror=()=>r();i.src='data:image/png;base64,'+ASSETS[grp][k];IM[grp+'_'+k]=i;}));
+  for(const grp of Object.keys(ASSETS))for(const k in ASSETS[grp])if(/^iVBOR/.test(ASSETS[grp][k]))jobs.push(new Promise(r=>{const i=new Image();i.onload=()=>r();i.onerror=()=>r();i.src='data:image/png;base64,'+ASSETS[grp][k];IM[grp+'_'+k]=i;}));
   return Promise.all(jobs);}
 const drawIm=(k,x,y,s=1,flip=false,a=1)=>{const i=IM[k];if(!i||!i.width)return;ctx.save();if(a!==1)ctx.globalAlpha=a;
   if(flip){ctx.translate(Math.round(x)+i.width*s,0);ctx.scale(-1,1);ctx.drawImage(i,0,Math.round(y),i.width*s,i.height*s);}else ctx.drawImage(i,Math.round(x),Math.round(y),i.width*s,i.height*s);ctx.restore();};
