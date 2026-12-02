@@ -46,8 +46,8 @@ function startTitle(){mode='title';clearUI();newGame();
   onFrame=()=>{drawAttic(false);ctx.fillStyle='rgba(30,16,10,.45)';ctx.fillRect(0,0,W,H);};
   const have=!!savedLook()&&!!look.name;
   el(`<div class="title"><div class="tlogo">Photos d’enfance</div><div class="tsub">La colocation · jeu 5</div><p class="tp">Quand tu étais petit·e, comment étais-tu ? Ouvre les boîtes du grenier, choisis tes souvenirs et découvre qui tu es aujourd’hui.</p>
-    <div class="tbtns">${have?`<button class="btn" id="tGo">Jouer avec ${esc(look.name)}</button><button class="btn sec" id="tAv">Changer d’avatar</button>`:`<button class="btn" id="tAv">Créer mon avatar</button>`}</div><div class="tkeys">Pas de mauvaises réponses : c’est ton histoire !</div></div>`);
-  if(have)$('#tGo').onclick=()=>{actx();sfx('ok');buildAv();newGame();fadeTo(startIntro,400);};$('#tAv').onclick=()=>{actx();sfx('ok');startCreator();};}
+    <div class="tbtns">${have?`<button class="btn" id="tGo">Jouer avec ${esc(look.name)}</button><button class="btn sec" id="tAv">Changer d’avatar</button>`:`<button class="btn" id="tAv">Créer mon avatar</button>`}${seenList().length?`<button class="btn sec" id="tCol">Mes souvenirs ${seenList().length} / 36</button>`:''}</div><div class="tkeys">Pas de mauvaises réponses : c’est ton histoire !</div></div>`);
+  if(have)$('#tGo').onclick=()=>{actx();sfx('ok');buildAv();newGame();fadeTo(startIntro,400);};$('#tAv').onclick=()=>{actx();sfx('ok');startCreator();};if($('#tCol'))$('#tCol').onclick=()=>{actx();sfx('ok');startCollection();};}
 let crDir=3;
 function startCreator(){mode='creator';clearUI();onFrame=()=>{drawAttic(false);ctx.fillStyle='rgba(30,12,10,.7)';ctx.fillRect(0,0,W,H);};buildCreator();}
 function prevCanvas(l,dir){const c=document.createElement('canvas');c.width=16;c.height=32;c.className='pv';const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(compose(l),dir*6*16,0,16,32,0,0,16,32);return c;}
@@ -98,7 +98,7 @@ function pickMemory(bid,h){const H=HABITS[h];closePanel('boxp');
 function develop(bid,h,mi){mode='develop';clearUI();const H=HABITS[h],m=H.mem[mi],t0=T;let chimed=false;
   onFrame=()=>{drawAttic(false);ctx.fillStyle='rgba(20,10,6,.6)';ctx.fillRect(0,0,W,H);const dev=Math.min(1,(T-t0)/2.6);
     const pc=polaroid(m[1],T,dev);drawPol(pc,118,128,2,0);R_(ctx,104,20,28,8,'rgba(240,214,140,.85)');
-    if(dev>=1&&!chimed){chimed=true;sfx('chime');const b=$('#dvOk');if(b)b.disabled=false;}};
+    if(dev>=1&&!chimed){chimed=true;markSeen(h,mi);sfx('chime');const b=$('#dvOk');if(b)b.disabled=false;}};
   el(`<div class="overlay side" id="memo"><div class="checkcard memocard"><h2>${esc(m[0])}</h2><p class="memo">${esc(ag(m[2]))}</p>
     <div class="cbtns"><button class="btn sec" id="dvOther">← Un autre souvenir</button><button class="btn" id="dvOk" disabled>Dans l’album →</button></div></div></div>`);
   $('#dvOther').onclick=()=>{sfx('pick');pickMemory(bid,h);};
@@ -148,18 +148,39 @@ function startReflect(){mode='reflect';clearUI();onFrame=()=>{ctx.drawImage(FLAT
 function startBilan(){mode='bilan';clearUI();onFrame=()=>{ctx.drawImage(FLAT||(FLAT=buildFlat()),0,0);ctx.fillStyle='rgba(30,14,10,.72)';ctx.fillRect(0,0,W,H);};
   try{if(window.GVJetons&&!startBilan.paid){startBilan.paid=1;GVJetons.award(GAME_ID,1);}}catch(e){}
   const words=BOXES.reduce((n,b)=>n+ag(memOf(b.id).m[2]).split(/\s+/).length,0),mins=Math.max(1,Math.round((Date.now()-G.t0)/60000));
-  const done=LS.get(SAVE+'.seen',[]);BOXES.forEach(b=>{const k=G.picks[b.id].h+':'+G.picks[b.id].m;if(!done.includes(k))done.push(k);});LS.set(SAVE+'.seen',done);
+  BOXES.forEach(b=>markSeen(G.picks[b.id].h,G.picks[b.id].m));const done=seenList();
   el(`<div class="bilan"><h2>Bilan de l’album</h2><div class="stars">★★★</div><p>Bravo ${esc(look.name||'')} ! Tu as lu ${words} mots en français et tu as raconté ton enfance à l’imparfait.</p>
     <div class="bstats"><div><b>4</b><span>souvenirs dans l’album</span></div><div><b>${done.length} / 36</b><span>souvenirs découverts (toutes tes parties)</span></div><div><b>${mins} min</b><span>de lecture</span></div></div>
     <p class="small">Rejoue pour vivre une autre enfance : il y a 36 souvenirs à découvrir !</p>
-    <div class="cbtns"><button class="btn sec" id="bPic">Télécharger mon album</button><button class="btn" id="bAgain">Une autre enfance</button></div><a class="bhome" href="../index.html">← Retour aux jeux</a></div>`);
-  $('#bPic').onclick=downloadAlbum;$('#bAgain').onclick=()=>{startBilan.paid=0;newGame();fadeTo(startAttic,400);};}
+    <div class="cbtns"><button class="btn sec" id="bPic">Télécharger mon album</button><button class="btn sec" id="bCol">Mes souvenirs</button><button class="btn" id="bAgain">Une autre enfance</button></div><a class="bhome" href="../index.html">← Retour aux jeux</a></div>`);
+  $('#bPic').onclick=downloadAlbum;$('#bCol').onclick=()=>{sfx('ok');startCollection(startBilan);};$('#bAgain').onclick=()=>{startBilan.paid=0;newGame();fadeTo(startAttic,400);};}
 function downloadAlbum(){const c=document.createElement('canvas');c.width=920;c.height=1180;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
   g.fillStyle='#34424f';g.fillRect(0,0,c.width,c.height);g.fillStyle='#fbf3e4';g.font='700 46px Pix, monospace';g.textAlign='center';g.fillText('Photos d’enfance · '+look.name,c.width/2,64);
   BOXES.forEach((b,i)=>{const mm=memOf(b.id),pc=polaroid(mm.scene,.4),x=40+(i%2)*440,y=100+((i/2)|0)*480;g.fillStyle='rgba(0,0,0,.35)';g.fillRect(x+10,y+12,pc.width*4,pc.height*4);g.drawImage(pc,x,y,pc.width*4,pc.height*4);
     g.fillStyle='#2a1c10';g.font='700 26px Pix, monospace';g.fillText(mm.m[0],x+pc.width*2,y+pc.height*4-22);});
   g.fillStyle='#fbf3e4';g.font='700 30px Pix, monospace';g.fillText('Aujourd’hui, je suis '+traitsLine()+'.',c.width/2,1100);
   c.toBlob(bl=>{const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='photos-denfance.png';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);});}
+
+
+/* ---------- « Mes souvenirs »: every memory ever developed, kept between plays (36 to unlock) ---------- */
+const seenList=()=>LS.get(SAVE+'.seen',[]);
+function markSeen(h,m){const L=seenList(),k=h+':'+m;if(!L.includes(k)){L.push(k);LS.set(SAVE+'.seen',L);}}
+let colTab='maison';
+function startCollection(back){mode='collection';clearUI();if(!G)newGame();back=back||startTitle;
+  onFrame=()=>{drawAttic(false);ctx.fillStyle='rgba(20,10,6,.7)';ctx.fillRect(0,0,W,H);};
+  const L=seenList(),b=BOXES.find(x=>x.id===colTab);
+  const tabs=BOXES.map(x=>{const n=x.habits.reduce((a,h)=>a+[0,1,2].filter(i=>L.includes(h+':'+i)).length,0);return`<button class="ctab${x.id===colTab?' sel':''}" data-b="${x.id}" style="--c:${x.col}">${esc(x.nom)} <i>${n}/9</i></button>`;}).join('');
+  const rows=b.habits.map(h=>{const H=HABITS[h];return`<div class="crow"><div class="crh">… ${esc(ag(H.fr))}</div>${H.mem.map((m,i)=>L.includes(h+':'+i)?`<button class="cmem" data-h="${h}" data-m="${i}"><canvas width="${PW}" height="${PH}"></canvas><span>${esc(m[0])}</span></button>`:`<div class="cmem locked"><div class="clk">?</div><span>???</span></div>`).join('')}</div>`;}).join('');
+  el(`<div class="overlay" id="colp"><div class="checkcard colcard"><h2>Mes souvenirs <small>${L.length} / 36</small></h2><div class="ctabs">${tabs}</div><div class="cgrid">${rows}</div>
+    <div class="cbtns"><span class="small">Rejoue et choisis d’autres souvenirs pour remplir ta collection !</span><button class="btn" id="colBack">Retour</button></div></div></div>`);
+  $$('.cmem canvas').forEach(c=>{const p=c.parentNode;c.getContext('2d').drawImage(paintScene(HABITS[p.dataset.h].mem[+p.dataset.m][1],kid(),.4),0,0);});
+  $$('.ctab').forEach(x=>x.onclick=()=>{colTab=x.dataset.b;sfx('pick');startCollection(back);});
+  $$('.cmem[data-h]').forEach(x=>x.onclick=()=>{sfx('pick');viewMemory(x.dataset.h,+x.dataset.m,()=>startCollection(back));});
+  $('#colBack').onclick=()=>{sfx('ok');back();};}
+function viewMemory(h,mi,back){mode='view';clearUI();const m=HABITS[h].mem[mi];
+  onFrame=()=>{drawAttic(false);ctx.fillStyle='rgba(20,10,6,.6)';ctx.fillRect(0,0,W,H);drawPol(polaroid(m[1],T),118,128,2,0);};
+  el(`<div class="overlay side" id="memo"><div class="checkcard memocard"><h2>${esc(m[0])}</h2><p class="memo">${esc(ag(m[2]))}</p><div class="cbtns"><button class="btn" id="vwBack">← Mes souvenirs</button></div></div></div>`);
+  $('#vwBack').onclick=()=>{sfx('ok');back();};}
 
 /* ---------- start (test hooks: #attic, #box:<id>, #dev:<habit>:<n>, #album, #today, #bilan, #creator, #scene) ---------- */
 function fillRandom(){BOXES.forEach(b=>{if(!G.picks[b.id])G.picks[b.id]={h:b.habits[(Math.random()*3)|0],m:(Math.random()*3)|0};});}
@@ -168,6 +189,6 @@ Promise.all([loadAll(),document.fonts?document.fonts.load('28px Pix'):0]).then((
   buildAv();newGame();requestAnimationFrame(frame);window.__ready=1;
   const[a,b,c]=location.hash.replace('#','').split(':');
   if(a==='attic')startAttic();else if(a==='box')openBox(b||'maison');else if(a==='dev'){const h=b||'cuisine';develop(BOXES.find(x=>x.habits.includes(h)).id,h,+(c||0));}
-  else if(a==='album'){fillRandom();startAlbum();}else if(a==='today'){fillRandom();startToday();}else if(a==='bilan'){fillRandom();startBilan();}else if(a==='creator')startCreator();
+  else if(a==='album'){fillRandom();startAlbum();}else if(a==='today'){fillRandom();startToday();}else if(a==='bilan'){fillRandom();startBilan();}else if(a==='creator')startCreator();else if(a==='collection'){[['cuisine',0],['cuisine',2],['lecture',1],['chat',0],['baseball',1]].forEach(([h,m])=>markSeen(h,m));startCollection();}
   else if(a==='scene'){}else startTitle();
 });
