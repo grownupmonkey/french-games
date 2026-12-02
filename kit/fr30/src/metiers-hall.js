@@ -35,9 +35,9 @@ function buildHallBG(){
 /* the hall's props are drawn live (not baked) so placement mode (?place) can move them. wall: 1 = hangs on the wall, 2 = on a bracket */
 const HALLP={
   hopital:[['h_cabinet',22,86],['h_bed',58,87],['h_skel',88,86],['h_plant_s',112,86],['h_monitor',58,44,2]],
-  ecole:[['c_board_easel',24,86],['c_globe',58,86],['c_shelf',84,86]],
-  gym:[['g_mirror',26,60,1],['g_bench',32,87],['g_multi',58,87],['g_ball_blue',78,87],['g_ball_red',88,88]],
-  glacier:[['i_menu_pink',26,52,1],['i_freezer_a',46,86],['i_cone_red',62,56,1],['i_cone_van',80,56,1],['i_sign',112,86]]};
+  ecole:[['c_board_easel',24,86],['c_globe',49,85],['c_shelf',76,86]],
+  gym:[['g_mirror',26,60,1],['g_bench',15,87],['g_multi',49,87],['g_ball_blue',78,87],['g_ball_red',88,88]],
+  glacier:[['i_menu_pink',26,52,1],['i_freezer_a',46,86],['i_cone_red',62,56,1],['i_cone_van',80,56,1],['i_sign',117,85]]};
 function hallProp(g,name,k,cx,by,wall){const i=IM['m_'+k];if(!i||!i.width)return;const[px,py]=place(name,cx,by,i.height);
   if(!wall){g.fillStyle='rgba(40,25,12,.2)';g.beginPath();g.ellipse(px,py+1,i.width*.42,2,0,0,7);g.fill();}else if(wall===2){g.fillStyle='#5a5f70';g.fillRect(Math.round(px)-1,Math.round(py),2,3);}
   g.drawImage(i,Math.round(px-i.width/2),Math.round(py-i.height));}
