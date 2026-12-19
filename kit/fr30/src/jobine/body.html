@@ -1,0 +1,105 @@
+<div class="wrap fwrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Français 30-3Y · La colocation · Jeu 7 · Montréal</div>
+      <h1>Le job d’été</h1>
+      <p class="lede">A summer job hunt in Montréal on a job app. Read the postings, match applicants to jobs, do a video interview, and write your own profile.</p>
+    </div>
+    <div class="toggles">
+      <button class="pill" id="settingsBtn" type="button">⚙ Réglages</button>
+      <label class="switch sfx-switch"><input type="checkbox" id="sfxOn" checked> Son</label>
+    </div>
+  </header>
+
+  <section class="stage3d" id="stage">
+    <div class="stagehead">
+      <div class="place" id="place">Le Plateau-Mont-Royal · Montréal</div>
+      <div class="gemtally">✦ Secrets de Montréal <b id="gemCount">0/6</b></div>
+    </div>
+    <div id="view3d"><div id="sceneHost"></div>
+      <div class="phone" id="phone">
+        <div class="pstatus"><span id="pclock">10:24</span><span class="notch"></span><span class="pbat"><i></i></span></div>
+        <div class="pbanner" id="pbanner" hidden></div>
+        <div class="pscreen" id="pscreen"></div>
+        <nav class="ptabs" id="ptabs"><button type="button" data-tab="ofertas" class="on">Offres</button><button type="button" data-tab="audios">Messages</button><button type="button" data-tab="llamada">Appel</button><button type="button" data-tab="perfil">Profil</button></nav>
+      </div>
+    </div>
+    <div class="linebar" id="linebar">
+      <div class="who" id="who">Inès</div>
+      <div class="line"><div id="lineEs" class="es"></div><div id="lineEn" class="en"></div></div>
+      <div class="audio">
+        <button class="btn small ghost tts-only" id="replay" type="button" title="Alt+R">⟲ Répéter</button>
+        <button class="btn small ghost tts-only" id="slow" type="button">🐢 Lent</button>
+      </div>
+      <button class="btn primary" id="goBtn" type="button" hidden></button>
+    </div>
+    <div id="gemCard" class="gemcard" hidden>
+      <div class="gh">✦ Secret de Montréal</div>
+      <p id="gemEs" class="es"></p>
+      <p id="gemEn" class="en2"></p>
+      <button class="btn small" id="gemClose" type="button">Fermer</button>
+    </div>
+    <div class="titlecard" id="titleCard" hidden><p class="eyebrow" id="tcEyebrow"></p><h2 id="tcTitle"></h2><p id="tcSub"></p></div>
+    <div class="intro" id="intro">
+      <div class="box">
+        <div class="lucia-row"><div class="face" id="introFace"></div><div><p class="eyebrow">Avec Inès, ta coloc</p><h2>Le job d’été</h2></div></div>
+        <p>You’re spending the summer in your Montréal apartment with your roommate Inès, and you need a summer job! Everything happens on <b>Jobine</b>, a job app on your phone (in Québec, a <i>jobine</i> is a small job).</p>
+        <ul>
+          <li><b>Les offres.</b> Read six job postings. The app asks questions out loud; tap the posting that answers each one.</li>
+          <li><b>Les candidats.</b> Listen to four applicants’ voice messages and match each one to the right job. Then sort phrases: <i>je sais…</i> or <i>je connais…</i>?</li>
+          <li><b>L’entrevue.</b> Choose a job and do a video interview, in <i>vous</i>. Answer about <b>yourself</b>: what you’ve done (<i>j’ai travaillé…</i>), what you know (<i>je sais… / je connais…</i>), last summer (<i>je suis allé(e)…</i>) and this summer (<i>je travaillerai…</i>).</li>
+          <li><b>Ton profil.</b> Write the “À propos de moi” for your profile, and wait for a message…</li>
+        </ul>
+        <p class="notice">Postings are written; questions, voice messages and the interview are spoken. You can turn on text for the spoken parts in <b>⚙ Réglages</b>. Click the sparkles on the balcony to find six <i>Secrets de Montréal</i>.</p>
+        <p class="notice tts-only"><b>Headphones on?</b> <button class="btn ghost small" id="testVoice" type="button">▶ Test the voice</button></p>
+        <div><button class="btn primary" id="startBtn" type="button">Ouvrir l’appli</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gamegrid">
+    <section class="card panel" id="taskCard">
+      <div class="panelhead"><h3 id="taskEyebrow">Maintenant</h3></div>
+      <p class="task" id="task">Press <b>Ouvrir l’appli</b> to begin.</p>
+      <div class="row ctrls"><button class="btn ghost small" id="helpBtn" type="button">💡 Aide</button></div>
+      <div id="ia"></div>
+      <div class="fbs" id="fbs" aria-live="polite"></div>
+    </section>
+    <aside class="sidecol">
+      <section class="card missions"><h3>Ta journée</h3><ol id="missionList"></ol></section>
+      <section class="card"><h3>Ta candidature</h3><div id="solicitud"></div></section>
+      <section class="card libreta">
+        <div class="libtabs"><button type="button" class="on" data-pane="vocabList">Vocabulaire</button><button type="button" data-pane="gemList">Secrets</button></div>
+        <ul class="libpane" id="vocabList"></ul>
+        <ul class="libpane" id="gemList" hidden></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card summary" id="summary" hidden></section>
+
+  <details class="teacher">
+    <summary>Teacher notes</summary>
+    <ul>
+      <li><b>How it works.</b> Four missions on a phone job app (<i>Jobine</i>, Québec French for a small job). (1) <b>Les offres:</b> six written postings around Montréal (a day camp in parc La Fontaine, a lifeguard in Villeray, a server on a Vieux-Port terrace, a bike-tour guide, a record shop on rue Saint-Denis, a kitchen helper at the marché Jean-Talon). The app asks five spoken questions (<i>Pour quel emploi faut-il savoir très bien nager ?</i>); students tap the right posting. (2) <b>Les candidats:</b> four applicants leave voice messages (five sentences each, with the passé composé, the futur simple and savoir/connaître); students drag each one onto the right job. Two postings are decoys. Then they sort eight phrases into <i>Je sais…</i> or <i>Je connais…</i>. (3) <b>L’entrevue:</b> students choose any posting and do a spoken video interview in <i>vous</i>. Four questions, answered about themselves: experience (passé composé), skills and places (savoir/connaître), last summer (passé composé) and plans (futur simple). If an answer misses the structure, the interviewer asks a follow-up that models it aloud. (4) <b>Ton profil:</b> an “À propos de moi” of about 50 words, shown live on the phone, then a job offer arrives and Inès celebrates with bagels on the balcony.</li>
+      <li><b>No model to copy.</b> Interview questions are spoken, and answers are personal. Help gives patterns (<i>avoir + participe</i>, <i>je sais + infinitif</i>) rather than sentences.</li>
+      <li><b>Randomized every time.</b> Which four applicants (and so which two decoy postings), the five questions, the eight savoir/connaître phrases and their order.</li>
+      <li><b>Grammar checked.</b> Passé composé with avoir and être (<i>j’ai travaillé, je suis allé(e)</i>; auxiliary mix-ups <i>je suis travaillé → j’ai travaillé</i>, <i>j’ai allé → je suis allé</i>; irregular participles <i>prendu → pris, faisé → fait</i>; a missing accent <i>j’ai mange → j’ai mangé</i>). Futur simple (<i>travaillerai, économiserai</i>; irregular stems <i>allerai → irai, fairai → ferai</i>; the futur proche <i>je vais…</i> is accepted as French but nudged toward the futur simple). Savoir vs. connaître: <i>je sais + infinitif</i>, <i>je sais que…</i>; <i>je connais + place or person</i>; mix-ups (<i>je connais nager → je sais nager</i>, <i>je sais Montréal → je connais Montréal</i>). Accents on common words (<i>été, déjà, très, français</i>).</li>
+      <li><b>Modelled, never marked.</b> The interviewer’s <i>vous</i> (<i>parlez-moi de vous, qu’est-ce que vous ferez ?</i>) and Québec vocabulary (<i>jobine, cell, fin de semaine, casse-croûte, déjeuner</i> for breakfast, <i>allô</i>).</li>
+      <li><b>Text.</b> Postings and the sorting phrases are written (reading tasks). Questions, voice messages and the interview are audio-only by default. <code>?texte=1</code> turns text on for students who need it; the summary notes when text was used.</li>
+      <li><b>Stars and jetons.</b> Offres: 3★ with at most one wrong tap. Candidats: 3★ when all matches are right on the first check and at most one sorting error. Entrevue: 3★ with at most one slip (an answer missing its structure counts as one). Profil: 3+ passé composé, “l’été dernier”, 2+ futur simple, je sais and je connais used correctly, about 50 words. Jetons are awarded by the share of the 12 stars.</li>
+      <li><b>Accuracy notes.</b> The companies, people and postings are invented; pay is in dollars per hour and at or above Québec’s general minimum wage ($16.60 since 1 May 2026). Montréal facts: the mont Royal cross (1924, over 30 m, lit at night); the Olympic Stadium (1976 Games) and its 165 m inclined tower; outdoor staircases on Plateau triplexes; Montréal bagels boiled in honey water and baked in wood-fired ovens; July 1st Moving Day; the bilingual “Bonjour-hi!”.</li>
+      <li><b>Ported</b> from the Spanish 30-3Y game <i>Se busca</i> (Barcelona); the setting moved to Montréal to fit the La colocation series.</li>
+      <li>Audio uses this computer’s best French voice (Canadian French preferred): <b id="vozName">checking…</b>. Change it in ⚙ Réglages.</li>
+    </ul>
+  </details>
+</div>
+
+<dialog id="settingsDlg">
+  <h2>Réglages</h2>
+  <div class="setrow"><div><b>Afficher le texte</b><small>Subtitles and French text. Off by default: try listening first.</small></div><label class="toggle"><input type="checkbox" id="optText"><span></span></label></div>
+  <div class="setrow tts-only"><div><b>Vitesse</b><small>How fast people speak.</small></div><div class="seg"><button type="button" data-speed="lento">Lent</button><button type="button" data-speed="normal">Normal</button><button type="button" data-speed="natural">Naturel</button></div></div>
+  <div class="setrow tts-only"><div><b>Voix</b><small>French voices on this computer.</small></div><select id="voiceSel"></select></div>
+  <div class="setrow"><div><b>Effets sonores</b><small>Chimes and sparkles.</small></div><label class="toggle"><input type="checkbox" id="optSfx" checked><span></span></label></div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn primary" id="closeSettings" type="button">OK</button></div>
+</dialog>

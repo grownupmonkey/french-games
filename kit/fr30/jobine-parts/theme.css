@@ -1,0 +1,17 @@
+
+/* ===== Le job d'été: La colocation palette (navy and gold, Jersey 15 headings) over the shared Atardecer layout ===== */
+:root {
+  --bg: #0B0D18; --bg-top: #1F2A44;
+  --surface: #161C33; --surface-2: #1F2742; --ink: #F7F0E1; --muted: #C2B9A3; --line: #34405F;
+  --accent: #F2C14E; --accent-ink: #1A1408; --accent-soft: rgba(242, 193, 78, .15);
+  --sun: #E9A24B; --sun-soft: rgba(233, 162, 75, .15);
+  --tile-bg: #1F2A44; --tile-a: #E9A24B; --tile-b: #F2C14E; --led: #F2C14E;
+  --font-display: "Jersey 15", "Unbounded", "Segoe UI", system-ui, sans-serif;
+}
+h1, .intro h2, .summary h2, .titlecard h2, .stat .v { font-weight: 400; letter-spacing: .01em; }
+h1 { font-size: clamp(44px, 6vw, 64px); }
+.intro h2, .summary h2 { font-size: 40px; }
+.stat .v { font-size: 36px; }
+.alogo { text-transform: lowercase; }
+.scene .gem .star, .scene .gem .halo { transform-box: fill-box; transform-origin: center; }
+.summary .row a.btn { text-decoration: none; display: inline-flex; align-items: center; }

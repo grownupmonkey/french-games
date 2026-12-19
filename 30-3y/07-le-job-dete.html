@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le job d’été — La colocation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800&display=swap">
+<style>
+/* Atardecer: one deliberate dusk look (dark-first, single theme). Layout comment: skyline band on top, glass cards on a night ground. */
+:root {
+  color-scheme: dark;
+  --bg: #0B0D18; --bg-top: #1F2A44;
+  --surface: #161C33; --surface-2: #1F2742; --ink: #F5F1FF; --muted: #BDB4DD; --line: #34405F;
+  --accent: #5FE0C8; --accent-ink: #0E111F; --accent-soft: rgba(95, 224, 200, .14);
+  --sun: #FFC27A; --sun-soft: rgba(255, 194, 122, .14);
+  --ok: #6FE8C9; --ok-soft: rgba(95, 224, 200, .13);
+  --warn: #FFD27A; --warn-soft: rgba(255, 210, 122, .12);
+  --err: #FF9AA5; --err-soft: rgba(255, 120, 135, .14);
+  --tile-bg: #1F2A44; --tile-a: #FFC27A; --tile-b: #5FE0C8;
+  --ground: #141A2E; --street: #2E3A58; --street-ink: #CFC6EC; --block: #222C48; --block-line: #3A4870; --park: #22503F;
+  --grass: #22503F; --path: #6B5A45; --stone: #8A8295; --water: #4FA3C9; --led-bg: #0E0B1E; --led: #FFC27A;
+  --wall: #2A3552; --wall-2: #253050; --floor: #5E4A3A; --roof: #B85C38; --sky: #1F2A44; --wood: #7A5236;
+  --font-display: "Unbounded", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Manrope", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Manrope", "Segoe UI", system-ui, sans-serif;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+button, input, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.tiles {
+  height: 28px; background-color: var(--tile-bg);
+  background-image:
+    radial-gradient(circle, var(--tile-a) 0 3.5px, transparent 4px),
+    radial-gradient(circle at 0 0, var(--tile-b) 0 8px, transparent 8.5px),
+    radial-gradient(circle at 100% 0, var(--tile-b) 0 8px, transparent 8.5px),
+    radial-gradient(circle at 0 100%, var(--tile-b) 0 8px, transparent 8.5px),
+    radial-gradient(circle at 100% 100%, var(--tile-b) 0 8px, transparent 8.5px);
+  background-size: 28px 28px;
+}
+.wrap {
+  max-width: 1240px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+  display: flex; flex-direction: column; gap: 22px;
+}
+header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 4px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(32px, 5vw, 48px); line-height: 1; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+.lede { margin: 8px 0 0; color: var(--muted); max-width: 62ch; }
+.toggles { display: flex; gap: 8px; flex-wrap: wrap; }
+.switch { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-size: 14px; user-select: none; }
+.switch input { accent-color: var(--accent); width: 16px; height: 16px; margin: 0; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.card h3, h3.lbl { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0; font-weight: 500; }
+.game { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .game { grid-template-columns: 1fr; } }
+.side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.stage { overflow: hidden; }
+.stagehead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+.stagehead .place { font-family: var(--font-mono); letter-spacing: .04em; text-transform: uppercase; font-size: 12px; color: var(--ink); }
+.viewport { position: relative; }
+.viewport > svg { display: block; width: 100%; height: auto; }
+svg .ico { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+svg .roomlbl { font-family: var(--font-mono); font-size: 12px; fill: var(--ink); opacity: .75; letter-spacing: .04em; }
+.nolabels .roomlbl, .nolabels .itemlbl { display: none; }
+
+.intro { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, var(--bg) 80%, transparent); }
+.intro .box { max-width: 470px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 12px 40px rgba(10, 20, 50, .18); }
+.intro h2 { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1.05; margin: 0; }
+.intro p { margin: 0; color: var(--muted); }
+.intro ul { margin: 0; padding-left: 18px; font-size: 15px; display: flex; flex-direction: column; gap: 4px; }
+@media (max-width: 560px) { .intro { position: static; } .intro .box { box-shadow: none; } }
+
+.btn { border: 0; border-radius: 12px; padding: 0 16px; min-height: 44px; font-weight: 700; cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; border: 1.5px solid var(--line); }
+.btn.ghost:hover { border-color: var(--sun); }
+.btn.small { min-height: 32px; padding: 0 12px; font-size: 13px; }
+.btn:disabled { opacity: .45; cursor: default; }
+.choices { display: flex; flex-direction: column; gap: 8px; }
+.choice { text-align: left; padding: 10px 14px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface-2); cursor: pointer; font-size: 16px; }
+.choice:hover { border-color: var(--accent); }
+.choice:disabled { opacity: .5; cursor: default; }
+
+.panel { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 12px; }
+.panelhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.task { margin: 0; font-size: 15px; }
+
+.fbs { display: flex; flex-direction: column; gap: 6px; }
+.chip { display: flex; flex-direction: column; gap: 2px; font-size: 14px; padding: 8px 12px; border-radius: 10px; }
+.chip b { font-weight: 700; }
+.chip .en { font-size: 13px; opacity: .85; color: var(--ink); }
+.chip.ok { background: var(--ok-soft); color: var(--ok); }
+.chip.warn { background: var(--warn-soft); color: var(--warn); }
+.chip.err { background: var(--err-soft); color: var(--err); }
+.chip.info { background: var(--accent-soft); color: var(--accent); }
+.chip .fix s { opacity: .75; }
+.appear { animation: appear .25s ease-out both; }
+@keyframes appear { from { transform: translateY(6px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .appear { animation: none; } }
+
+/* message feed */
+.feedcard { display: flex; flex-direction: column; }
+.feedhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.mini-switch { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); cursor: pointer; }
+.mini-switch input { accent-color: var(--accent); margin: 0; }
+.feed { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; max-height: 360px; min-height: 120px; overflow-y: auto; }
+.feed .empty { margin: 0; color: var(--muted); font-size: 14px; }
+.msg { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+.msg .av { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-weight: 700; font-size: 12px; color: #15203b; background: var(--sun); }
+.mhead { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
+.mhead .time { color: var(--muted); font-size: 12px; font-family: var(--font-mono); }
+.mtext { margin: 2px 0 6px; font-size: 16px; overflow-wrap: anywhere; }
+.mtext.masked { color: var(--muted); font-style: italic; }
+.mctl { display: flex; gap: 6px; flex-wrap: wrap; }
+.mctl button { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); cursor: pointer; }
+.mctl button:hover { border-color: var(--accent); }
+.mctl .play { color: var(--accent); font-weight: 700; }
+.msg.me { grid-template-columns: minmax(0, 1fr); justify-items: end; }
+.msg.me .bubble { background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 14px 14px 4px 14px; max-width: 90%; overflow-wrap: anywhere; }
+.msg.me .fbrow { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 6px; max-width: 95%; }
+.typing { color: var(--muted); font-size: 13px; font-style: italic; margin: 0; }
+.no-tts .play, .no-tts .slow, .no-tts .tts-only { display: none !important; }
+
+/* typing input with accent bar */
+.composer { display: flex; flex-direction: column; gap: 8px; }
+.accentbar { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+.accentbar button { min-width: 34px; height: 34px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--line); border-bottom-width: 3px; background: var(--surface-2); font-size: 17px; cursor: pointer; transition: background .2s, border-color .2s; }
+.accentbar button:hover { border-color: var(--accent); }
+.accentbar button.flash { background: var(--sun); border-color: var(--sun); color: #15203b; }
+.accentbar .caps { font-size: 12px; color: var(--muted); margin-left: 4px; }
+.inputrow { display: flex; gap: 8px; }
+.inputrow input, .inputrow textarea { flex: 1; min-width: 0; font-size: 17px; padding: 10px 12px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface-2); resize: vertical; }
+.inputrow input:focus, .inputrow textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+@media (max-width: 480px) { .inputrow { flex-wrap: wrap; } .inputrow input, .inputrow textarea { flex-basis: 100%; } .inputrow .btn { flex: 1; } }
+.keyhelp { margin: 0; font-size: 12px; color: var(--muted); }
+kbd { font-family: var(--font-mono); font-size: 12px; padding: 0 6px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; background: var(--surface-2); color: var(--ink); }
+
+/* mission list */
+.missions { padding: 14px 16px; }
+.missions ol { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+.missions li { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; color: var(--muted); font-size: 14px; min-width: 0; }
+.missions li .n { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 12px; border: 1.5px solid var(--line); }
+.missions li .t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.missions li .stars { margin-left: auto; color: var(--sun); font-size: 13px; flex: none; }
+.missions li.current { background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.missions li.current .n { border-color: var(--accent); color: var(--accent); }
+.missions li.done { color: var(--ink); }
+.missions li.done .n { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+
+/* summary */
+.summary { padding: 22px; display: flex; flex-direction: column; gap: 18px; }
+.summary h2 { font-family: var(--font-display); font-weight: 800; font-size: 30px; margin: 0; }
+.summary h3 { margin-bottom: 8px; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat { padding: 12px; border-radius: 12px; background: var(--surface-2); border: 1px solid var(--line); }
+.stat .v { font-family: var(--font-display); font-weight: 800; font-size: 28px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat .k { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.badge { padding: 6px 12px; border-radius: 999px; font-size: 14px; font-weight: 700; background: var(--sun-soft); color: var(--warn); border: 1px solid var(--sun); }
+.badge.off { background: transparent; color: var(--muted); border: 1px dashed var(--line); font-weight: 400; }
+.mrows { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+@media (max-width: 640px) { .mrows { grid-template-columns: 1fr; } }
+.mrow { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 10px; background: var(--surface-2); font-size: 14px; }
+.mrow .stars { color: var(--sun); }
+.transcript { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; max-width: 80ch; }
+.transcript b { font-weight: 700; }
+.outcomes { font-size: 14px; color: var(--muted); margin: 0; }
+details.teacher { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px 18px; }
+details.teacher summary { cursor: pointer; font-weight: 700; }
+details.teacher ul { margin: 12px 0 4px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 80ch; }
+
+/* ---- Atardecer theme layer ---- */
+body { background: linear-gradient(180deg, var(--bg-top) 0, var(--bg) 560px) no-repeat, var(--bg); color: var(--ink); font-family: var(--font-body); }
+.tiles { display: none; }
+.dusk-band { position: relative; height: 112px; overflow: hidden; }
+.dusk-band svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+h1 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; }
+.eyebrow { font-family: var(--font-body); font-weight: 800; letter-spacing: .16em; color: var(--accent); }
+.lede { color: var(--muted); }
+.card { background: rgba(22, 28, 51, .84); border: 1px solid rgba(255, 255, 255, .1); border-radius: 22px; box-shadow: 0 14px 40px rgba(6, 4, 18, .35); }
+.card h3, h3.lbl, .missions h3, .help h3 { font-family: var(--font-body); font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+.switch { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .16); color: var(--ink); }
+.switch:hover { border-color: rgba(255, 255, 255, .34); }
+.btn { border-radius: 999px; font-family: var(--font-body); font-weight: 800; }
+.btn.primary { background: var(--sun); color: #0B0D18; box-shadow: 0 0 22px rgba(255, 194, 122, .35); }
+.btn.primary:hover { box-shadow: 0 0 32px rgba(255, 194, 122, .6); }
+.btn.ghost { border: 1px solid rgba(255, 255, 255, .24); color: var(--ink); }
+.choice { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .16); border-radius: 16px; color: var(--ink); transition: border-color .15s, background .15s, transform .1s; }
+.choice:hover { border-color: var(--accent); background: rgba(95, 224, 200, .08); }
+.choice:active { transform: scale(.99); }
+input[type="text"] { background: rgba(255, 255, 255, .07) !important; border: 1px solid rgba(255, 255, 255, .24) !important; color: var(--ink); border-radius: 999px !important; padding-inline: 20px !important; }
+input[type="text"]:focus { border-color: var(--accent) !important; box-shadow: 0 0 0 3px var(--accent-soft) !important; outline: none; }
+input[type="text"]::placeholder { color: #8F86B5; }
+.accentbar button { background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .2); border-radius: 10px; color: var(--ink); }
+.accentbar button.flash { background: var(--sun); border-color: var(--sun); color: #0B0D18; }
+.chip { border-radius: 14px; }
+.stat { background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .1); border-radius: 16px; }
+.stat .v, .summary h2, .intro h2, .lucia h2 { font-family: var(--font-display); font-weight: 700; }
+.badge { background: var(--sun-soft); color: var(--sun); border-color: rgba(255, 194, 122, .6); }
+.badge.off { color: var(--muted); border-color: rgba(255, 255, 255, .18); }
+.intro { background: rgba(11, 13, 24, .6); backdrop-filter: blur(4px); display: flex; overflow-y: auto; }
+.intro { z-index: 6; }
+.intro .box { margin: auto; }
+.intro .box { background: rgba(22, 28, 51, .94); border: 1px solid rgba(255, 255, 255, .14); box-shadow: 0 20px 60px rgba(6, 4, 18, .5); }
+details.teacher { background: rgba(22, 28, 51, .6); border: 1px solid rgba(255, 255, 255, .1); }
+kbd { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .2); color: var(--ink); }
+.av.portrait, .mini, .lucia svg { background: radial-gradient(circle at 50% 38%, #7B4A80, #1F2A44); overflow: hidden; }
+.av.portrait { padding: 0; }
+.av.portrait svg { width: 100%; height: 100%; display: block; }
+.lucia svg { border-radius: 50%; box-shadow: 0 0 0 3px rgba(255, 194, 122, .35); }
+.missions li.done .n { color: #0E111F; }
+.sfx-switch svg { width: 16px; height: 16px; }
+@keyframes pop { 0% { transform: scale(.7); opacity: 0 } 60% { transform: scale(1.06); opacity: 1 } 100% { transform: scale(1) } }
+.chip.ok { animation: pop .35s cubic-bezier(.2, .9, .3, 1.3) both; }
+.badge:not(.off) { animation: pop .45s cubic-bezier(.2, .9, .3, 1.3) both; }
+.badge:not(.off):nth-child(2) { animation-delay: .1s } .badge:not(.off):nth-child(3) { animation-delay: .2s }
+.badge:not(.off):nth-child(4) { animation-delay: .3s } .badge:not(.off):nth-child(5) { animation-delay: .4s } .badge:not(.off):nth-child(6) { animation-delay: .5s }
+@media (prefers-reduced-motion: reduce) { .chip.ok, .badge:not(.off) { animation: none; } }
+
+.fwrap { max-width: 1280px; }
+.stage3d { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #161C33; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+.stage3d .stagehead { display: flex; justify-content: space-between; align-items: center; padding: 12px 18px; font-size: 14px; color: #E9E4FF; }
+.gemtally { color: #FFC27A; } .gemtally b { color: #FFE7A8; }
+#view3d { height: min(64vh, 620px); position: relative; }
+#view3d canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; }
+.linebar { display: grid; grid-template-columns: auto 1fr auto auto; gap: 16px; align-items: center; padding: 14px 18px; background: rgba(11,13,24,.92); border-top: 1px solid rgba(255,255,255,.08); }
+.linebar .who { font: 700 13px/1 'Unbounded', sans-serif; color: #5FE0C8; padding: 8px 12px; border-radius: 999px; background: rgba(95,224,200,.12); }
+.linebar .line { min-height: 40px; }
+.linebar .es, .linebar .en { display: none; }
+body.show-text .linebar .es { display: block; font-weight: 600; }
+body.show-text .linebar .en { display: block; color: #B9B2D6; font-size: 13px; }
+.linebar .line::before { content: '🔊 Escucha… (el texto está oculto)'; color: #B9B2D6; font-size: 14px; }
+body.show-text .linebar .line::before { content: none; }
+.linebar .audio { display: flex; gap: 8px; align-items: center; }
+.linebar .mini { font-size: 12px; color: #B9B2D6; display: flex; gap: 6px; align-items: center; }
+body.no-tts .linebar .audio button { display: none; }
+.gemcard { position: absolute; right: 18px; top: 58px; width: min(380px, 80%); padding: 18px 20px; border-radius: 22px; background: rgba(22,28,51,.94); border: 1px solid rgba(255,231,168,.45); backdrop-filter: blur(8px); color: #F4F0FF; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+.gemcard .gh { font: 700 12px/1 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #FFC27A; margin-bottom: 8px; }
+.gemcard .es { font-weight: 600; margin: 0 0 8px; } .gemcard .en2 { color: #B9B2D6; font-size: 14px; margin: 0 0 12px; }
+@media (max-width: 800px) { .linebar { grid-template-columns: 1fr; } }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .06); color: var(--ink); font-weight: 700; cursor: pointer; transition: border-color .15s, transform .1s; }
+.pill:hover { border-color: var(--sun); } .pill:active { transform: scale(.97); }
+.titlecard { position: absolute; inset: 0; z-index: 7; display: grid; place-content: center; text-align: center; gap: 6px; background: radial-gradient(circle at 50% 50%, rgba(11, 13, 24, .7), rgba(10, 8, 24, .96)); animation: tcIn .6s ease both; }
+.titlecard.out { animation: tcOut .5s ease both; }
+.titlecard h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 4.4vw, 58px); margin: 0; letter-spacing: -.01em; background: linear-gradient(90deg, #FFE1A0, #FFC27A, #F28FAD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.titlecard p { margin: 0; color: var(--muted); }
+.titlecard .eyebrow { color: var(--sun); font-size: 14px; }
+.seg { display: inline-flex; border: 1px solid rgba(255, 255, 255, .18); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+#replayBtn.pulse { box-shadow: 0 0 0 3px var(--sun-soft); }
+.yousaid { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.yousaid span { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; }
+.yousaid p { margin: 0; background: var(--accent); color: var(--accent-ink); padding: 8px 12px; border-radius: 14px 14px 4px 14px; max-width: 95%; overflow-wrap: anywhere; }
+.aplay { flex: none; width: 38px; height: 38px; border-radius: 50%; border: 0; background: var(--accent); color: var(--accent-ink); font-size: 14px; cursor: pointer; box-shadow: 0 0 14px rgba(95, 224, 200, .35); transition: transform .1s; }
+.aplay:active { transform: scale(.92); }
+.aplay.small { width: 30px; height: 30px; font-size: 12px; }
+.libtabs { display: flex; gap: 6px; margin-bottom: 10px; }
+.libtabs button { border: 1px solid rgba(255, 255, 255, .16); background: transparent; color: var(--muted); border-radius: 999px; padding: 5px 12px; font-size: 13px; font-weight: 700; cursor: pointer; }
+.libtabs button.on { background: rgba(255, 194, 122, .16); color: var(--sun); border-color: rgba(255, 194, 122, .6); }
+.libpane { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
+.libpane li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }
+.libpane li div { display: flex; flex-direction: column; }
+.libpane li span { color: var(--muted); font-size: 13px; }
+.libpane li.empty { color: var(--muted); }
+.missions ol { grid-template-columns: 1fr; }
+
+/* intro + settings */
+.intro .box { max-width: 560px; gap: 12px; }
+.intro .lucia-row { display: flex; gap: 14px; align-items: center; }
+.intro .lucia-row .face { width: 76px; height: 76px; flex: none; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 3px rgba(255, 194, 122, .4); }
+.intro .lucia-row .face svg { width: 100%; height: 100%; }
+.intro .box h2 { background: linear-gradient(90deg, #FFE1A0, #FFC27A, #F28FAD); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.notice { padding: 10px 14px; border-radius: 14px; background: var(--accent-soft); color: var(--ink); font-size: 14px; }
+.notice b { color: var(--accent); }
+dialog#settingsDlg { border: 1px solid rgba(255, 255, 255, .16); border-radius: 22px; background: #161C33; color: var(--ink); padding: 22px; width: min(480px, 92vw); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+dialog#settingsDlg::backdrop { background: rgba(10, 8, 24, .6); backdrop-filter: blur(3px); }
+dialog h2 { font-family: var(--font-display); font-weight: 700; margin: 0 0 12px; font-size: 24px; }
+.setrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.setrow small { display: block; color: var(--muted); font-size: 13px; }
+.setrow select { max-width: 230px; background: #1F2742; color: var(--ink); border: 1px solid rgba(255, 255, 255, .2); border-radius: 10px; padding: 6px 8px; }
+.toggle { position: relative; width: 46px; height: 26px; flex: none; }
+.toggle input { opacity: 0; width: 0; height: 0; }
+.toggle span { position: absolute; inset: 0; border-radius: 999px; background: rgba(255, 255, 255, .16); transition: background .2s; cursor: pointer; }
+.toggle span::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.toggle input:checked + span { background: var(--accent); }
+.toggle input:checked + span::after { transform: translateX(20px); }
+@keyframes tcIn { from { opacity: 0; letter-spacing: .1em; } to { opacity: 1; } }
+@keyframes tcOut { to { opacity: 0; transform: scale(1.04); } }
+dialog#settingsDlg { border: 1px solid rgba(255, 255, 255, .16); border-radius: 22px; background: #161C33; color: var(--ink); padding: 22px; width: min(480px, 92vw); box-shadow: 0 30px 80px rgba(0, 0, 0, .6); }
+dialog#settingsDlg::backdrop { background: rgba(10, 8, 24, .6); backdrop-filter: blur(3px); }
+dialog h2 { font-family: var(--font-display); font-weight: 700; margin: 0 0 12px; font-size: 24px; }
+.setrow { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, .08); }
+.setrow small { display: block; color: var(--muted); font-size: 13px; }
+.setrow select { max-width: 230px; background: #1F2742; color: var(--ink); border: 1px solid rgba(255, 255, 255, .2); border-radius: 10px; padding: 6px 8px; }
+.summary .row { margin-top: 4px; }
+dialog#settingsDlg { max-height: 88vh; overflow-y: auto; }
+@keyframes tcOut { to { opacity: 0; transform: scale(1.04); } }
+
+/* ---------- ¡Fallas! game layout ---------- */
+header.top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.stage3d .intro .box { max-height: 100%; overflow-y: auto; }
+.linebar { grid-template-columns: auto 1fr auto auto; }
+.linebar.speaking .who { box-shadow: 0 0 0 2px #5FE0C8, 0 0 18px rgba(95,224,200,.5); }
+.linebar .line::before { content: '🔊 Escucha… (texto oculto · ⚙ Ajustes)'; }
+.gamegrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; margin-top: 16px; align-items: start; }
+.sidecol { display: flex; flex-direction: column; gap: 16px; }
+.sidecol .card h3, .missions h3 { margin: 0 0 10px; }
+#taskCard { min-height: 260px; }
+#taskCard .task { font-size: 16px; line-height: 1.55; }
+.ctrls { margin: 6px 0 10px; }
+.checklist { margin: 8px 0 0; padding-left: 20px; color: #E9E4FF; font-size: 15px; }
+.missions ol { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.missions li { display: flex; justify-content: space-between; padding: 8px 12px; border-radius: 12px; background: rgba(255,255,255,.04); color: #B9B2D6; font-size: 14px; }
+.missions li.cur { background: rgba(255,194,122,.14); color: #FFE7A8; box-shadow: inset 0 0 0 1px rgba(255,194,122,.4); }
+.missions li.done { color: #F4F0FF; } .missions li .stars { color: #FFC27A; letter-spacing: 2px; }
+table.plan { width: 100%; border-collapse: separate; border-spacing: 4px; font-size: 12.5px; }
+table.plan th { color: #B9B2D6; font-weight: 700; text-align: center; padding: 2px; }
+table.plan tbody th { text-align: left; white-space: nowrap; }
+table.plan td.slot { height: 46px; border-radius: 10px; background: rgba(255,255,255,.05); border: 1px dashed rgba(255,255,255,.16); text-align: center; vertical-align: middle; padding: 3px; }
+table.plan td.slot.ed { cursor: pointer; } table.plan td.slot.ed:hover { border-color: #5FE0C8; }
+table.plan td.slot.full { background: rgba(95,224,200,.14); border-style: solid; border-color: rgba(95,224,200,.5); }
+table.plan td.slot.fixed { opacity: .85; } table.plan td.slot.fixed.full { background: rgba(255,120,60,.18); border-color: rgba(255,140,80,.55); }
+table.plan .tok { font-weight: 700; color: #F4F0FF; font-size: 12px; } table.plan .ph { color: rgba(255,255,255,.25); }
+.acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin-bottom: 8px; }
+.act { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 10px 12px; border-radius: 16px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.05); }
+.act .ic { grid-row: span 2; font-size: 26px; align-self: center; } .act b { color: #F4F0FF; } .act small { color: #B9B2D6; font-size: 12px; }
+.act.sel { border-color: #FFC27A; box-shadow: 0 0 16px rgba(255,194,122,.35); background: rgba(255,194,122,.1); }
+.act.placed { opacity: .55; } .act.placed.sel { opacity: 1; }
+.vmsg { align-items: center !important; } .vmsg .es-text { display: none; margin: 4px 0 0; color: #E9E4FF; font-size: 13px; }
+body.show-text .vmsg .es-text, .no-tts .vmsg .es-text { display: block; }
+.vmsg .wave { display: inline-flex; gap: 2px; align-items: center; height: 14px; margin-top: 3px; }
+.vmsg .wave i { width: 3px; border-radius: 2px; background: rgba(95,224,200,.6); height: 6px; } .vmsg .wave i:nth-child(2n) { height: 12px; } .vmsg .wave i:nth-child(3n) { height: 9px; }
+.vmsg.heard .aplay { background: rgba(95,224,200,.35); }
+#gemList li { color: #B9B2D6; } #gemList li.on { color: #FFE7A8; }
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin: 6px 0; }
+.choice.ok { border-color: #5FE0C8 !important; background: rgba(95,224,200,.18) !important; } .choice.no { opacity: .4; }
+@media (max-width: 900px) { .gamegrid { grid-template-columns: 1fr; } }
+
+.sidecol .card { padding: 16px 18px; }
+
+.gtitle { margin: 0 0 8px; color: #F4F0FF; font-size: 14px; }
+.glist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13.5px; color: #B9B2D6; }
+.glist li.ok { color: #5FE0C8; } .glist li.half { color: #FFC27A; }
+
+#view3d canvas { display: block; }
+.nopixi { padding: 40px; color: #FFC27A; text-align: center; }
+.cnt { display: inline-block; margin-left: 6px; padding: 2px 10px; border-radius: 999px; background: rgba(95,224,200,.18); color: #5FE0C8; font-weight: 800; }
+.sortpool { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; margin-bottom: 10px; }
+.wchip { all: unset; cursor: pointer; padding: 8px 14px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.2); color: #F4F0FF; font-weight: 700; font-size: 14px; }
+.wchip.sel { border-color: #FFC27A; box-shadow: 0 0 12px rgba(255,194,122,.4); background: rgba(255,194,122,.12); }
+.wchip.cosas { border-color: rgba(95,224,200,.5); } .wchip.lugares { border-color: rgba(255,194,122,.6); } .wchip.acciones { border-color: rgba(255,122,168,.6); }
+.wchip.used { opacity: .5; }
+.buckets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 10px; }
+.bucket { min-height: 120px; border-radius: 16px; border: 2px dashed rgba(255,255,255,.2); padding: 10px; display: flex; flex-wrap: wrap; gap: 6px; align-content: flex-start; cursor: pointer; }
+.bucket h4 { width: 100%; margin: 0 0 4px; font-size: 13px; color: #FFC27A; letter-spacing: .06em; text-transform: uppercase; }
+.bucket:hover { border-color: #5FE0C8; }
+.order .pool { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.ocard { display: grid; grid-template-columns: auto auto 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 14px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+.og { color: #FFC27A; font-size: 18px; } .otext small { display: block; color: #B9B2D6; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; }
+.slots { list-style: none; padding: 0; margin: 0 0 10px; display: flex; flex-direction: column; gap: 6px; }
+.slots li { display: grid; grid-template-columns: 30px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; background: rgba(255,255,255,.04); }
+.slots li.lock { background: rgba(95,224,200,.14); } .slots .n { color: #B9B2D6; font-weight: 800; } .slots .ph { color: rgba(255,255,255,.25); }
+.slots .x { all: unset; cursor: pointer; color: #FF7AA8; font-size: 20px; padding: 0 6px; } .slots .tick { color: #5FE0C8; }
+.otitle { margin: 0 0 8px; font-size: 14px; color: #F4F0FF; }
+.orow { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,.08); font-size: 13px; color: #B9B2D6; }
+.orow b { color: #F4F0FF; text-align: right; font-weight: 600; } .orow.ok span { color: #5FE0C8; }
+.bankchips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+#bankList li.wb { align-items: center; } #bankList li.wb span { color: #F4F0FF; }
+@media (max-width: 700px) { .buckets { grid-template-columns: 1fr; } }
+/* chat builder */
+.chatb { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 14px; align-items: start; margin-bottom: 10px; }
+.cpool { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 18px; background: rgba(255,255,255,.04); border: 2px dashed rgba(255,255,255,.14); min-height: 200px; }
+.cpool.over { border-color: #FFC27A; }
+.cpool h4 { margin: 0 0 2px; font-size: 12px; color: #FFC27A; letter-spacing: .08em; text-transform: uppercase; }
+.cphone { border-radius: 26px; background: #120E26; border: 3px solid #2E3A58; padding: 10px; box-shadow: inset 0 0 0 1px rgba(255,255,255,.05); }
+.chead { display: flex; align-items: center; gap: 10px; padding: 4px 6px 10px; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: 8px; }
+.chead small { display: block; font-size: 10px; color: #B9B2D6; text-transform: uppercase; letter-spacing: .08em; }
+.chead b { font-size: 13px; color: #F4F0FF; } .chead .cright { margin-left: auto; text-align: right; }
+.cav { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #FFB98A; color: #2A1A10; font-weight: 800; }
+.cthread { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
+.crow { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; border-radius: 14px; transition: box-shadow .2s; }
+.cz { min-height: 40px; border-radius: 14px; border: 1.5px dashed rgba(255,255,255,.12); display: flex; cursor: pointer; }
+.cz:empty:hover, .cz.over { border-color: #5FE0C8; background: rgba(95,224,200,.06); }
+.cz[data-side="t"] { justify-content: flex-end; }
+.cz:not(:empty) { border-color: transparent; }
+.crow:has(.cz:not(:empty)) .cz:empty { border-color: rgba(255,255,255,.05); }
+.crow:has(.cust) { grid-template-columns: 4fr 1fr; } .crow:has(.tech) { grid-template-columns: 1fr 4fr; }
+.cb { position: relative; display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px 8px 8px; border-radius: 16px; font-size: 14px; line-height: 1.35; cursor: grab; touch-action: none; user-select: none; transition: background .2s, box-shadow .2s, transform .15s; }
+.cb.neutral { background: rgba(255,255,255,.09); color: #F4F0FF; border: 1px solid rgba(255,255,255,.16); }
+.cb.cust { background: #FFE2C8; color: #2A1A10; border-bottom-left-radius: 4px; }
+.cb.tech { background: #5FE0C8; color: #0E2A26; border-bottom-right-radius: 4px; }
+.cz .cb { width: 100%; }
+.cb.sel { box-shadow: 0 0 0 3px #FFC27A; }
+.cb.dragging { opacity: .35; }
+.cb.ghost { position: fixed; z-index: 1000; pointer-events: none; box-shadow: 0 12px 30px rgba(0,0,0,.45); transform: rotate(-1.5deg); }
+.cb.locked { cursor: default; }
+.cb.speaking { transform: scale(1.03); box-shadow: 0 0 0 3px #FFF8EC, 0 0 18px rgba(255,248,236,.5); }
+.crow.bad .cb { box-shadow: 0 0 0 2px #FF4D6D, 0 0 16px 4px rgba(255,77,109,.75); animation: badpulse 1.2s ease-in-out infinite; }
+.crow.good .cb::after { content: '✓'; position: absolute; top: -7px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #2BB673; color: #fff; font-size: 11px; display: grid; place-items: center; }
+@keyframes badpulse { 50% { box-shadow: 0 0 0 2px #FF4D6D, 0 0 6px 1px rgba(255,77,109,.4); } }
+.cplay { all: unset; cursor: pointer; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 10px; background: rgba(0,0,0,.18); }
+.cb.neutral .cplay { background: rgba(255,255,255,.14); }
+@media (max-width: 760px) { .chatb { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .crow.bad .cb { animation: none; } }
+
+/* ================= Se busca: terrace + phone app ================= */
+#view3d { height: min(70vh, 660px); overflow: hidden; }
+#sceneHost { position: absolute; inset: 0; }
+.scene { width: 100%; height: 100%; display: block; }
+.scene .gem { cursor: pointer; outline: none; }
+.scene .gem .star { transform-origin: center; animation: twinkle 2.2s ease-in-out infinite; }
+.scene .gem .halo { animation: halo 2.2s ease-in-out infinite; transform-origin: center; }
+.scene .gem:hover .star, .scene .gem:focus .star { fill: #FFE07A; }
+.scene .gem.found .star { fill: #FFD25A; opacity: .55; animation: none; } .scene .gem.found .halo { opacity: 0; animation: none; }
+@keyframes twinkle { 50% { transform: scale(.7) rotate(20deg); } }
+@keyframes halo { 50% { transform: scale(1.5); opacity: .1; } }
+.phone { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); height: 95%; aspect-ratio: 9 / 17.6; background: #14111F; border-radius: 36px; padding: 8px 9px 10px; box-shadow: 0 30px 70px rgba(0,0,0,.45), inset 0 0 0 2px #2E3A58; display: flex; flex-direction: column; z-index: 3; }
+.pstatus { display: flex; justify-content: space-between; align-items: center; color: #fff; font: 700 11px/1 Manrope, sans-serif; padding: 6px 16px 7px; }
+.pstatus .notch { width: 70px; height: 16px; border-radius: 10px; background: #000; }
+.pbat { width: 20px; height: 10px; border: 1.5px solid #fff; border-radius: 3px; position: relative; } .pbat i { position: absolute; inset: 1px 5px 1px 1px; background: #7CF29A; border-radius: 1px; }
+.pscreen { flex: 1; background: #F6F3EE; border-radius: 24px 24px 0 0; overflow-y: auto; color: #121729; font: 500 12.5px/1.35 Manrope, sans-serif; position: relative; scrollbar-width: thin; }
+.ptabs { display: grid; grid-template-columns: repeat(4, 1fr); background: #fff; border-radius: 0 0 24px 24px; border-top: 1px solid #E8E2D8; }
+.ptabs button { all: unset; cursor: pointer; text-align: center; padding: 9px 0 11px; font: 700 10.5px/1 Manrope, sans-serif; color: #8A8499; }
+.ptabs button.on { color: #FF5A5F; box-shadow: inset 0 3px 0 #FF5A5F; } .ptabs button.locked { opacity: .35; cursor: default; }
+.ahead { position: sticky; top: 0; z-index: 2; background: #fff; padding: 12px 14px 10px; border-bottom: 1px solid #EEE7DC; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.alogo { font: 800 13px/1 Unbounded, sans-serif; color: #fff; background: #FF5A5F; padding: 5px 9px 6px; border-radius: 9px; letter-spacing: -.02em; }
+.atitle { font: 800 16px/1 Unbounded, sans-serif; color: #121729; } .ahead small { width: 100%; color: #8A8499; font-size: 11px; }
+.jlist { padding: 8px 8px 14px; display: flex; flex-direction: column; gap: 8px; }
+.jcard { background: #fff; border-radius: 16px; padding: 10px 11px; box-shadow: 0 2px 8px rgba(18,23,41,.08); border: 2px solid transparent; cursor: pointer; transition: border-color .2s, transform .15s; }
+.jcard:hover { border-color: #FFC9C9; } .jcard:active { transform: scale(.985); }
+.jtop { display: flex; gap: 9px; align-items: center; } .jtop b { display: block; font-size: 13px; } .jtop small { color: #77708A; font-size: 10.5px; }
+.jicon { border-radius: 10px; flex: none; }
+.jreq { margin: 7px 0 4px; padding: 0 0 0 16px; font-size: 11.5px; color: #2E3A58; } .jreq li { margin: 1px 0; }
+.jmeta { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: #77708A; gap: 6px; }
+.jmore { all: unset; cursor: pointer; color: #FF5A5F; font-weight: 800; padding: 2px 4px; }
+.jcard.got { border-color: #2BB673; } .jcard.got .jtop b::after { content: ' ✓'; color: #2BB673; }
+.jcard.pulse { animation: jpulse .6s ease; } @keyframes jpulse { 40% { transform: scale(1.03); box-shadow: 0 0 0 6px rgba(43,182,115,.25); } }
+.jcard.nope { animation: jnope .5s ease; border-color: #E2483D; } @keyframes jnope { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
+.jdetail .jband { color: #fff; padding: 14px 14px 16px; text-align: center; position: relative; } .jband h4 { margin: 8px 0 2px; font: 800 15px/1.2 Unbounded, sans-serif; } .jband p { margin: 0; opacity: .9; font-size: 11.5px; }
+.jband .jicon { background: rgba(255,255,255,.18) !important; border-radius: 16px; }
+.pback { all: unset; cursor: pointer; position: absolute; left: 10px; top: 10px; font-weight: 800; font-size: 11.5px; }
+.jbody { padding: 6px 14px 16px; } .jbody .lbl { margin: 12px 0 3px; font: 800 10px/1 Manrope, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #FF5A5F; } .jbody p { margin: 0; } .jbody ul { margin: 0; padding-left: 16px; }
+.apply { all: unset; cursor: pointer; display: block; text-align: center; margin-top: 16px; background: #FF5A5F; color: #fff; font-weight: 800; padding: 11px; border-radius: 12px; }
+.alist { padding: 8px; display: flex; flex-direction: column; gap: 8px; }
+.anote { display: grid; grid-template-columns: 46px 1fr auto; gap: 10px; align-items: center; background: #fff; border-radius: 16px; padding: 8px 10px; box-shadow: 0 2px 8px rgba(18,23,41,.08); }
+.aav { width: 46px; height: 46px; border-radius: 50%; overflow: hidden; background: #FFE6D6; display: block; flex: none; }
+.aav svg { width: 170%; margin: -30% 0 0 -35%; display: block; }
+.amid b { font-size: 13px; } .wave { display: flex; align-items: center; gap: 2px; height: 26px; } .wave i { width: 3px; border-radius: 2px; background: #C9C2D8; display: block; }
+.anote.playing .wave i { background: #FF5A5F; animation: wv .5s ease-in-out infinite alternate; } .anote.playing .wave i:nth-child(odd) { animation-delay: .2s; }
+@keyframes wv { to { transform: scaleY(.35); } }
+.aplay2 { all: unset; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; background: #FF5A5F; color: #fff; display: grid; place-items: center; font-size: 12px; }
+.pempty { padding: 30px 16px; text-align: center; color: #8A8499; }
+.call { position: relative; height: 100%; min-height: 100%; background: linear-gradient(#1E2742, #0E111F); color: #fff; overflow: hidden; display: flex; flex-direction: column; }
+.cface { flex: 1; display: flex; align-items: flex-end; justify-content: center; background: radial-gradient(circle at 50% 35%, #F3E3CF 0, #D7C3A8 70%); }
+.cface .bust { width: 100%; max-height: 100%; display: block; }
+.bust .m-open { display: none; } .talking .bust .m-shut { display: none; } .talking .bust .m-open { display: inline; animation: talkm .24s ease-in-out infinite alternate; transform-origin: 230px 314px; }
+@keyframes talkm { to { transform: scaleY(.35); } }
+.call.ringing .cface { filter: blur(6px) brightness(.7); } .call.ringing .ctime { animation: blink 1s infinite; } @keyframes blink { 50% { opacity: .4; } }
+.call.ended .cface { filter: grayscale(.8) brightness(.6); }
+.ctop { position: absolute; top: 0; left: 0; right: 0; padding: 12px 14px; background: linear-gradient(rgba(0,0,0,.5), transparent); }
+.ctop b { display: block; font: 800 14px/1.2 Unbounded, sans-serif; } .ctop small { opacity: .85; font-size: 10.5px; } .ctime { display: block; margin-top: 4px; font-size: 11px; color: #7CF29A; font-weight: 800; }
+.cself { position: absolute; right: 10px; bottom: 64px; width: 64px; height: 86px; border-radius: 12px; background: #2E3A58; border: 2px solid rgba(255,255,255,.4); display: grid; place-items: center; overflow: hidden; }
+.cself svg { width: 70%; } .cself span { position: absolute; bottom: 3px; left: 6px; font-size: 10px; font-weight: 800; }
+.ccap { position: absolute; left: 10px; right: 84px; bottom: 64px; background: rgba(0,0,0,.6); border-radius: 12px; padding: 7px 9px; font-size: 11px; max-height: 40%; overflow: auto; }
+.cbtns { display: flex; justify-content: center; gap: 14px; padding: 10px 0 12px; background: #0E111F; } .cb1 { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.14); font-size: 15px; } .cb1.hang { background: #E2483D; transform: rotate(135deg); }
+.pf .pfband { background: linear-gradient(135deg, #FF5A5F, #FF9F43); color: #fff; text-align: center; padding: 18px 12px 16px; }
+.pfav { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 8px; background: rgba(255,255,255,.25); display: grid; place-items: center; overflow: hidden; } .pfav svg { width: 60%; }
+.pfband b { display: block; font: 800 15px/1.2 Unbounded, sans-serif; } .pfband small { opacity: .95; font-size: 11px; }
+.pfbody { padding: 4px 14px 16px; } .pfbody .lbl { margin: 12px 0 4px; font: 800 10px/1 Manrope, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #FF5A5F; }
+.pftext { margin: 0; background: #fff; border-radius: 12px; padding: 10px; min-height: 80px; white-space: pre-wrap; } .pftext.empty { color: #A8A1B8; font-style: italic; }
+.pfck { list-style: none; padding: 0; margin: 0; display: grid; gap: 3px; font-size: 11.5px; color: #8A8499; } .pfck li.ok { color: #1F9A5E; font-weight: 700; }
+.pbanner { position: absolute; left: 14px; right: 14px; top: 34px; z-index: 5; background: rgba(255,255,255,.97); color: #121729; border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; align-items: flex-start; box-shadow: 0 12px 30px rgba(0,0,0,.35); transform: translateY(-140%); transition: transform .45s cubic-bezier(.2,1.3,.4,1); }
+.pbanner.in { transform: translateY(0); } .pbanner.out { transform: translateY(-140%); }
+.pbanner b { font-size: 12.5px; } .pbanner p { margin: 2px 0 0; font-size: 11.5px; line-height: 1.3; }
+/* matching board */
+.mboard { display: grid; grid-template-columns: minmax(150px, .8fr) 3fr; gap: 12px; align-items: start; margin-bottom: 10px; }
+.mapps { position: sticky; top: 10px; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 16px; border: 2px dashed rgba(255,255,255,.14); min-height: 120px; }
+.mapps.over { border-color: #FFC27A; } .mapps h4 { margin: 0; font-size: 12px; color: #FFC27A; letter-spacing: .08em; text-transform: uppercase; }
+.acard { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 14px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); cursor: grab; touch-action: none; user-select: none; color: #F4F0FF; }
+.acard .aav { width: 34px; height: 34px; } .acard b { flex: 1; font-size: 14px; }
+.acard.sel { box-shadow: 0 0 0 3px #FFC27A; } .acard.dragging { opacity: .35; } .acard.ghost { position: fixed; z-index: 1000; pointer-events: none; background: #2E3A58; box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.acard.playing { box-shadow: 0 0 0 2px #FF5A5F, 0 0 14px rgba(255,90,95,.5); } .acard.locked { cursor: default; }
+.mjobs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.mjob { border-radius: 16px; padding: 9px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; gap: 4px; cursor: pointer; transition: box-shadow .2s, border-color .2s; }
+.mjob.over { border-color: #5FE0C8; background: rgba(95,224,200,.07); }
+.mjt { display: flex; gap: 7px; align-items: center; } .mjt b { display: block; font-size: 12.5px; color: #F4F0FF; line-height: 1.2; } .mjt small { color: #B9B2D6; font-size: 10.5px; }
+.mjob ul { margin: 2px 0 0; padding-left: 15px; font-size: 11px; color: #D9D3F0; } .mjob .mh { color: #B9B2D6; font-size: 10.5px; }
+.mslot { margin-top: auto; min-height: 46px; border-radius: 12px; border: 1.5px dashed rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center; padding: 4px; }
+.mslot .ph { color: rgba(255,255,255,.3); font-size: 11px; } .mslot .acard { width: 100%; }
+.mjob.bad { border-color: #FF4D6D; box-shadow: 0 0 0 2px #FF4D6D, 0 0 18px 4px rgba(255,77,109,.6); animation: badpulse2 1.2s ease-in-out infinite; }
+@keyframes badpulse2 { 50% { box-shadow: 0 0 0 2px #FF4D6D, 0 0 6px 1px rgba(255,77,109,.3); } }
+.mjob.good { border-color: #2BB673; background: rgba(43,182,115,.1); } .mjob.good .mslot { border-color: #2BB673; } .mjob.good .mslot .acard::after { content: '✓'; color: #2BB673; font-weight: 800; }
+.buckets.two { grid-template-columns: repeat(2, 1fr); }
+.wchip.bad { box-shadow: 0 0 0 2px #FF4D6D, 0 0 14px rgba(255,77,109,.7); }
+.wchip.ghost { position: fixed; z-index: 1000; pointer-events: none; } .wchip.dragging { opacity: .35; }
+.jobpick { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; }
+.jobpick .choice { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: center; text-align: left; }
+.jobpick .choice svg { grid-row: span 2; } .jobpick .choice small { color: #B9B2D6; font-size: 11px; }
+.otitle svg { vertical-align: middle; border-radius: 6px; }
+@media (max-width: 900px) { .mjobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .mboard { grid-template-columns: 1fr; } .mapps { position: static; } #view3d { height: 78vh; } }
+@media (prefers-reduced-motion: reduce) { .scene .gem .star, .scene .gem .halo, .mjob.bad, .anote.playing .wave i { animation: none; } }
+
+
+
+/* ===== Le job d'été: La colocation palette (navy and gold, Jersey 15 headings) over the shared Atardecer layout ===== */
+:root {
+  --bg: #0B0D18; --bg-top: #1F2A44;
+  --surface: #161C33; --surface-2: #1F2742; --ink: #F7F0E1; --muted: #C2B9A3; --line: #34405F;
+  --accent: #F2C14E; --accent-ink: #1A1408; --accent-soft: rgba(242, 193, 78, .15);
+  --sun: #E9A24B; --sun-soft: rgba(233, 162, 75, .15);
+  --tile-bg: #1F2A44; --tile-a: #E9A24B; --tile-b: #F2C14E; --led: #F2C14E;
+  --font-display: "Jersey 15", "Unbounded", "Segoe UI", system-ui, sans-serif;
+}
+h1, .intro h2, .summary h2, .titlecard h2, .stat .v { font-weight: 400; letter-spacing: .01em; }
+h1 { font-size: clamp(44px, 6vw, 64px); }
+.intro h2, .summary h2 { font-size: 40px; }
+.stat .v { font-size: 36px; }
+.alogo { text-transform: lowercase; }
+.scene .gem .star, .scene .gem .halo { transform-box: fill-box; transform-origin: center; }
+.summary .row a.btn { text-decoration: none; display: inline-flex; align-items: center; }
+
+</style>
+</head>
+<body>
+<div class="dusk-band" aria-hidden="true"><svg viewBox="0 0 1440 112" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="mtlSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1530"/><stop offset=".55" stop-color="#3A3F7A"/><stop offset="1" stop-color="#E9A24B"/></linearGradient></defs>
+<rect width="1440" height="112" fill="url(#mtlSky)"/><circle cx="1010" cy="88" r="26" fill="#FFD9A0" opacity=".9"/>
+<path d="M0 112 V86 Q 120 40 260 38 Q 380 40 470 92 V112Z" fill="#1F2A44"/><g transform="translate(250 14)"><rect x="-2" y="0" width="4" height="26" fill="#FFF4D0"/><rect x="-9" y="6" width="18" height="4" fill="#FFF4D0"/></g>
+<path d="M560 112 V70 h40 V112Z M612 112 V44 h56 V112Z M680 112 V60 h30 V112Z M722 112 V30 l30 -10 l30 10 V112Z M790 112 V56 h44 V112Z" fill="#1A2340"/>
+<path d="M1180 112 Q 1200 92 1260 90 Q 1320 92 1340 112Z" fill="#1A2340"/><path d="M1310 100 L1352 26 Q 1356 18 1348 16 L1340 18 L1296 98Z" fill="#1A2340"/>
+<g fill="#151C36"><rect x="0" y="82" width="38" height="40"/><rect x="44" y="88" width="45" height="40"/><rect x="88" y="94" width="52" height="40"/><rect x="132" y="82" width="43" height="40"/><rect x="176" y="88" width="50" height="40"/><rect x="220" y="94" width="41" height="40"/><rect x="264" y="82" width="48" height="40"/><rect x="308" y="88" width="39" height="40"/><rect x="352" y="94" width="46" height="40"/><rect x="396" y="82" width="53" height="40"/><rect x="440" y="88" width="44" height="40"/><rect x="484" y="94" width="51" height="40"/><rect x="528" y="82" width="42" height="40"/><rect x="572" y="88" width="49" height="40"/><rect x="616" y="94" width="40" height="40"/><rect x="660" y="82" width="47" height="40"/><rect x="704" y="88" width="38" height="40"/><rect x="748" y="94" width="45" height="40"/><rect x="792" y="82" width="52" height="40"/><rect x="836" y="88" width="43" height="40"/><rect x="880" y="94" width="50" height="40"/><rect x="924" y="82" width="41" height="40"/><rect x="968" y="88" width="48" height="40"/><rect x="1012" y="94" width="39" height="40"/><rect x="1056" y="82" width="46" height="40"/><rect x="1100" y="88" width="53" height="40"/><rect x="1144" y="94" width="44" height="40"/><rect x="1188" y="82" width="51" height="40"/><rect x="1232" y="88" width="42" height="40"/><rect x="1276" y="94" width="49" height="40"/><rect x="1320" y="82" width="40" height="40"/><rect x="1364" y="88" width="47" height="40"/><rect x="1408" y="94" width="38" height="40"/></g>
+<g fill="#FFD98A" opacity=".7"><rect x="8" y="94" width="5" height="6"/><rect x="96" y="100" width="5" height="6"/><rect x="184" y="106" width="5" height="6"/><rect x="272" y="94" width="5" height="6"/><rect x="360" y="100" width="5" height="6"/><rect x="448" y="106" width="5" height="6"/><rect x="536" y="94" width="5" height="6"/><rect x="624" y="100" width="5" height="6"/><rect x="712" y="106" width="5" height="6"/><rect x="800" y="94" width="5" height="6"/><rect x="888" y="100" width="5" height="6"/><rect x="976" y="106" width="5" height="6"/><rect x="1064" y="94" width="5" height="6"/><rect x="1152" y="100" width="5" height="6"/><rect x="1240" y="106" width="5" height="6"/><rect x="1328" y="94" width="5" height="6"/><rect x="1416" y="100" width="5" height="6"/></g></svg></div>
+
+<div class="wrap fwrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow">Français 30-3Y · La colocation · Jeu 7 · Montréal</div>
+      <h1>Le job d’été</h1>
+      <p class="lede">A summer job hunt in Montréal on a job app. Read the postings, match applicants to jobs, do a video interview, and write your own profile.</p>
+    </div>
+    <div class="toggles">
+      <button class="pill" id="settingsBtn" type="button">⚙ Réglages</button>
+      <label class="switch sfx-switch"><input type="checkbox" id="sfxOn" checked> Son</label>
+    </div>
+  </header>
+
+  <section class="stage3d" id="stage">
+    <div class="stagehead">
+      <div class="place" id="place">Le Plateau-Mont-Royal · Montréal</div>
+      <div class="gemtally">✦ Secrets de Montréal <b id="gemCount">0/6</b></div>
+    </div>
+    <div id="view3d"><div id="sceneHost"></div>
+      <div class="phone" id="phone">
+        <div class="pstatus"><span id="pclock">10:24</span><span class="notch"></span><span class="pbat"><i></i></span></div>
+        <div class="pbanner" id="pbanner" hidden></div>
+        <div class="pscreen" id="pscreen"></div>
+        <nav class="ptabs" id="ptabs"><button type="button" data-tab="ofertas" class="on">Offres</button><button type="button" data-tab="audios">Messages</button><button type="button" data-tab="llamada">Appel</button><button type="button" data-tab="perfil">Profil</button></nav>
+      </div>
+    </div>
+    <div class="linebar" id="linebar">
+      <div class="who" id="who">Inès</div>
+      <div class="line"><div id="lineEs" class="es"></div><div id="lineEn" class="en"></div></div>
+      <div class="audio">
+        <button class="btn small ghost tts-only" id="replay" type="button" title="Alt+R">⟲ Répéter</button>
+        <button class="btn small ghost tts-only" id="slow" type="button">🐢 Lent</button>
+      </div>
+      <button class="btn primary" id="goBtn" type="button" hidden></button>
+    </div>
+    <div id="gemCard" class="gemcard" hidden>
+      <div class="gh">✦ Secret de Montréal</div>
+      <p id="gemEs" class="es"></p>
+      <p id="gemEn" class="en2"></p>
+      <button class="btn small" id="gemClose" type="button">Fermer</button>
+    </div>
+    <div class="titlecard" id="titleCard" hidden><p class="eyebrow" id="tcEyebrow"></p><h2 id="tcTitle"></h2><p id="tcSub"></p></div>
+    <div class="intro" id="intro">
+      <div class="box">
+        <div class="lucia-row"><div class="face" id="introFace"></div><div><p class="eyebrow">Avec Inès, ta coloc</p><h2>Le job d’été</h2></div></div>
+        <p>You’re spending the summer in your Montréal apartment with your roommate Inès, and you need a summer job! Everything happens on <b>Jobine</b>, a job app on your phone (in Québec, a <i>jobine</i> is a small job).</p>
+        <ul>
+          <li><b>Les offres.</b> Read six job postings. The app asks questions out loud; tap the posting that answers each one.</li>
+          <li><b>Les candidats.</b> Listen to four applicants’ voice messages and match each one to the right job. Then sort phrases: <i>je sais…</i> or <i>je connais…</i>?</li>
+          <li><b>L’entrevue.</b> Choose a job and do a video interview, in <i>vous</i>. Answer about <b>yourself</b>: what you’ve done (<i>j’ai travaillé…</i>), what you know (<i>je sais… / je connais…</i>), last summer (<i>je suis allé(e)…</i>) and this summer (<i>je travaillerai…</i>).</li>
+          <li><b>Ton profil.</b> Write the “À propos de moi” for your profile, and wait for a message…</li>
+        </ul>
+        <p class="notice">Postings are written; questions, voice messages and the interview are spoken. You can turn on text for the spoken parts in <b>⚙ Réglages</b>. Click the sparkles on the balcony to find six <i>Secrets de Montréal</i>.</p>
+        <p class="notice tts-only"><b>Headphones on?</b> <button class="btn ghost small" id="testVoice" type="button">▶ Test the voice</button></p>
+        <div><button class="btn primary" id="startBtn" type="button">Ouvrir l’appli</button></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gamegrid">
+    <section class="card panel" id="taskCard">
+      <div class="panelhead"><h3 id="taskEyebrow">Maintenant</h3></div>
+      <p class="task" id="task">Press <b>Ouvrir l’appli</b> to begin.</p>
+      <div class="row ctrls"><button class="btn ghost small" id="helpBtn" type="button">💡 Aide</button></div>
+      <div id="ia"></div>
+      <div class="fbs" id="fbs" aria-live="polite"></div>
+    </section>
+    <aside class="sidecol">
+      <section class="card missions"><h3>Ta journée</h3><ol id="missionList"></ol></section>
+      <section class="card"><h3>Ta candidature</h3><div id="solicitud"></div></section>
+      <section class="card libreta">
+        <div class="libtabs"><button type="button" class="on" data-pane="vocabList">Vocabulaire</button><button type="button" data-pane="gemList">Secrets</button></div>
+        <ul class="libpane" id="vocabList"></ul>
+        <ul class="libpane" id="gemList" hidden></ul>
+      </section>
+    </aside>
+  </div>
+
+  <section class="card summary" id="summary" hidden></section>
+
+  <details class="teacher">
+    <summary>Teacher notes</summary>
+    <ul>
+      <li><b>How it works.</b> Four missions on a phone job app (<i>Jobine</i>, Québec French for a small job). (1) <b>Les offres:</b> six written postings around Montréal (a day camp in parc La Fontaine, a lifeguard in Villeray, a server on a Vieux-Port terrace, a bike-tour guide, a record shop on rue Saint-Denis, a kitchen helper at the marché Jean-Talon). The app asks five spoken questions (<i>Pour quel emploi faut-il savoir très bien nager ?</i>); students tap the right posting. (2) <b>Les candidats:</b> four applicants leave voice messages (five sentences each, with the passé composé, the futur simple and savoir/connaître); students drag each one onto the right job. Two postings are decoys. Then they sort eight phrases into <i>Je sais…</i> or <i>Je connais…</i>. (3) <b>L’entrevue:</b> students choose any posting and do a spoken video interview in <i>vous</i>. Four questions, answered about themselves: experience (passé composé), skills and places (savoir/connaître), last summer (passé composé) and plans (futur simple). If an answer misses the structure, the interviewer asks a follow-up that models it aloud. (4) <b>Ton profil:</b> an “À propos de moi” of about 50 words, shown live on the phone, then a job offer arrives and Inès celebrates with bagels on the balcony.</li>
+      <li><b>No model to copy.</b> Interview questions are spoken, and answers are personal. Help gives patterns (<i>avoir + participe</i>, <i>je sais + infinitif</i>) rather than sentences.</li>
+      <li><b>Randomized every time.</b> Which four applicants (and so which two decoy postings), the five questions, the eight savoir/connaître phrases and their order.</li>
+      <li><b>Grammar checked.</b> Passé composé with avoir and être (<i>j’ai travaillé, je suis allé(e)</i>; auxiliary mix-ups <i>je suis travaillé → j’ai travaillé</i>, <i>j’ai allé → je suis allé</i>; irregular participles <i>prendu → pris, faisé → fait</i>; a missing accent <i>j’ai mange → j’ai mangé</i>). Futur simple (<i>travaillerai, économiserai</i>; irregular stems <i>allerai → irai, fairai → ferai</i>; the futur proche <i>je vais…</i> is accepted as French but nudged toward the futur simple). Savoir vs. connaître: <i>je sais + infinitif</i>, <i>je sais que…</i>; <i>je connais + place or person</i>; mix-ups (<i>je connais nager → je sais nager</i>, <i>je sais Montréal → je connais Montréal</i>). Accents on common words (<i>été, déjà, très, français</i>).</li>
+      <li><b>Modelled, never marked.</b> The interviewer’s <i>vous</i> (<i>parlez-moi de vous, qu’est-ce que vous ferez ?</i>) and Québec vocabulary (<i>jobine, cell, fin de semaine, casse-croûte, déjeuner</i> for breakfast, <i>allô</i>).</li>
+      <li><b>Text.</b> Postings and the sorting phrases are written (reading tasks). Questions, voice messages and the interview are audio-only by default. <code>?texte=1</code> turns text on for students who need it; the summary notes when text was used.</li>
+      <li><b>Stars and jetons.</b> Offres: 3★ with at most one wrong tap. Candidats: 3★ when all matches are right on the first check and at most one sorting error. Entrevue: 3★ with at most one slip (an answer missing its structure counts as one). Profil: 3+ passé composé, “l’été dernier”, 2+ futur simple, je sais and je connais used correctly, about 50 words. Jetons are awarded by the share of the 12 stars.</li>
+      <li><b>Accuracy notes.</b> The companies, people and postings are invented; pay is in dollars per hour and at or above Québec’s general minimum wage ($16.60 since 1 May 2026). Montréal facts: the mont Royal cross (1924, over 30 m, lit at night); the Olympic Stadium (1976 Games) and its 165 m inclined tower; outdoor staircases on Plateau triplexes; Montréal bagels boiled in honey water and baked in wood-fired ovens; July 1st Moving Day; the bilingual “Bonjour-hi!”.</li>
+      <li><b>Ported</b> from the Spanish 30-3Y game <i>Se busca</i> (Barcelona); the setting moved to Montréal to fit the La colocation series.</li>
+      <li>Audio uses this computer’s best French voice (Canadian French preferred): <b id="vozName">checking…</b>. Change it in ⚙ Réglages.</li>
+    </ul>
+  </details>
+</div>
+
+<dialog id="settingsDlg">
+  <h2>Réglages</h2>
+  <div class="setrow"><div><b>Afficher le texte</b><small>Subtitles and French text. Off by default: try listening first.</small></div><label class="toggle"><input type="checkbox" id="optText"><span></span></label></div>
+  <div class="setrow tts-only"><div><b>Vitesse</b><small>How fast people speak.</small></div><div class="seg"><button type="button" data-speed="lento">Lent</button><button type="button" data-speed="normal">Normal</button><button type="button" data-speed="natural">Naturel</button></div></div>
+  <div class="setrow tts-only"><div><b>Voix</b><small>French voices on this computer.</small></div><select id="voiceSel"></select></div>
+  <div class="setrow"><div><b>Effets sonores</b><small>Chimes and sparkles.</small></div><label class="toggle"><input type="checkbox" id="optSfx" checked><span></span></label></div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn primary" id="closeSettings" type="button">OK</button></div>
+</dialog>
+
+<script>
+/* ===== Jetons: shared reward hook for "Le grand voyage" (index.html) =====
+   Every game page calls GVJetons.award(gameId, ratio) when a student finishes.
+   ratio is 0–1 (score). Reward: 2–5 jetons by score, +5 the first time a game is finished.
+   After 2 finishes of the same game in one day, each further finish gives 1 jeton.
+   Saved in localStorage key 'gv.v1', which the picker page reads (same site = same storage). */
+window.GVJetons = (function () {
+  var KEY = 'gv.v1', BASE = 2, RANGE = 3, FIRST = 5, DAILY_FULL = 2, last = 0;
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
+  function home() { return location.pathname.replace(/\/(10|20|30)-3y\/[^\/]*$/, '/') || '../'; }
+  function badge(n, first) {
+    var d = document.createElement('div');
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed;left:50%;bottom:22px;z-index:99999;transform:translate(-50%,140%);transition:transform .6s cubic-bezier(.2,1.4,.4,1);' +
+      'display:flex;align-items:center;gap:12px;padding:10px 12px 10px 14px;border-radius:999px;background:#1F2A44;color:#FBF3E4;' +
+      'box-shadow:0 10px 30px rgba(20,28,48,.35),0 0 0 3px #F2C14E;font:700 16px/1.2 "Baloo 2","Atkinson Hyperlegible",system-ui,sans-serif;';
+    d.innerHTML = '<span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#F2C14E;color:#1F2A44;font-size:18px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.18)">★</span>' +
+      '<span>+' + n + ' jetons' + (first ? ' <small style="opacity:.8;font-weight:600">(dont +' + FIRST + ' première fois)</small>' : '') + '</span>' +
+      '<a href="' + home() + '" style="margin-left:4px;padding:7px 14px;border-radius:999px;background:#E88B9C;color:#1F2A44;text-decoration:none;font-weight:800">Boîte mystère →</a>' +
+      '<button aria-label="Fermer" style="border:0;background:none;color:#FBF3E4;font-size:20px;cursor:pointer;padding:0 4px">×</button>';
+    d.querySelector('button').onclick = function () { d.style.transform = 'translate(-50%,160%)'; setTimeout(function () { d.remove(); }, 600); };
+    document.body.appendChild(d);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { d.style.transform = 'translate(-50%,0)'; }); });
+  }
+  function award(gameId, ratio) {
+    var now = Date.now();
+    if (now - last < 8000) return 0;          // ignore a double call from the same finish
+    last = now;
+    ratio = Math.max(0, Math.min(1, +ratio || 0));
+    var s = load(), played = s.played || {}, g = played[gameId] || { n: 0, best: 0, day: '', today: 0 };
+    var day = new Date().toLocaleDateString('en-CA');
+    if (g.day !== day) { g.day = day; g.today = 0; }   // the daily count resets each day
+    var first = g.n === 0;
+    var n = g.today >= DAILY_FULL ? 1 : BASE + Math.round(RANGE * ratio) + (first ? FIRST : 0);
+    g.today += 1; g.n += 1; g.best = Math.max(g.best, ratio); played[gameId] = g;
+    s.played = played; s.tokens = (s.tokens || 0) + n;
+    s.gain = { n: n, game: gameId, at: now };   // the picker shows this when the student returns
+    save(s);
+    try { badge(n, first); } catch (e) {}
+    return n;
+  }
+  return { award: award };
+})();
+
+/* ===== "← Les jeux" button: shared by every game page; takes the student back to the picker screen for their level ===== */
+(function () {
+  if (window.__gvBack) return; window.__gvBack = 1;
+  var m = location.pathname.match(/\/(10|20|30)-3y\/[^\/]*$/); if (!m) return;
+  var href = location.pathname.replace(/\/(10|20|30)-3y\/[^\/]*$/, '/') + 'index.html#' + m[1];
+  function add() {
+    if (document.getElementById('gvBackBtn')) return;
+    var a = document.createElement('a'); a.id = 'gvBackBtn'; a.href = href; a.textContent = '← Les jeux';
+    a.style.cssText = 'position:fixed;left:8px;top:8px;z-index:99998;padding:4px 12px 5px;border-radius:999px;background:rgba(31,42,68,.82);color:#FBF3E4;' +
+      'font:700 14px/1.2 "Baloo 2","Atkinson Hyperlegible",system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 2px rgba(242,193,78,.9);opacity:.78;transition:opacity .15s,transform .15s';
+    a.onmouseenter = function () { a.style.opacity = 1; a.style.transform = 'translateY(1px)'; };
+    a.onmouseleave = function () { a.style.opacity = .78; a.style.transform = ''; };
+    a.onclick = function (e) { if (!confirm('Quitter ce jeu et retourner à la sélection des jeux ?')) e.preventDefault(); };
+    document.body.appendChild(a);
+  }
+  if (document.body) add(); else addEventListener('DOMContentLoaded', add);
+})();
+
+</script>
+<script>
+(() => {
+'use strict';
+
+/* ===================== Sound design (Web Audio, no files) =====================
+   Warm marimba-and-chime palette that matches the dusk look. Every sound is quiet,
+   short and tonal; mistakes get a soft low "bonk", never a buzzer. */
+const SFX = (() => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  let ctx = null, out = null, muted = false, last = { t: 0, p: -1 }, holdUntil = 0, noiseBuf = null;
+  try { muted = localStorage.getItem('jobine-sfx-off') === '1'; } catch (e) {}
+  const N = m => 440 * Math.pow(2, (m - 69) / 12);
+  function init() {
+    if (!AC) return null;
+    if (!ctx) {
+      try {
+        ctx = new AC();
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -18; comp.ratio.value = 4;
+        out = ctx.createGain(); out.gain.value = 0.42;
+        out.connect(comp); comp.connect(ctx.destination);
+      } catch (e) { ctx = null; return null; }
+    }
+    if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
+    return ctx;
+  }
+  function env(g, t, a, peak, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+  function tone(f, t, { type = 'sine', a = 0.006, d = 0.3, v = 0.2, to = 0, pan = 0 } = {}) {
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + a + d);
+    env(g, t, a, v, d);
+    let node = g;
+    if (pan && ctx.createStereoPanner) { const p = ctx.createStereoPanner(); p.pan.value = pan; g.connect(p); node = p; }
+    o.connect(g); node.connect(out); o.start(t); o.stop(t + a + d + 0.05);
+  }
+  function mallet(f, t, v = 0.2, d = 0.45, pan = 0) {
+    tone(f, t, { v, d, pan });
+    tone(f * 4, t, { v: v * 0.16, d: d * 0.22, pan });
+    tone(f * 2.01, t, { type: 'triangle', v: v * 0.1, d: d * 0.5, pan });
+  }
+  function sparkle(t, n = 5, base = 88) {
+    const steps = [0, 4, 7, 12, 16, 19, 24];
+    for (let k = 0; k < n; k++) tone(N(base + steps[k % 7]), t + k * 0.045, { v: 0.05, d: 0.28, pan: k % 2 ? 0.45 : -0.45 });
+  }
+  function noise(t, { d = 0.3, v = 0.12, type = 'bandpass', f = 1200, to = 0, q = 0.8 } = {}) {
+    if (!noiseBuf) {
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const ch = noiseBuf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = Math.random() * 2 - 1;
+    }
+    const s = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; fl.type = type; fl.frequency.setValueAtTime(f, t);
+    if (to) fl.frequency.exponentialRampToValueAtTime(to, t + d);
+    fl.Q.value = q; env(g, t, 0.01, v, d);
+    s.connect(fl); fl.connect(g); g.connect(out); s.start(t); s.stop(t + d + 0.05);
+  }
+  // [priority, play(t)]: a louder event within 0.22 s wins over a quieter one
+  const SOUNDS = {
+    tap: [0, t => tone(1320, t, { v: 0.04, d: 0.035 })],
+    soft: [1, t => mallet(N(76), t, 0.07, 0.2)],
+    message: [1, t => { tone(N(81), t, { v: 0.08, d: 0.12 }); tone(N(88), t + 0.07, { v: 0.07, d: 0.2 }); }],
+    step: [0, t => { noise(t, { d: 0.05, v: 0.07, type: 'lowpass', f: 520 }); noise(t + 0.17, { d: 0.05, v: 0.05, type: 'lowpass', f: 460 }); }],
+    turn: [0, t => noise(t, { d: 0.12, v: 0.035, f: 900, to: 1800, q: 1.2 })],
+    whoosh: [1, t => noise(t, { d: 0.5, v: 0.08, f: 300, to: 2600, q: 0.9 })],
+    hint: [2, t => { mallet(N(79), t, 0.09, 0.5); mallet(N(86), t + 0.12, 0.07, 0.6); }],
+    wrong: [2, t => { tone(N(57), t, { type: 'triangle', v: 0.13, d: 0.2, to: N(53) }); tone(N(53), t + 0.11, { type: 'triangle', v: 0.09, d: 0.28, to: N(48) }); }],
+    correct: [3, t => { mallet(N(76), t, 0.17); mallet(N(83), t + 0.09, 0.17, 0.6); }],
+    perfect: [4, t => { mallet(N(76), t, 0.15); mallet(N(79), t + 0.08, 0.15); mallet(N(84), t + 0.16, 0.17, 0.7); sparkle(t + 0.24, 4, 91); }],
+    star: [4, t => sparkle(t, 6, 88)],
+    door: [3, t => { noise(t, { d: 0.45, v: 0.08, type: 'highpass', f: 2600 }); mallet(N(76), t + 0.08, 0.11, 0.5); mallet(N(72), t + 0.34, 0.11, 0.7); }],
+    bell: [3, t => { [79, 76, 72, 79].forEach((m, k) => mallet(N(m), t + k * 0.26, 0.14, 0.8)); }],
+    mission: [5, t => {
+      [72, 76, 79, 84].forEach((m, k) => mallet(N(m), t + k * 0.085, 0.16, 0.6, (k - 1.5) * 0.2));
+      [60, 67, 76].forEach(m => tone(N(m), t + 0.34, { type: 'triangle', v: 0.045, a: 0.08, d: 0.9 }));
+      sparkle(t + 0.38, 5, 96);
+    }],
+    fanfare: [6, t => {
+      [[67, 0, .14], [72, .14, .14], [76, .28, .14], [79, .42, .28], [76, .7, .14], [79, .84, .5]].forEach(([m, dt, d]) => {
+        mallet(N(m), t + dt, 0.17, d + 0.4);
+        tone(N(m), t + dt, { type: 'triangle', v: 0.045, d: d + 0.2 });
+      });
+      [48, 55, 64, 67, 72].forEach(m => tone(N(m), t + 0.84, { type: 'triangle', v: 0.04, a: 0.1, d: 1.6 }));
+      sparkle(t + 1.0, 7, 96);
+    }],
+    badge: [5, t => { mallet(N(91), t, 0.09, 0.4); sparkle(t + 0.05, 3, 96); }]
+  };
+  function play(name, { delay = 0, force = false } = {}) {
+    if (muted) return;
+    const s = SOUNDS[name];
+    if (!s || !init()) return;
+    const now = ctx.currentTime, [p, fn] = s;
+    if (!force && now < holdUntil) return;
+    if (!force && now - last.t < 0.22 && p < last.p) return;
+    last = { t: now, p };
+    try { fn(now + 0.01 + delay); } catch (e) {}
+  }
+  const later = (ms, f) => setTimeout(() => { if (!muted && init()) { try { f(ctx.currentTime + 0.01); } catch (e) {} } }, ms);
+  return {
+    play,
+    hold(ms) { if (init()) holdUntil = ctx.currentTime + ms / 1000; },
+    // a finished mission: rising arpeggio, then one rising ping per star earned
+    mission(stars = 0, delayMs = 0) {
+      later(delayMs, t => { last = { t, p: 5 }; SOUNDS.mission[1](t); });
+      for (let k = 0; k < stars; k++) later(delayMs + 560 + k * 170, t => { mallet(N(88 + k * 4), t, 0.1, 0.5); sparkle(t, 2, 96 + k * 3); });
+    },
+    // end of a scene: short fanfare, then a sparkle for every badge that pops in
+    celebrate(badges = 0) {
+      later(0, t => { last = { t, p: 6 }; SOUNDS.fanfare[1](t); });
+      for (let k = 0; k < Math.min(badges, 6); k++) later(1700 + k * 260, t => SOUNDS.badge[1](t));
+    },
+    muted: () => muted,
+    setMuted(m) { muted = m; try { localStorage.setItem('jobine-sfx-off', m ? '1' : '0'); } catch (e) {} }
+  };
+})();
+
+/* =====================================================================
+   LE JOB D’ÉTÉ · GAME LAYER (ported from the Spanish Se busca)
+   1 utilities · 2 settings & speech · 3 text analysis (future, preterite) · 4 UI helpers
+   5 the week (constraints) · 6 missions · 7 end of session · 8 boot
+   ===================================================================== */
+const $id = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms * (window.__testSpeed || 1)));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const capFirst = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const stripMarks = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '');
+const norm = s => stripMarks(String(s).toLowerCase()).replace(/[¿?¡!.,;:"“”«»()\–—…'’]/g, ' ').replace(/\s+/g, ' ').trim();
+const words = s => s.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || [];
+const keyOf = w => stripMarks(w.toLowerCase());
+const reduced = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+/* ============ 2 · SETTINGS & SPEECH (same behaviour as the other 30-3Y games) ============ */
+const SPEEDS = { lento: 0.72, normal: 0.92, natural: 1.08 };
+const SETTINGS = { text: false, speed: 'normal', voice: '' };
+try { Object.assign(SETTINGS, JSON.parse(localStorage.getItem('jobine-settings') || '{}')); } catch (e) {}
+SETTINGS.text = false;
+const URLP = new URLSearchParams(location.search);
+const ACCOMMODATION = (URLP.get('texte') === '1' || URLP.get('texto') === '1');
+function saveSettings() { try { localStorage.setItem('jobine-settings', JSON.stringify({ speed: SETTINGS.speed, voice: SETTINGS.voice })); } catch (e) {} }
+const VOICE_PREFS = ['fr-CA', 'fr-FR', 'fr-BE', 'fr-CH'];
+const TTS = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
+let VOICES = [], VOZ = null, speakTok = 0, lastSpoken = null, voicesSettled = false;
+function rankVoice(v) {
+  const l = (v.lang || '').replace('_', '-'); if (!/^fr(-|$)/i.test(l)) return -1;
+  let s = 0; const i = VOICE_PREFS.findIndex(p => p.toLowerCase() === l.toLowerCase()); if (i >= 0) s += (VOICE_PREFS.length - i) * 6;
+  if (/natural|online|neural/i.test(v.name)) s += 40; if (/google/i.test(v.name)) s += 22; return s;
+}
+function loadVoices() {
+  if (!TTS) { VOZ = null; applyNoVoice(); return; }
+  try { VOICES = speechSynthesis.getVoices().map(v => [rankVoice(v), v]).filter(x => x[0] >= 0).sort((a, b) => b[0] - a[0]).map(x => x[1]); } catch (e) { VOICES = []; }
+  VOZ = VOICES.find(v => v.name === SETTINGS.voice) || VOICES[0] || null;
+  const sel = $id('voiceSel'); if (sel) sel.innerHTML = VOICES.length ? VOICES.map(v => `<option value="${esc(v.name)}"${v === VOZ ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('') : '<option>No French voice found</option>';
+  const vn = $id('vozName'); if (vn) vn.textContent = VOZ ? `${VOZ.name} (${VOZ.lang})` : 'none found';
+  applyNoVoice();
+}
+function applyNoVoice() { if (!voicesSettled && TTS) return; document.body.classList.toggle('no-tts', !VOZ); if (!VOZ) setText(true, 'novoice'); }
+function initVoices() {
+  if (TTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', () => { voicesSettled = true; loadVoices(); }); } catch (e) {} setTimeout(loadVoices, 600); setTimeout(() => { voicesSettled = true; loadVoices(); }, 2500); }
+  else { voicesSettled = true; applyNoVoice(); }
+}
+function chunkText(t) { return t.split(/(?<=[.!?…»])\s+(?=[«A-ZÀÂÇÉÈÊÎÔÛ0-9])/).filter(Boolean); }
+function speakRaw(text, who = {}, tok) {
+  return new Promise(resolve => {
+    const rate = SPEEDS[SETTINGS.speed] * (who.rate || 1);
+    if (!VOZ || window.__mute) { setTimeout(resolve, Math.max(900, text.length * 55 / rate) * (window.__testSpeed || 1)); return; }
+    const chunks = chunkText(text.replace(/[«»]/g, '')); let i = 0;
+    const next = () => {
+      if (tok !== speakTok || i >= chunks.length) { resolve(); return; }
+      const c = chunks[i++]; let done = false;
+      const fin = () => { if (done) return; done = true; clearTimeout(guard); next(); };
+      const guard = setTimeout(fin, 2500 + c.length * 110 / rate);
+      try { const u = new SpeechSynthesisUtterance(c); u.voice = VOZ; u.lang = VOZ.lang; u.rate = rate; u.pitch = who.pitch || 1; u.onend = fin; u.onerror = fin; speechSynthesis.speak(u); } catch (e) { fin(); }
+    };
+    next();
+  });
+}
+function stopSpeech() { speakTok++; try { if (TTS) speechSynthesis.cancel(); } catch (e) {} setSpeaking(false); }
+const CAST = {
+  ines: { name: 'Inès (ta coloc)', pitch: 1.1, guide: true }, app: { name: 'Jobine (l’appli)', pitch: 1.0, rate: .96 },
+};
+/* speak lines as one person; lines are logged to the transcript */
+async function talk(lines, who, opts = {}) {
+  lines = [].concat(lines).filter(Boolean); if (!lines.length) return;
+  stopSpeech(); const tok = speakTok;
+  if (!opts.replay) { lastSpoken = { lines, who }; lines.forEach(l => logLine(who.name, l)); }
+  $id('who').textContent = who.name;
+  for (const l of lines) {
+    if (tok !== speakTok) return;
+    showLine(l); setSpeaking(true); onSpeak(who, true);
+    await speakRaw(l, who, tok); onSpeak(who, false);
+    if (tok !== speakTok) return;
+    setSpeaking(false); await sleep(200);
+  }
+}
+function replay() { if (!lastSpoken) return; session.stats.replays++; if (SETTINGS.speed === 'lento') session.stats.slow++; talk(lastSpoken.lines, lastSpoken.who, { replay: true }); }
+function setSpeaking(on) { const b = $id('linebar'); if (b) b.classList.toggle('speaking', on); }
+function showLine(t) { state.lastLine = t; $id('lineEs').textContent = t; }
+function setText(on, reason) {
+  SETTINGS.text = on; document.body.classList.toggle('show-text', on);
+  const cb = $id('optText'); if (cb) cb.checked = on;
+  if (on) { session.textShown = true; session.textReason = session.textReason || reason || 'student'; }
+}
+
+/* ============ 3 · TEXT ANALYSIS ============ */
+const ENGLISH = new Set(['the', 'is', 'are', 'i', 'you', 'my', 'want', 'we', 'will', 'go', 'went', 'and', 'it', 'was', 'to', 'of', 'they', 'this', 'that', 'with', 'see', 'saw', 'have', 'worked', 'know']);
+const looksEnglish = n => { const w = n.split(' '), e = w.filter(x => ENGLISH.has(x)).length; return e >= 2 && e / w.length > .3; };
+const ACCENT_WORDS = { ete: 'été', deja: 'déjà', tres: 'très', francais: 'français', francaise: 'française', etudier: 'étudier', etudie: 'étudié', ecole: 'école', eleve: 'élève', premiere: 'première', derniere: 'dernière', interessant: 'intéressant', metier: 'métier', experience: 'expérience', equipe: 'équipe', ca: 'ça', voila: 'voilà', apres: 'après', bientot: 'bientôt', cafe: 'café', cafes: 'cafés', quebecois: 'québécois', quebecoise: 'québécoise', montreal: 'Montréal', quebec: 'Québec', mere: 'mère', pere: 'père', frere: 'frère', freres: 'frères', gateau: 'gâteau', gateaux: 'gâteaux', hopital: 'hôpital', fete: 'fête', ecrire: 'écrire', economiser: 'économiser', economiserai: 'économiserai', etais: 'étais', etait: 'était', etre: 'être', enfants_: 'enfants', anglais_: 'anglais', velo: 'vélo', piscine_: 'piscine', regle: 'règle', idee: 'idée', annee: 'année', derniere_: 'dernière', entrevue_: 'entrevue', ou_: 'où', aout: 'août', theatre: 'théâtre', medecin: 'médecin', telephone: 'téléphone', television: 'télévision', methode: 'méthode', bebe: 'bébé', bebes: 'bébés', resto_: 'resto' };
+function reviewAccents(raw) {
+  const out = [];
+  words(raw).forEach(w => { const k = keyOf(w), t = ACCENT_WORDS[k]; if (!t || w.toLowerCase() === t.toLowerCase()) return; if (!out.some(x => x.fix === t)) out.push({ wrote: w, fix: t }); });
+  return out.slice(0, 3);
+}
+/* ============ 3 · TEXT ANALYSIS (French): futur simple, passé composé, savoir / connaître ============ */
+const ELIDE = s => s.replace(/[’']/g, ' ');           // j'ai -> j ai, n'ai -> n ai
+const toks = raw => words(ELIDE(raw));
+
+/* ---- futur simple ---- */
+const FUT_ER = 'travailler aider garder gagner économiser voyager visiter jouer nager étudier commencer continuer passer rester rentrer retourner cuisiner préparer parler chercher trouver donner utiliser rencontrer profiter partager marcher danser chanter regarder écouter manger inviter organiser dépenser épargner améliorer pratiquer enseigner montrer expliquer occuper amuser reposer baigner camper aimer adorer habiter louer porter apporter laver ranger acheter lever promener appeler jeter essayer payer nettoyer employer envoyer surveiller accueillir_ servir_ conduire_ arriver entrer tomber monter descendre demander penser répondre_ terminer décider emprunter sauver vendre_ cuisiner'.split(' ').filter(v => !/_$/.test(v));
+const FUT_IR = 'finir choisir réussir partir sortir dormir servir offrir ouvrir découvrir courir_ grandir remplir'.split(' ').filter(v => !/_$/.test(v));
+const FUT_RE = 'apprendre prendre comprendre vendre attendre répondre lire écrire mettre boire suivre vivre conduire dire rire sourire perdre entendre descendre construire'.split(' ');
+const FUT_IRR = { être: 'ser', avoir: 'aur', aller: 'ir', faire: 'fer', pouvoir: 'pourr', vouloir: 'voudr', venir: 'viendr', revenir: 'reviendr', devenir: 'deviendr', voir: 'verr', devoir: 'devr', savoir: 'saur', envoyer: 'enverr', courir: 'courr', recevoir: 'recevr', tenir: 'tiendr', obtenir: 'obtiendr', falloir: 'faudr', acheter: 'achèter', lever: 'lèver', promener: 'promèner', appeler: 'appeller', jeter: 'jetter', nettoyer: 'nettoier', employer: 'emploier', accueillir: 'accueiller', mourir: 'mourr' };
+const FUT_END = ['ai', 'as', 'a', 'ons', 'ez', 'ont'];
+const FUT = new Map(), FUT_SLIP = new Map();
+(function buildFuture() {
+  const add = (m, f, v) => { const k = keyOf(f); if (!m.has(k)) m.set(k, Object.assign({ form: f }, v)); };
+  const stems = [];
+  FUT_ER.forEach(inf => { if (!FUT_IRR[inf]) stems.push([inf, inf]); });
+  FUT_IR.forEach(inf => stems.push([inf, inf]));
+  FUT_RE.forEach(inf => stems.push([inf, inf.slice(0, -1)]));
+  Object.entries(FUT_IRR).forEach(([inf, st]) => stems.push([inf, st]));
+  ['payer', 'essayer'].forEach(inf => stems.push([inf, inf.replace('yer', 'ier')]));
+  stems.forEach(([inf, st]) => FUT_END.forEach(e => add(FUT, st + e, { inf })));
+  /* common slips: the infinitive of an irregular verb + ending, or -re verbs keeping their e */
+  const slip = (bad, inf, good) => FUT_END.forEach(e => { if (!FUT.has(keyOf(bad + e))) add(FUT_SLIP, bad + e, { inf, fix: good + e }); });
+  [['aller', 'ir'], ['faire', 'fer'], ['fair', 'fer'], ['être', 'ser'], ['etre', 'ser'], ['avoir', 'aur'], ['pouvoir', 'pourr'], ['pouvr', 'pourr'], ['vouloir', 'voudr'], ['venir', 'viendr'], ['venr', 'viendr'], ['voir', 'verr'], ['devoir', 'devr'], ['savoir', 'saur'], ['envoyer', 'enverr']]
+    .forEach(([bad, st]) => slip(bad, bad, st));
+  FUT_RE.forEach(inf => slip(inf, inf, inf.slice(0, -1)));
+})();
+const ALLER_INF = /(?:^| )(vais|vas|va|allons|allez|vont) ([a-z]+(?:er|ir|re|oir))(?= |$)/g;
+const NOT_FUT = new Set(['vrai', 'sera_', 'ira_', 'opera', 'extra', 'patrons', 'citrons', 'environs', 'marrons', 'front', 'bras', 'gras', 'draps', 'aura_']);
+function analyzeFuture(raw) {
+  const r = { fut: [], slips: [], irA: [] };
+  toks(raw).forEach(w => {
+    const k = keyOf(w);
+    if (NOT_FUT.has(k)) return;
+    if (FUT_SLIP.has(k) && !FUT.has(k)) { const s = FUT_SLIP.get(k); r.slips.push({ wrote: w, fix: s.fix, note: 'Futur simple: irregular stem' }); r.fut.push({ w, inf: s.inf }); return; }
+    const f = FUT.get(k); if (f) r.fut.push({ w, inf: f.inf });
+  });
+  let m; ALLER_INF.lastIndex = 0; const n = norm(ELIDE(raw)); while ((m = ALLER_INF.exec(n))) r.irA.push(m[0].trim());
+  r.verbs = [...new Set(r.fut.map(f => f.inf))];
+  return r;
+}
+
+/* ---- passé composé: avoir / être + participle ---- */
+const AUX_AVOIR = { ai: 'je', as: 'tu', a: 'il', avons: 'nous', avez: 'vous', ont: 'ils' };
+const AUX_ETRE = { suis: 'je', es: 'tu', est: 'il', sommes: 'nous', etes: 'vous', sont: 'ils' };
+const IRR_PART = new Set('fait ete eu pris appris compris mis vu lu bu dit ecrit ouvert offert decouvert venu devenu revenu ne mort su pu voulu du recu connu couru vecu suivi conduit construit tenu obtenu plu ri souri peint'.split(' '));
+const PART_SLIP = { faise: 'fait', faite_: 'fait', fairé: 'fait', faisi: 'fait', prendu: 'pris', apprendu: 'appris', comprendu: 'compris', mettu: 'mis', mettre_: 'mis', voyé: 'vu', voi: 'vu', lisé: 'lu', lit_: 'lu', buvé: 'bu', boivé: 'bu', disé: 'dit', écrivé: 'écrit', ecrive: 'écrit', ouvri: 'ouvert', ouvré: 'ouvert', offri: 'offert', venit: 'venu', veni: 'venu', avé: 'eu', avu: 'eu', êtré: 'été', savé: 'su', pouvé: 'pu', voulé: 'voulu', recevé: 'reçu', connaissé: 'connu', courri: 'couru', vivé: 'vécu', suivé: 'suivi', conduisé: 'conduit' };
+const ETRE_VERBS = new Set('alle venu revenu devenu arrive parti sorti entre rentre retourne reste tombe monte descendu ne mort passe_'.split(' '));
+const ADV_MID = new Set(['jamais', 'deja', 'souvent', 'beaucoup', 'toujours', 'bien', 'aussi', 'pas', 'rien', 'vraiment', 'enfin', 'surtout', 'meme', 'un', 'peu', 'tellement', 'trop', 'mal', 'encore']);
+const NOT_PART = new Set(['une', 'des', 'les', 'mes', 'tes', 'ses', 'ces', 'douze', 'onze', 'treize', 'quatorze', 'quinze', 'seize', 'envie', 'hate', 'chance', 'confiance', 'plus', 'cafe', 'the', 'idee', 'equipe', 'pres', 'tres', 'apres', 'parce', 'assez', 'chez', 'nez', 'cote', 'beaute', 'societe', 'universite', 'liberte', 'musee', 'lycee', 'clef', 'pied', 'premier', 'dernier', 'ami', 'parmi', 'midi', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'aussi', 'ici', 'merci', 'voici', 'ceci', 'souci', 'tissu', 'menu', 'jus', 'vendu_']);
+const baseP = p => { p = p.replace(/s$/, ''); if (/ee$/.test(p)) p = p.slice(0, -1); return p; };
+const isPartK = k => IRR_PART.has(k) || PART_SLIP[k] || (/^[a-z]+(e|es|ee|ees|i|is|ie|ies|u|us|ue|ues)$/.test(k) && k.length > 2 && !NOT_PART.has(k));
+function analyzePC(raw) {
+  const T = toks(raw), K = T.map(keyOf), r = { forms: [], slips: [], parts: new Set() };
+  K.forEach((k, i) => {
+    const av = AUX_AVOIR[k] !== undefined, et = AUX_ETRE[k] !== undefined;
+    if (!av && !et) return;
+    if (k === 'a' && (K[i - 1] === undefined || /^(et|ou|de|la|le)$/.test(K[i - 1]))) return;   // "à" typed without its accent, mostly
+    let j = i + 1; while (K[j] && ADV_MID.has(K[j]) && j < i + 4) j++;
+    const nx = K[j], w = T[j]; if (!nx) return;
+    const slipKey = Object.keys(PART_SLIP).find(s => keyOf(s.replace(/_$/, '')) === nx && !/_$/.test(s));
+    const pk = slipKey ? keyOf(PART_SLIP[slipKey]) : nx;
+    if (!isPartK(nx) && !slipKey) return;
+    const bp = baseP(pk);
+    if (et && !ETRE_VERBS.has(bp) && !ETRE_VERBS.has(bp.replace(/e$/, ''))) {
+      /* être + a participle that takes avoir (je suis travaillé): a classic slip; "je suis content" is not a participle here */
+      if (/(e|ee|es)$/.test(nx) && /^(travaill|aid|gard|gagn|jou|nag|cuisin|prepar|parl|visit|aim|ador|mang|achet|regard|ecout|vend|fini|choisi)/.test(nx)) {
+        const aux = { suis: 'ai', es: 'as', est: 'a', sommes: 'avons', etes: 'avez', sont: 'ont' }[k];
+        r.slips.push({ wrote: `${T[i]} ${w}`, fix: `${aux} ${w.replace(/ée?s?$/, 'é')}`, note: 'Most verbs take avoir in the passé composé: j’ai travaillé.' });
+        r.forms.push({ text: `${T[i]} ${w}` }); r.parts.add(pk);
+      }
+      return;
+    }
+    if (av && (ETRE_VERBS.has(bp) || ETRE_VERBS.has(bp.replace(/e$/, '')))) {
+      const aux = { ai: 'suis', as: 'es', a: 'est', avons: 'sommes', avez: 'êtes', ont: 'sont' }[k];
+      r.slips.push({ wrote: `${T[i]} ${w}`, fix: `${aux} ${w}`, note: 'Verbs of movement (aller, venir, partir, arriver, rester…) take être: je suis allé(e).' });
+    }
+    if (slipKey) r.slips.push({ wrote: w, fix: PART_SLIP[slipKey], note: 'Irregular participle' });
+    else if (av && w === stripMarks(w) && /^[a-z]{3,}e$/.test(nx) && !IRR_PART.has(nx) && !NOT_PART.has(nx) && !/(ie|ue)$/.test(nx)) {
+      r.slips.push({ wrote: w, fix: w.replace(/e$/, 'é'), note: 'The participle of an -er verb ends in -é: j’ai travaillé.', acc: true });
+    }
+    r.forms.push({ text: `${T[i]} ${w}` }); r.parts.add(pk);
+  });
+  r.count = r.forms.length; r.distinct = r.parts.size;
+  return r;
+}
+
+/* ---- savoir vs connaître (je sais nager / je connais Montréal) ---- */
+const SAVOIR = { sais: 'je', sait: 'il', savons: 'nous', savez: 'vous', savent: 'ils' };
+const CONNAITRE = { connais: 'je', connait: 'il', connaissons: 'nous', connaissez: 'vous', connaissent: 'ils' };
+const SC_SLIP = { sai: 'sais', conais: 'connais', connai: 'connais', conait: 'connaît', conaissez: 'connaissez' };
+const ADV_SC = new Set(['tres', 'bien', 'aussi', 'vraiment', 'deja', 'assez', 'beaucoup', 'pas', 'un', 'peu', 'mieux', 'meme', 'encore', 'super']);
+const SAV_NEXT = /^(que|qu|ou|comment|quand|si|pourquoi|combien|quel|quelle|quels|quelles|lire|ecrire|faire|dire)$/;
+const DET = /^(le|la|les|l|un|une|des|mon|ma|mes|ton|ta|tes|son|sa|ses|notre|nos|votre|vos|leur|leurs|ce|cet|cette|ces|montreal|quebec|lethbridge|calgary|edmonton|toronto|paris|bien_)$/;
+const NOT_INF = /^(hier|mer|hiver|cher|fer|ver|air|soir|noir|espoir|devoir_|plaisir|desir|loisir|avenir|sourire_|metre|lettre|centre|theatre|livre|pere|mere|frere|notre|votre|autre|quatre|chiffre|membre|ordre|nombre|libre|propre|tendre_|premier|dernier|quartier|metier|chantier|papier|janvier|fevrier|panier|escalier|cahier|derrière|derriere|entre|contre)$/;
+const isInf = k => /^[a-z]+(er|ir|re|oir)$/.test(k) && !NOT_INF.test(k);
+function analyzeSC(raw) {
+  const T = toks(raw), K = T.map(keyOf), r = { saber: [], conocer: [], slips: [] };
+  K.forEach((k0, i) => {
+    let k = k0;
+    if (SC_SLIP[k] && /^(je|j|tu|on|il|elle)$/.test(K[i - 1] || '')) { r.slips.push({ wrote: T[i], fix: SC_SLIP[k], note: SC_SLIP[k].startsWith('s') ? 'savoir: je sais' : 'connaître: je connais (two n’s)' }); k = keyOf(SC_SLIP[k]); }
+    if (SAVOIR[k] === undefined && CONNAITRE[k] === undefined) return;
+    if (/^(sait|connait)$/.test(k) && /^(je|j)$/.test(K[i - 1] || '')) r.slips.push({ wrote: `${T[i - 1]} ${T[i]}`, fix: k === 'sait' ? 'je sais' : 'je connais', note: 'With je, the verb ends in -s: je sais, je connais.' });
+    let j = i + 1; while (K[j] && ADV_SC.has(K[j]) && j < i + 4) { if (K[j] === 'un' && K[j + 1] !== 'peu') break; j++; }
+    const nx = K[j] || '', shown = T.slice(i, j + 1).join(' ');
+    if (SAVOIR[k] !== undefined) {
+      if (isInf(nx) || SAV_NEXT.test(nx)) { r.saber.push(shown); return; }
+      if (DET.test(nx) || /^[A-ZÉ]/.test(T[j] || '')) {
+        const fix = { sais: 'connais', sait: 'connaît', savons: 'connaissons', savez: 'connaissez', savent: 'connaissent' }[k];
+        r.slips.push({ wrote: shown, fix: shown.replace(T[i], fix), note: 'Places, people and things you are familiar with: connaître (je connais Montréal, je connais la directrice).', mix: true });
+      }
+    } else {
+      if (isInf(nx)) { const fix = { connais: 'sais', connait: 'sait', connaissons: 'savons', connaissez: 'savez', connaissent: 'savent' }[k]; r.slips.push({ wrote: shown, fix: shown.replace(T[i], fix), note: 'Knowing how to do something: savoir + infinitive (je sais nager).', mix: true }); return; }
+      if (/^(que|qu|comment|ou|pourquoi)$/.test(nx)) { r.slips.push({ wrote: shown, fix: shown.replace(T[i], 'sais'), note: 'Knowing a fact: je sais que…, je sais comment…', mix: true }); return; }
+      if (nx) r.conocer.push(shown);
+    }
+  });
+  return r;
+}
+/* ============ 4 · UI HELPERS ============ */
+const state = { lastLine: '', onSubmit: null, help: null };
+let session = null;
+function newSession() { return { started: Date.now(), textShown: ACCOMMODATION || SETTINGS.text, textReason: ACCOMMODATION ? 'accommodation' : (voicesSettled && !VOZ) ? 'novoice' : SETTINGS.text ? 'student' : '', missions: [], writing: [], transcript: [], stats: { messages: 0, replays: 0, slow: 0, hints: 0, misses: 0 }, events: [], details: {} }; }
+function logLine(who, text) { session && session.transcript.push({ who, text }); }
+function setTask(html, eyebrow = 'Maintenant') { $id('taskEyebrow').textContent = eyebrow; const t = $id('task'); t.innerHTML = html; t.classList.remove('appear'); void t.offsetWidth; t.classList.add('appear'); }
+function chipEl(kind, es, en) { const c = document.createElement('div'); c.className = 'chip appear ' + kind; c.innerHTML = `${es ? `<b>${es}</b>` : ''}${en ? `<span class="en">${en}</span>` : ''}`; return c; }
+function fb(kind, es, en, append = true) { try { SFX.play({ ok: 'correct', err: 'wrong', warn: 'hint', info: 'soft' }[kind] || 'soft'); } catch (e) {} const c = chipEl(kind, es, en); if (append) $id('fbs').appendChild(c); else $id('fbs').replaceChildren(c); return c; }
+const clearFb = () => $id('fbs').replaceChildren();
+function youSaid(text) { const d = document.createElement('div'); d.className = 'yousaid appear'; d.innerHTML = '<span>Toi</span><p></p>'; d.querySelector('p').textContent = text; $id('fbs').replaceChildren(d); }
+function ia(html) { const el = $id('ia'); el.innerHTML = html; return el; }
+const ACUTE = { e: 'é', E: 'É' }, GRAVE = { a: 'à', e: 'è', u: 'ù', A: 'À', E: 'È', U: 'Ù' }, CIRC = { a: 'â', e: 'ê', i: 'î', o: 'ô', u: 'û', A: 'Â', E: 'Ê', I: 'Î', O: 'Ô', U: 'Û' };
+const ACCENT_BAR = ['é', 'è', 'ê', 'à', 'â', 'ç', 'ô', 'î', 'ù', 'û', 'ë', 'ï', 'œ'].map(c => `<button type="button" data-ch="${c}">${c}</button>`).join('') + '<span class="caps">e+\' = é · a+` = à · e+^ = ê</span>';
+function attachAccentInput(input, bar) {
+  bar.innerHTML = ACCENT_BAR;
+  const flashB = ch => { const b = bar.querySelector(`[data-ch="${ch.toLowerCase()}"]`); if (b) { b.classList.add('flash'); setTimeout(() => b.classList.remove('flash'), 350); } };
+  input.addEventListener('input', e => {
+    if (!e.inputType || !e.inputType.startsWith('insertText')) return;
+    const pos = input.selectionStart, v = input.value, last = v[pos - 1], prev = v[pos - 2]; let rep = null;
+    if ((last === "'" || last === '´') && prev && ACUTE[prev]) rep = ACUTE[prev];
+    else if (last === '`' && prev && GRAVE[prev]) rep = GRAVE[prev];
+    else if (last === '^' && prev && CIRC[prev]) rep = CIRC[prev];
+    else if (last === ',' && (prev === 'c' || prev === 'C') && v[pos] !== ' ' && (pos === v.length || /\S/.test(v[pos] || ''))) rep = null;
+    if (rep) { input.value = v.slice(0, pos - 2) + rep + v.slice(pos); input.setSelectionRange(pos - 1, pos - 1); flashB(rep); }
+  });
+  bar.querySelectorAll('button').forEach(b => { b.addEventListener('pointerdown', e => e.preventDefault()); b.addEventListener('click', e => { const ch = e.shiftKey ? b.dataset.ch.toUpperCase() : b.dataset.ch, s = input.selectionStart ?? input.value.length, en = input.selectionEnd ?? s; input.value = input.value.slice(0, s) + ch + input.value.slice(en); input.focus(); input.setSelectionRange(s + ch.length, s + ch.length); }); });
+}
+function composer({ multiline = false, placeholder = 'Écris en français…', rows = 4 } = {}) {
+  ia(`<div class="composer"><div class="accentbar" id="abar"></div><div class="inputrow">${multiline ? `<textarea id="inp" rows="${rows}" placeholder="${placeholder}"></textarea>` : `<input type="text" id="inp" autocomplete="off" spellcheck="false" placeholder="${placeholder}">`}<button class="btn primary" id="sendBtn" type="button">Envoyer</button></div>${multiline ? '<p class="keyhelp"><kbd>Ctrl</kbd>+<kbd>Enter</kbd> to send</p>' : ''}</div>`);
+  const inp = $id('inp'); attachAccentInput(inp, $id('abar'));
+  const send = () => { const v = inp.value.trim(); if (!v || !state.onSubmit) return; if (!multiline) inp.value = ''; state.onSubmit(v); };
+  $id('sendBtn').addEventListener('click', send);
+  inp.addEventListener('keydown', e => { if (e.key === 'Enter' && (!multiline || e.ctrlKey || e.metaKey)) { e.preventDefault(); send(); } });
+  setTimeout(() => inp.focus({ preventScroll: true }), 50);
+}
+function waitSubmit(handler) { return new Promise(resolve => { state.onSubmit = async raw => { const r = await handler(raw); if (r !== false && r !== undefined) { state.onSubmit = null; resolve(r); } }; }); }
+function choice(options) { // [{label, ok}] → resolves when the right one is chosen; returns misses
+  return new Promise(resolve => {
+    let misses = 0;
+    ia(`<div class="choices">${options.map((o, i) => `<button class="choice" type="button" data-i="${i}">${esc(o.label)}</button>`).join('')}</div>`);
+    $id('ia').querySelectorAll('.choice').forEach(b => b.addEventListener('click', async () => {
+      const o = options[+b.dataset.i];
+      if (o.ok) { b.classList.add('ok'); try { SFX.play('correct'); } catch (e) {} await sleep(500); ia(''); resolve(misses); }
+      else { misses++; b.disabled = true; b.classList.add('no'); if (o.onWrong) o.onWrong(misses); else try { SFX.play('wrong'); } catch (e) {} }
+    }));
+  });
+}
+function pick3D(targets) { return new Promise(resolve => setPick(targets, id => resolve(id))); }
+function goButton(label) {
+  const b = $id('goBtn'); b.hidden = false; b.disabled = false; b.textContent = label;
+  return new Promise(resolve => { b.onclick = () => { b.disabled = true; resolve(); }; });
+}
+const hideGo = () => { $id('goBtn').hidden = true; };
+async function titleCard(eyebrow, title, sub) {
+  const tc = $id('titleCard'); $id('tcEyebrow').textContent = eyebrow; $id('tcTitle').textContent = title; $id('tcSub').textContent = sub || '';
+  tc.hidden = false; tc.classList.remove('out'); try { SFX.play('whoosh'); } catch (e) {}
+  await sleep(2000); tc.classList.add('out'); await sleep(450); tc.hidden = true;
+}
+function setHelp(text) { state.help = text; state.helpLevel = 0; }
+function onHelp() {
+  if (!state.help) { fb('info', '', 'Listen again with ⟲ Répéter, or slow it down in ⚙ Réglages.'); return; }
+  session.stats.hints++;
+  const h = typeof state.help === 'function' ? state.help(state.helpLevel++) : state.help;
+  fb('info', '💡', h);
+}
+function accentTips(raw) { reviewAccents(raw).forEach(is => fb('warn', `<span class="fix"><s>${esc(is.wrote)}</s> → ${esc(is.fix)}</span>`, 'Accent')); }
+
+/* ============ 2 · CONTENU : offres, candidats, phrases, secrets de Montréal ============
+   Ported from the Spanish 30-3Y "Se busca" (Barcelona). Companies, people and postings are invented.
+   Pay is in dollars per hour; Quebec's general minimum wage is $16.60 since 1 May 2026. */
+const JOBS = [
+  { id: 'camp', title: 'Moniteur / monitrice de camp de jour', company: 'Camp de jour Les Écureuils', place: 'Parc La Fontaine', color: '#2BB673',
+    hours: 'Juillet et août, du lundi au vendredi, de 8 h à 16 h', pay: '17 $ de l’heure',
+    req: ['Avoir travaillé avec des enfants', 'Savoir jouer de la guitare ou faire du bricolage', 'Parler français et anglais'],
+    desc: 'Notre camp de jour cherche des moniteurs pour l’été. Les enfants ont entre six et douze ans. Au programme : jeux, baignade, sorties et bricolage.',
+    q: ['Pour quel emploi faut-il avoir travaillé avec des enfants ?', 'Quel emploi est dans un parc, du lundi au vendredi ?'],
+    boss: { name: 'Jérôme', fem: false, skin: '#E8B48E', hair: '#3B2A20', style: 'short', top: '#2BB673', beard: true } },
+  { id: 'sauveteur', title: 'Sauveteur / sauveteuse', company: 'Aquatique Villeray', place: 'Piscine extérieure, Villeray', color: '#E2483D',
+    hours: 'De juin à août, de 11 h à 19 h', pay: '19 $ de l’heure',
+    req: ['Savoir très bien nager', 'Avoir un brevet de sauveteur national', 'Avoir travaillé dans une piscine'],
+    desc: 'La piscine du quartier cherche des sauveteurs pour l’été. Vous surveillerez les baigneurs et vous aiderez en cas d’urgence.',
+    q: ['Pour quel emploi faut-il savoir très bien nager ?', 'Quel emploi demande un brevet de sauveteur ?'],
+    boss: { name: 'Élodie', fem: true, skin: '#C98B62', hair: '#1E1612', style: 'ponytail', top: '#E2483D' } },
+  { id: 'terrasse', title: 'Serveur / serveuse', company: 'Bistro Le Quai', place: 'Vieux-Port', color: '#FF9F43',
+    hours: 'Le soir et la fin de semaine, de 17 h à minuit', pay: '17 $ de l’heure + pourboires',
+    req: ['Avoir travaillé comme serveur ou serveuse', 'Savoir préparer des cafés et des smoothies', 'Parler anglais'],
+    desc: 'Bistro avec une grande terrasse au Vieux-Port cherche des serveurs pour l’été. Beaucoup de travail, une belle ambiance et des spectacles le samedi soir.',
+    q: ['Quel emploi est le soir et la fin de semaine ?', 'Pour quel emploi faut-il savoir préparer des cafés ?'],
+    boss: { name: 'Marc-André', fem: false, skin: '#D9A07A', hair: '#B9B9C0', style: 'bald', top: '#FF9F43', glasses: true } },
+  { id: 'velo', title: 'Guide touristique à vélo', company: 'Vélo-Découverte', place: 'Vieux-Montréal', color: '#3D7BE0',
+    hours: 'Visites à 10 h et à 15 h', pay: '18,50 $ de l’heure',
+    req: ['Bien connaître les quartiers de Montréal', 'Savoir parler devant un groupe', 'Parler français et anglais'],
+    desc: 'Faites découvrir Montréal aux touristes à vélo : le Vieux-Montréal, le Vieux-Port et le canal de Lachine. Chaque visite dure trois heures.',
+    q: ['Pour quel emploi faut-il bien connaître les quartiers de Montréal ?', 'Pour quel emploi faut-il savoir parler devant un groupe ?'],
+    boss: { name: 'Sophie', fem: true, skin: '#F0C7A4', hair: '#B5562E', style: 'long', top: '#3D7BE0', earrings: true } },
+  { id: 'boutique', title: 'Vendeur / vendeuse', company: 'Disquaire Le Microsillon', place: 'Rue Saint-Denis', color: '#9B5DE5',
+    hours: 'L’après-midi, de 13 h à 21 h', pay: '16,60 $ de l’heure',
+    req: ['Savoir utiliser la caisse', 'Connaître la musique québécoise', 'Parler anglais et espagnol'],
+    desc: 'Disquaire et boutique de souvenirs cherche un vendeur pour la saison d’été. Vous accueillerez des touristes du monde entier.',
+    q: ['Quel emploi demande de connaître la musique québécoise ?', 'Pour quel emploi faut-il savoir utiliser la caisse ?'],
+    boss: { name: 'Pierrette', fem: true, skin: '#E3A981', hair: '#C9C9CF', style: 'bun', top: '#9B5DE5', glasses: true } },
+  { id: 'cuisine', title: 'Aide-cuisinier / aide-cuisinière', company: 'Casse-croûte Chez Ginette', place: 'Marché Jean-Talon', color: '#E05297',
+    hours: 'Du mardi au samedi, de 6 h à 13 h', pay: '17,50 $ de l’heure',
+    req: ['Savoir cuisiner', 'Avoir travaillé dans une cuisine', 'Connaître les produits du marché'],
+    desc: 'Petit casse-croûte au marché Jean-Talon cherche un aide-cuisinier. On prépare des déjeuners et des sandwichs pour les marchands et les clients.',
+    q: ['Quel emploi commence à six heures du matin ?', 'Pour quel emploi faut-il savoir cuisiner ?'],
+    boss: { name: 'Ginette', fem: true, skin: '#B97A55', hair: '#2A1C14', style: 'curly', top: '#E05297' } },
+];
+const JOB = id => JOBS.find(j => j.id === id);
+
+/* one applicant per job; four are chosen each game, so the other two postings are decoys */
+const APPLICANTS = [
+  { id: 'lea', name: 'Léa', job: 'camp', fem: true, skin: '#F2C6A0', hair: '#5A3A22', pitch: 1.18, rate: 1.0,
+    note: ['Salut ! Je m’appelle Léa et j’ai dix-sept ans.', 'J’ai gardé les enfants de mes voisins pendant deux ans.', 'Je sais jouer de la guitare et j’adore faire du bricolage.', 'L’été dernier, j’ai aidé au camp de mon école.', 'Cet été, je peux seulement travailler le jour, parce que le soir, je suivrai un cours d’anglais.'] },
+  { id: 'samuel', name: 'Samuel', job: 'sauveteur', fem: false, skin: '#E0AC85', hair: '#2B1D16', pitch: .9, rate: 1.0,
+    note: ['Bonjour, c’est Samuel.', 'Je nage depuis l’âge de six ans et je sais très bien nager : j’ai gagné trois compétitions.', 'L’année dernière, j’ai eu mon brevet de sauveteur national.', 'J’ai travaillé deux étés à la piscine de mon quartier.', 'Cet été, je veux être dehors, au soleil.'] },
+  { id: 'karim', name: 'Karim', job: 'terrasse', fem: false, skin: '#8D5A3B', hair: '#17110E', pitch: .95, rate: 1.04,
+    note: ['Allô ! Moi, c’est Karim.', 'J’ai travaillé comme serveur au restaurant de mon oncle.', 'Je sais préparer des cafés, des jus et des smoothies.', 'Je parle bien anglais, parce que j’ai habité un an à Toronto.', 'Travailler le soir et la fin de semaine, ça ne me dérange pas.'] },
+  { id: 'florence', name: 'Florence', job: 'velo', fem: true, skin: '#E8B48E', hair: '#1E1612', pitch: 1.1, rate: 1.02,
+    note: ['Bonjour ! Je m’appelle Florence et je suis de Montréal.', 'Je connais très bien le Vieux-Montréal et le Plateau : j’y habite depuis toujours.', 'Je sais parler devant un groupe : l’année dernière, j’ai présenté un projet devant toute l’école.', 'Je vais partout à vélo.', 'Je parle français, anglais et un peu d’espagnol.'] },
+  { id: 'maude', name: 'Maude', job: 'boutique', fem: true, skin: '#F0C7A4', hair: '#8A5A2B', pitch: 1.05, rate: .98,
+    note: ['Bonjour, je m’appelle Maude.', 'J’ai travaillé dans une librairie, alors je sais utiliser la caisse.', 'Je connais bien la musique québécoise : j’écoute des chansonniers québécois tous les jours.', 'Je parle anglais et espagnol : ma mère est mexicaine.', 'Le matin, j’ai des cours, alors je préfère travailler l’après-midi.'] },
+  { id: 'hugo', name: 'Hugo', job: 'cuisine', fem: false, skin: '#B97A55', hair: '#17110E', pitch: .85, rate: .98,
+    note: ['Bonjour, c’est Hugo.', 'J’adore cuisiner : je sais faire de la poutine, des crêpes et de la tourtière.', 'J’ai travaillé dans la cuisine d’un hôtel à Québec.', 'Je connais bien le marché Jean-Talon, parce que j’y vais chaque samedi avec ma grand-mère.', 'Je me lève très tôt. Pas de problème !'] },
+];
+
+/* savoir vs connaître sort: drawn from what the applicants said */
+const SC_ITEMS = [
+  ['très bien nager', 's'], ['jouer de la guitare', 's'], ['utiliser la caisse', 's'], ['préparer des cafés', 's'], ['faire de la poutine', 's'], ['parler devant un groupe', 's'], ['où est la piscine', 's'], ['que le travail commence à six heures', 's'],
+  ['le Vieux-Montréal', 'c'], ['la musique québécoise', 'c'], ['le marché Jean-Talon', 'c'], ['les enfants de mes voisins', 'c'], ['très bien Montréal', 'c'], ['beaucoup de monde dans le quartier', 'c'], ['le parc La Fontaine', 'c'], ['la directrice du camp', 'c'],
+];
+
+const GEMS = [
+  { id: 'croix', t: 'La croix du mont Royal', es: 'La croix illuminée du mont Royal mesure plus de trente mètres. Elle est là depuis 1924, et on la voit de presque partout en ville.', en: 'The lit cross on Mount Royal is over 30 metres tall. It has stood there since 1924 and can be seen from almost everywhere in the city.' },
+  { id: 'stade', t: 'Le Stade olympique', es: 'Le Stade olympique a été construit pour les Jeux olympiques de 1976. Sa tour, haute de 165 mètres, est la plus haute tour inclinée du monde.', en: 'The Olympic Stadium was built for the 1976 Olympic Games. Its 165-metre tower is the tallest inclined tower in the world.' },
+  { id: 'escaliers', t: 'Les escaliers extérieurs', es: 'Sur le Plateau, beaucoup de maisons ont des escaliers à l’extérieur. Comme ça, on gagnait de la place à l’intérieur des logements.', en: 'On the Plateau, many houses have outdoor staircases. Putting the stairs outside left more room inside the flats.' },
+  { id: 'bagels', t: 'Les bagels de Montréal', es: 'Les bagels de Montréal sont plus petits et plus sucrés que ceux de New York. On les fait bouillir dans de l’eau avec du miel, puis on les cuit au four à bois.', en: 'Montreal bagels are smaller and sweeter than New York ones. They are boiled in honey-sweetened water, then baked in a wood-fired oven.' },
+  { id: 'demenagement', t: 'Le 1er juillet', es: 'Au Québec, beaucoup de baux se terminent le 30 juin. Alors, des milliers de personnes déménagent le 1er juillet : c’est la journée du déménagement !', en: 'In Quebec, many leases end on June 30, so thousands of people move on July 1: it is known as Moving Day.' },
+  { id: 'bonjourhi', t: 'Bonjour-hi !', es: 'À Montréal, beaucoup de gens parlent français et anglais. Dans les magasins, on entend souvent « Bonjour-hi ! » pour accueillir les clients dans les deux langues.', en: 'Many Montrealers speak French and English. In shops you often hear “Bonjour-hi!”, a greeting in both languages at once.' },
+];
+/* ============ 2b · ART: flat SVG illustrations (DOM, no canvas) ============ */
+const lg = (id, stops, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
+let SEED = 7; const srnd = () => { SEED = (SEED * 16807) % 2147483647; return SEED / 2147483647; };
+
+/* ---- a balcony on the Plateau-Mont-Royal at golden hour; gems are clickable groups inside the SVG ---- */
+function sparkleG(id, x, y) {
+  return `<g class="gem" data-gem="${id}" transform="translate(${x} ${y})" tabindex="0" role="button" aria-label="Secret de Montréal">
+    <circle r="34" fill="#fff" opacity=".001"/><circle class="halo" r="22" fill="#FFF6D8" opacity=".35"/>
+    <path class="star" d="M0 -20 L5 -5 L20 0 L5 5 L0 20 L-5 5 L-20 0 L-5 -5Z" fill="#FFFDF4"/></g>`;
+}
+/* one Plateau triplex: brick front, three floors, flat roof with a cornice, an outdoor iron staircase */
+function triplex(x, base, w, h, brick, trim, stair) {
+  const fl = h / 3; let s = `<rect x="${x}" y="${base - h}" width="${w}" height="${h}" fill="${brick}"/>`;
+  s += `<rect x="${x - 4}" y="${base - h - 10}" width="${w + 8}" height="12" fill="${trim}"/>`;
+  for (let k = 0; k < 3; k++) {
+    const y = base - h + k * fl;
+    s += `<rect x="${x + w * .12}" y="${y + fl * .22}" width="${w * .26}" height="${fl * .46}" fill="#2B2440"/><rect x="${x + w * .12}" y="${y + fl * .22}" width="${w * .26}" height="${fl * .46}" fill="#FFD98A" opacity="${srnd() > .55 ? .75 : 0}"/>`;
+    s += `<rect x="${x + w * .56}" y="${y + fl * .16}" width="${w * .22}" height="${fl * .7}" fill="${trim}"/>`;
+    if (k) s += `<path d="M${x} ${y + 2} h${w}" stroke="#1E1A30" stroke-width="3" opacity=".6"/><path d="M${x} ${y - 14} h${w * .5}" stroke="#1E1A30" stroke-width="2.5" opacity=".7"/>${Array.from({ length: 6 }, (_, q) => `<path d="M${x + q * w * .1} ${y - 14} v16" stroke="#1E1A30" stroke-width="2" opacity=".7"/>`).join('')}`;
+  }
+  if (stair) { // the famous curving outdoor staircase, from the sidewalk to the second floor
+    const sx = x + w * .62, sy = base;
+    s += `<path d="M${sx - 34} ${sy} C ${sx - 30} ${sy - fl * .6} ${sx + 40} ${sy - fl * .7} ${sx + 26} ${sy - fl * 1.35} C ${sx + 14} ${sy - fl * 1.8} ${sx - 26} ${sy - fl * 1.7} ${sx - 10} ${sy - fl * 2}" stroke="#1E1A30" stroke-width="5" fill="none"/>`;
+    s += `<path d="M${sx - 22} ${sy} C ${sx - 18} ${sy - fl * .55} ${sx + 52} ${sy - fl * .72} ${sx + 38} ${sy - fl * 1.35} C ${sx + 26} ${sy - fl * 1.8} ${sx - 14} ${sy - fl * 1.72} ${sx + 2} ${sy - fl * 2}" stroke="#1E1A30" stroke-width="3" fill="none"/>`;
+    for (let t = 0; t < 12; t++) { const yy = sy - t * fl * 2 / 12, xx = sx - 28 + Math.sin(t / 11 * Math.PI * 1.6) * 42; s += `<path d="M${xx} ${yy} h14" stroke="#1E1A30" stroke-width="3"/>`; }
+  }
+  return s;
+}
+function sceneSVG() {
+  const W = 1600, H = 900; SEED = 23;
+  let s = `<defs>${lg('msky', [[0, '#3A3F7A'], [.45, '#C9708A'], [.8, '#F6A86B'], [1, '#FFD49A']])}${lg('mmount', [[0, '#3E5A55'], [1, '#2C433F']])}${lg('mfloor', [[0, '#7C5A44'], [1, '#5E4232']])}</defs>`;
+  s += `<rect width="${W}" height="${H}" fill="url(#msky)"/>`;
+  s += `<circle cx="980" cy="410" r="64" fill="#FFE7B0" opacity=".95"/><circle cx="980" cy="410" r="130" fill="#FFE7B0" opacity=".16"/>`;
+  for (let i = 0; i < 5; i++) s += `<path d="M${120 + i * 300} ${150 + (i % 2) * 60} q 60 -26 130 0 q 50 -20 100 4" stroke="#FFC9A0" stroke-width="10" stroke-linecap="round" fill="none" opacity=".35"/>`;
+  // mont Royal with its lit cross
+  s += `<path d="M-40 520 Q 120 330 330 300 Q 520 290 640 420 Q 700 470 760 520Z" fill="url(#mmount)"/>`;
+  s += `<g fill="#2C433F">${Array.from({ length: 40 }, () => `<circle cx="${srnd() * 720}" cy="${360 + srnd() * 150}" r="${14 + srnd() * 16}"/>`).join('')}</g>`;
+  s += `<g transform="translate(390 232)"><rect x="-4" y="0" width="8" height="74" fill="#FFF4D0"/><rect x="-24" y="16" width="48" height="8" fill="#FFF4D0"/><circle cx="0" cy="30" r="58" fill="#FFF4D0" opacity=".10"/><circle cx="0" cy="30" r="30" fill="#FFF4D0" opacity=".12"/><path d="M0 0 V74 M-24 20 H24" stroke="#fff" stroke-width="2" opacity=".8"/></g>`;
+  // the Olympic Stadium: oval shell and the leaning tower
+  s += `<g transform="translate(1250 430)"><path d="M-170 70 Q -150 10 0 6 Q 150 10 170 70Z" fill="#E9E4DA"/><path d="M-150 70 Q -130 30 0 26 Q 130 30 150 70" stroke="#BFB7AA" stroke-width="5" fill="none"/>`;
+  s += `<path d="M120 60 L 180 -150 Q 186 -170 170 -176 L 160 -172 L 96 50Z" fill="#E9E4DA"/><path d="M178 -150 Q 120 -120 60 -30" stroke="#8D8579" stroke-width="3" fill="none" opacity=".6"/>${Array.from({ length: 9 }, (_, k) => `<path d="M${104 + k * 7} ${36 - k * 24} l 14 3" stroke="#8D8579" stroke-width="3"/>`).join('')}</g>`;
+  // distant city: low roofs and church steeples
+  for (let x = 600; x < W; x += 30 + srnd() * 40) { const h = 30 + srnd() * 50; s += `<rect x="${x}" y="${520 - h}" width="${34 + srnd() * 30}" height="${h + 20}" fill="#6D5470" opacity=".7"/>`; }
+  s += `<path d="M700 520 V420 l12 -34 l12 34 V520Z M1480 520 V430 l10 -30 l10 30 V520Z" fill="#5B4561"/>`;
+  // the street of triplexes across from the balcony
+  const bricks = ['#A8523E', '#9A4A3A', '#B76A4A', '#8E5040', '#B5583F', '#7F4A3C'], trims = ['#3E7F6E', '#D9C9A8', '#2F4E7A', '#C2A15C', '#E4E0D4', '#5B7D3A'];
+  let x = -30, n = 0; while (x < W) { const w = 150 + srnd() * 50, h = 220 + srnd() * 50; s += triplex(x, 690, w, h, bricks[n % bricks.length], trims[(n * 2 + 1) % trims.length], n % 2 === 0); x += w + 6; n++; }
+  // street trees
+  s += `<g fill="#3F6B3E">${[90, 560, 1010, 1450].map(cx => Array.from({ length: 9 }, () => `<circle cx="${cx + (srnd() - .5) * 120}" cy="${560 + (srnd() - .5) * 90}" r="${26 + srnd() * 18}"/>`).join('')).join('')}</g>`;
+  // the balcony: wooden floor, black wrought-iron railing
+  s += `<rect x="0" y="690" width="${W}" height="210" fill="url(#mfloor)"/>`;
+  for (let k = 0; k < 6; k++) s += `<path d="M0 ${712 + k * 34} H${W}" stroke="#4A3326" stroke-width="3" opacity=".55"/>`;
+  s += `<g stroke="#17131F" stroke-width="6" fill="none"><path d="M0 600 H${W}"/><path d="M0 686 H${W}"/>${Array.from({ length: 54 }, (_, i) => `<path d="M${i * 30} 600 V686"/>`).join('')}${Array.from({ length: 20 }, (_, i) => `<path d="M${i * 82 + 10} 630 q 20 -18 40 0 q -20 18 -40 0"/>`).join('')}</g>`;
+  // moving boxes stacked on the left (July 1st, Moving Day)
+  s += `<g transform="translate(40 700)"><rect x="0" y="70" width="150" height="110" fill="#C99A5E"/><rect x="0" y="70" width="150" height="14" fill="#B5864D"/><rect x="66" y="70" width="18" height="110" fill="#E3C690" opacity=".7"/><rect x="20" y="-10" width="120" height="84" fill="#D6A96C"/><rect x="72" y="-10" width="16" height="84" fill="#E3C690" opacity=".7"/><text x="80" y="140" font-family="Arial Black,Arial" font-size="18" fill="#5E4232" text-anchor="middle">CUISINE</text><text x="80" y="44" font-family="Arial Black,Arial" font-size="14" fill="#5E4232" text-anchor="middle">LIVRES</text></g>`;
+  // a little table: bag of bagels and a "Bonjour-hi!" mug
+  s += `<ellipse cx="420" cy="860" rx="170" ry="24" fill="#17122E" opacity=".25"/><rect x="270" y="770" width="300" height="18" rx="9" fill="#F4EBDD"/><rect x="410" y="788" width="16" height="90" fill="#3A2C24"/>`;
+  s += `<g transform="translate(300 690)"><path d="M0 80 L10 0 H90 L100 80Z" fill="#F1E3C6"/><path d="M10 0 l10 -12 h60 l10 12" fill="#E3D2AE"/><text x="50" y="46" font-family="Arial Black,Arial" font-size="12" fill="#8E5040" text-anchor="middle">BAGELS</text>`;
+  s += `<g transform="translate(116 56)"><circle r="22" fill="#D79A52"/><circle r="8" fill="#F4EBDD"/><g fill="#FFF7E6">${Array.from({ length: 10 }, (_, k) => `<ellipse cx="${Math.cos(k) * 14}" cy="${Math.sin(k * 1.3) * 14}" rx="2" ry="1.2"/>`).join('')}</g></g></g>`;
+  s += `<g transform="translate(470 708)"><rect width="62" height="62" rx="8" fill="#FFF8EC"/><path d="M62 16 q 22 0 22 18 q 0 18 -22 16" stroke="#FFF8EC" stroke-width="8" fill="none"/><text x="31" y="28" font-family="Arial Black,Arial" font-size="11" fill="#2F4E7A" text-anchor="middle">Bonjour-</text><text x="31" y="44" font-family="Arial Black,Arial" font-size="13" fill="#B5583F" text-anchor="middle">hi!</text></g>`;
+  // right: a planter of herbs, a string of lights, a wall clock
+  s += `<path d="M900 560 Q 1150 620 1600 560" stroke="#17131F" stroke-width="2" fill="none"/>${Array.from({ length: 14 }, (_, k) => { const t = k / 13, xx = 900 + t * 700, yy = 560 + Math.sin(t * Math.PI) * 52; return `<circle cx="${xx}" cy="${yy + 8}" r="7" fill="#FFE19A"/><circle cx="${xx}" cy="${yy + 8}" r="16" fill="#FFE19A" opacity=".2"/>`; }).join('')}`;
+  s += `<g transform="translate(1260 760)"><rect width="200" height="70" rx="6" fill="#3E7F6E"/><g fill="#4F9A57">${Array.from({ length: 14 }, (_, k) => `<path d="M${14 + k * 13} 4 q ${(k % 2 ? 1 : -1) * 12} -40 ${(k % 2 ? 1 : -1) * 4} -70" stroke="#4F9A57" stroke-width="6" fill="none"/>`).join('')}</g><g fill="#E2483D"><circle cx="40" cy="-34" r="9"/><circle cx="120" cy="-46" r="9"/><circle cx="160" cy="-26" r="8"/></g></g>`;
+  s += `<g transform="translate(1500 690)"><circle r="46" fill="#FFF8EC" stroke="#17131F" stroke-width="7"/>${Array.from({ length: 12 }, (_, i) => `<rect x="-2" y="-40" width="4" height="9" fill="#17131F" transform="rotate(${i * 30})"/>`).join('')}<path d="M0 0 L0 -26" stroke="#17131F" stroke-width="6" stroke-linecap="round" transform="rotate(300)"/><path d="M0 0 L0 -34" stroke="#17131F" stroke-width="4" stroke-linecap="round" transform="rotate(180)"/><circle r="5" fill="#E2483D"/></g>`;
+  // the gems
+  s += sparkleG('croix', 390, 205) + sparkleG('stade', 1430, 262) + sparkleG('escaliers', 118, 560) + sparkleG('bagels', 350, 672) + sparkleG('demenagement', 190, 660) + sparkleG('bonjourhi', 500, 690);
+  return `<svg class="scene" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+
+/* ---- people: head-and-shoulders portraits with a talking mouth ---- */
+function bustSVG(c, cls = '') {
+  const sk = c.skin, hr = c.hair;
+  let back = '', front = '';
+  if (c.style === 'long') back = `<path d="M128 170 q-34 210 8 320 h188 q42 -110 8 -320z" fill="${hr}"/>`;
+  if (c.style === 'ponytail') back = `<path d="M318 140 q80 40 46 220 q-30 -46 -54 -70z" fill="${hr}"/>`;
+  if (c.style === 'bun') back = `<circle cx="230" cy="90" r="46" fill="${hr}"/>`;
+  if (c.style === 'bald') front = `<path d="M134 214 q-6 -46 26 -70 M326 214 q6 -46 -26 -70" stroke="${hr}" stroke-width="22" fill="none" stroke-linecap="round"/>`;
+  else if (c.style === 'curly') front = Array.from({ length: 15 }, (_, i) => { const a = Math.PI * 1.02 + i / 14 * Math.PI * .96; return `<circle cx="${230 + Math.cos(a) * 104}" cy="${212 + Math.sin(a) * 100}" r="34" fill="${hr}"/>`; }).join('');
+  else front = `<path d="M124 226 q-8 -128 106 -134 q114 6 106 134 q-30 -74 -106 -80 q-76 6 -106 80z" fill="${hr}"/>`;
+  const brow = c.style === 'bald' ? '#8A8A90' : hr;
+  const eyes = `<ellipse cx="190" cy="236" rx="12" ry="15" fill="#17122E"/><ellipse cx="270" cy="236" rx="12" ry="15" fill="#17122E"/><circle cx="194" cy="230" r="4" fill="#fff"/><circle cx="274" cy="230" r="4" fill="#fff"/><path d="M172 206 q18 -10 36 -2 M252 204 q18 -8 36 2" stroke="${brow}" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+  const glasses = c.glasses ? `<g fill="none" stroke="#2E2A45" stroke-width="6"><circle cx="190" cy="236" r="30"/><circle cx="270" cy="236" r="30"/><path d="M220 236 h20"/></g>` : '';
+  const ear = c.earrings ? `<circle cx="128" cy="276" r="9" fill="#FFD25A"/><circle cx="332" cy="276" r="9" fill="#FFD25A"/>` : '';
+  const beard = c.beard ? `<path d="M134 234 q-4 140 96 146 q100 -6 96 -146 q-8 40 -26 62 q-70 26 -140 0 q-18 -22 -26 -62z" fill="${hr}" opacity=".92"/>` : '';
+  const mouth = `<g class="mouth"><path class="m-shut" d="M206 310 q24 18 48 0" stroke="#7A2E3A" stroke-width="7" fill="none" stroke-linecap="round"/><g class="m-open"><ellipse cx="230" cy="314" rx="22" ry="15" fill="#5A1E2C"/><ellipse cx="230" cy="322" rx="12" ry="5" fill="#E8586E"/><rect x="214" y="301" width="32" height="6" rx="3" fill="#fff"/></g></g>`;
+  const s = `${back}<path d="M50 560 q10 -170 180 -180 q170 10 180 180z" fill="${c.top}"/><path d="M182 392 q48 40 96 0 l-10 -40 h-76z" fill="${sk}"/><rect x="198" y="300" width="64" height="84" fill="${sk}"/>
+    <ellipse cx="230" cy="240" rx="104" ry="118" fill="${sk}"/><ellipse cx="128" cy="248" rx="16" ry="26" fill="${sk}"/><ellipse cx="332" cy="248" rx="16" ry="26" fill="${sk}"/>
+    <ellipse cx="166" cy="280" rx="20" ry="12" fill="#FF6F8A" opacity=".25"/><ellipse cx="294" cy="280" rx="20" ry="12" fill="#FF6F8A" opacity=".25"/>
+    <path d="M226 250 q-10 34 4 40" stroke="#17122E" stroke-width="4" fill="none" opacity=".35"/>${front}${eyes}${glasses}${ear}${beard}${mouth}`;
+  return `<svg class="bust ${cls}" viewBox="0 0 460 560" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+}
+const INES = { skin: '#C98B62', hair: '#22160F', style: 'curly', top: '#F2C14E', earrings: true };
+const appStyle = a => Object.assign({ style: a.fem ? ({ lea: 'ponytail', florence: 'long', maude: 'bun' }[a.id] || 'long') : (a.id === 'karim' ? 'curly' : 'short'), top: { lea: '#2BB673', samuel: '#E2483D', karim: '#FF9F43', florence: '#3D7BE0', maude: '#9B5DE5', hugo: '#E05297' }[a.id] || '#3D7BE0', beard: a.id === 'hugo', glasses: a.id === 'maude' }, a);
+
+/* ---- small job icons ---- */
+const ICONS = {
+  camp: '<path d="M8 40 L24 10 L40 40Z" fill="#fff"/><path d="M24 10 L24 40" stroke="#2BB673" stroke-width="3"/><path d="M19 40 L24 30 L29 40Z" fill="#2BB673"/>',
+  sauveteur: '<circle cx="24" cy="24" r="15" fill="none" stroke="#fff" stroke-width="7"/><path d="M24 9 v6 M24 33 v6 M9 24 h6 M33 24 h6" stroke="#E2483D" stroke-width="7"/>',
+  terrasse: '<path d="M14 8 h20 l-3 14 q-7 6 -14 0z" fill="#fff"/><path d="M24 22 v14 M16 38 h16" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><path d="M17 13 h14" stroke="#FF9F43" stroke-width="3"/>',
+  velo: '<circle cx="13" cy="30" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="35" cy="30" r="8" fill="none" stroke="#fff" stroke-width="4"/><path d="M13 30 l8 -14 h10 l4 14 M21 16 l6 14" stroke="#fff" stroke-width="3.5" fill="none" stroke-linejoin="round"/>',
+  boutique: '<circle cx="24" cy="24" r="16" fill="#fff"/><circle cx="24" cy="24" r="11" fill="none" stroke="#9B5DE5" stroke-width="1.5" opacity=".6"/><circle cx="24" cy="24" r="5" fill="#9B5DE5"/><circle cx="24" cy="24" r="1.6" fill="#fff"/>',
+  cuisine: '<path d="M8 22 h26 v6 q0 8 -8 8 h-10 q-8 0 -8 -8z" fill="#fff"/><path d="M34 24 h8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M16 16 q-3 -5 0 -9 M24 16 q-3 -5 0 -9" stroke="#fff" stroke-width="3" fill="none"/>',
+};
+const iconSVG = (id, size = 40) => `<svg class="jicon" viewBox="0 0 48 48" width="${size}" height="${size}" style="background:${JOB(id).color}">${ICONS[id]}</svg>`;
+/* ============ 5 · THE PHONE (Jobine, a job app) ============ */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const wait = ms => sleep(ms);
+const spoken = t => t.replace(/ \/ /g, ' ou ').toLowerCase();
+const APP = { tab: 'ofertas', open: { ofertas: true, audios: false, llamada: false, perfil: false }, detail: null, quiz: null, onTapJob: null, applicants: [], call: null, profile: '', profileJob: null };
+const PHONE_T0 = Date.now();
+function phoneClock() { const m = 10 * 60 + 24 + Math.floor((Date.now() - PHONE_T0) / 20000); $id('pclock').textContent = `${Math.floor(m / 60) % 24}:${String(m % 60).padStart(2, '0')}`; }
+function setTab(t, force) {
+  if (!APP.open[t] && !force) { try { SFX.play('soft'); } catch (e) {} return; }
+  APP.open[t] = true; APP.tab = t; if (t !== 'ofertas') APP.detail = null;
+  document.querySelectorAll('#ptabs button').forEach(b => { b.classList.toggle('on', b.dataset.tab === t); b.classList.toggle('locked', !APP.open[b.dataset.tab]); });
+  renderPhone();
+}
+function renderPhone() {
+  const el = $id('pscreen'); if (!el) return;
+  const t = APP.tab;
+  el.innerHTML = t === 'ofertas' ? (APP.detail ? detailHTML(APP.detail) : ofertasHTML()) : t === 'audios' ? audiosHTML() : t === 'llamada' ? callHTML() : perfilHTML();
+  el.scrollTop = 0; wirePhone();
+}
+const appHead = (title, sub) => `<div class="ahead"><span class="alogo">jobine</span><span class="atitle">${title}</span>${sub ? `<small>${sub}</small>` : ''}</div>`;
+function ofertasHTML() {
+  return appHead('Offres', 'Montréal · Été') + `<div class="jlist">${JOBS.map(j => `<article class="jcard${APP.quiz && APP.quiz.done.has(j.id) ? ' got' : ''}" data-job="${j.id}" tabindex="0">
+    <div class="jtop">${iconSVG(j.id, 34)}<div><b>${esc(j.title)}</b><small>${esc(j.company)} · ${esc(j.place)}</small></div></div>
+    <ul class="jreq">${j.req.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+    <div class="jmeta"><span>${esc(j.hours)}</span><button class="jmore" type="button" data-more="${j.id}" aria-label="Voir l’offre">Voir ›</button></div></article>`).join('')}</div>`;
+}
+function detailHTML(id) {
+  const j = JOB(id), canApply = !!APP.onApply;
+  return `<div class="jdetail"><div class="jband" style="background:${j.color}"><button class="pback" type="button" data-back="1">‹ Offres</button>${iconSVG(j.id, 52)}<h4>${esc(j.title)}</h4><p>${esc(j.company)}</p></div>
+    <div class="jbody"><p class="lbl">L’offre</p><p>${esc(j.desc)}</p><p class="lbl">Exigences</p><ul>${j.req.map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+    <p class="lbl">Où</p><p>${esc(j.place)}</p><p class="lbl">Horaire</p><p>${esc(j.hours)}</p><p class="lbl">Salaire</p><p>${esc(j.pay)}</p>
+    ${canApply ? `<button class="apply" type="button" data-apply="${j.id}">Postuler pour cet emploi</button>` : ''}</div></div>`;
+}
+function audiosHTML() {
+  const list = APP.applicants;
+  return appHead('Messages vocaux', 'Candidats') + (list.length ? `<div class="alist">${list.map(a => `<div class="anote${APP.playing === a.id ? ' playing' : ''}" data-a="${a.id}"><div class="aav">${bustSVG(appStyle(a))}</div><div class="amid"><b>${esc(a.name)}</b><div class="wave">${Array.from({ length: 22 }, (_, i) => `<i style="height:${6 + Math.abs(Math.sin(i * 1.7 + a.name.length)) * 16}px"></i>`).join('')}</div></div><button class="aplay2" type="button" data-play="${a.id}" aria-label="Écouter ${esc(a.name)}">▶</button></div>`).join('')}</div>` : '<p class="pempty">Tu n’as pas encore de messages.</p>');
+}
+function callHTML() {
+  const c = APP.call; if (!c) return appHead('Appel') + '<p class="pempty">Aucun appel.</p>';
+  const j = JOB(c.job);
+  return `<div class="call${c.state === 'ringing' ? ' ringing' : ''}${c.state === 'ended' ? ' ended' : ''}"><div class="cface${APP.bossTalking ? ' talking' : ''}">${bustSVG(j.boss)}</div>
+    <div class="ctop"><b>${esc(j.boss.name)}</b><small>${esc(j.company)}</small><span class="ctime" id="ctime">${c.state === 'ringing' ? 'Appel entrant…' : c.state === 'ended' ? 'Appel terminé' : '● 00:00'}</span></div>
+    <div class="cself"><svg viewBox="0 0 60 80"><circle cx="30" cy="28" r="15" fill="#B9B2D6"/><path d="M4 80 q4 -32 26 -32 q22 0 26 32z" fill="#B9B2D6"/></svg><span>Toi</span></div>
+    ${c.caption ? `<div class="ccap"><b>Toi :</b> ${esc(c.caption)}</div>` : ''}
+    <div class="cbtns"><span class="cb1">🎤</span><span class="cb1">📷</span><span class="cb1 hang">✆</span></div></div>`;
+}
+function perfilHTML() {
+  const j = APP.profileJob ? JOB(APP.profileJob) : null, t = APP.profile, ck = APP.profileCheck || {};
+  const item = (k, label) => `<li class="${ck[k] ? 'ok' : ''}">${ck[k] ? '✓' : '○'} ${label}</li>`;
+  return `<div class="pf"><div class="pfband"><div class="pfav"><svg viewBox="0 0 60 80"><circle cx="30" cy="28" r="15" fill="#fff"/><path d="M4 80 q4 -32 26 -32 q22 0 26 32z" fill="#fff"/></svg></div><b>Ton profil</b>${j ? `<small>Je cherche : ${esc(j.title)}</small>` : ''}</div>
+    <div class="pfbody"><p class="lbl">À propos de moi</p><p class="pftext${t ? '' : ' empty'}">${t ? esc(t) : 'Écris ton profil plus bas…'}</p>
+    <p class="lbl">Complète ton profil</p><ul class="pfck">${item('perf', 'Expérience (j’ai…)')}${item('pret', 'L’été dernier')}${item('fut', 'Cet été (-rai, -ras…)')}${item('se', 'Je sais…')}${item('con', 'Je connais…')}${item('len', `Environ 50 mots (${words(t).length})`)}</ul></div></div>`;
+}
+function wirePhone() {
+  const el = $id('pscreen');
+  el.querySelectorAll('.jcard').forEach(c => c.addEventListener('click', e => {
+    if (e.target.closest('[data-more]')) { APP.detail = e.target.closest('[data-more]').dataset.more; renderPhone(); return; }
+    if (APP.onTapJob) APP.onTapJob(c.dataset.job, c); else { APP.detail = c.dataset.job; renderPhone(); }
+  }));
+  el.querySelectorAll('[data-back]').forEach(b => b.addEventListener('click', () => { APP.detail = null; renderPhone(); }));
+  el.querySelectorAll('[data-apply]').forEach(b => b.addEventListener('click', () => APP.onApply && APP.onApply(b.dataset.apply)));
+  el.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', () => playApplicant(b.dataset.play)));
+}
+function banner(title, text, ms = 6000) {
+  const b = $id('pbanner'); b.innerHTML = `<span class="alogo">jobine</span><div><b>${esc(title)}</b><p>${esc(text)}</p></div>`; b.hidden = false; b.classList.remove('out'); void b.offsetWidth; b.classList.add('in');
+  try { SFX.play('star'); } catch (e) {}
+  clearTimeout(banner.t); if (ms) banner.t = setTimeout(() => { b.classList.add('out'); setTimeout(() => { b.hidden = true; }, 400); }, ms);
+}
+/* the talking hook from g_head: animate the interviewer's mouth and the voice message being played */
+function onSpeak(who, on) {
+  if (who.boss) { APP.bossTalking = on; const f = document.querySelector('#pscreen .cface'); if (f) f.classList.toggle('talking', on); }
+  if (who.applicant) { APP.playing = on ? who.applicant : null; document.querySelectorAll(`[data-a="${who.applicant}"]`).forEach(n => n.classList.toggle('playing', on)); }
+}
+const applicantVoice = a => ({ name: `${a.name} (message)`, pitch: a.pitch, rate: a.rate, applicant: a.id });
+function playApplicant(id) { const a = APPLICANTS.find(x => x.id === id); if (!a) return; session && session.stats.replays++; if (APP.open.audios && APP.tab !== 'audios') setTab('audios'); talk(a.note, applicantVoice(a), { replay: true }); }
+
+/* ============ 6 · PANELS ============ */
+const MISSIONS = [['ofertas', 'Les offres'], ['candidatos', 'Les candidats'], ['entrevista', 'L’entrevue'], ['perfil', 'Ton profil']];
+function renderMissions(cur) { $id('missionList').innerHTML = MISSIONS.map(([id, t]) => { const m = session.missions.find(x => x.id === id); return `<li class="${m ? 'done' : id === cur ? 'cur' : ''}"><span>${esc(t)}</span><span class="stars">${m ? starStr(m.stars) : ''}</span></li>`; }).join(''); }
+function finishMission(id, stars) { stars = Math.max(1, Math.min(3, stars)); session.missions.push({ id, title: MISSIONS.find(m => m[0] === id)[1], stars }); renderMissions(); try { SFX.play('mission'); } catch (e) {} }
+const SOL = {};
+function renderSolicitud() {
+  const el = $id('solicitud'); if (!SOL.job) { el.innerHTML = '<p class="keyhelp">After you choose a job, your application appears here.</p>'; return; }
+  const j = JOB(SOL.job), row = (k, label) => `<div class="orow ${SOL[k] ? 'ok' : ''}"><span>${label}</span><b>${SOL[k] ? '✓' : '—'}</b></div>`;
+  el.innerHTML = `<p class="otitle">${iconSVG(j.id, 22)} ${esc(j.title)} · ${esc(j.company)}</p>${row('q1', 'Expérience (passé composé)')}${row('q2', 'Je sais… / Je connais…')}${row('q3', 'L’été dernier (passé composé)')}${row('q4', 'Cet été (futur simple)')}${row('perfil', 'Profil')}`;
+}
+const VOCAB = ['une offre d’emploi', 'un poste', 'les exigences', 'l’horaire', 'le salaire', 'un quart de travail', 'les pourboires', 'l’expérience', 'un brevet', 'une entrevue', 'postuler', 'embaucher', 'le patron, la patronne', 'économiser', 'une jobine'];
+function renderVocab() { $id('vocabList').innerHTML = VOCAB.map(w => `<li class="wb"><button type="button" class="aplay small" data-w="${esc(w)}">▶</button><span>${esc(w)}</span></li>`).join(''); $id('vocabList').querySelectorAll('[data-w]').forEach(b => b.addEventListener('click', () => talk([b.dataset.w], CAST.app, { replay: true }))); }
+const found = new Set();
+function renderGems() { $id('gemCount').textContent = `${found.size}/6`; $id('gemList').innerHTML = GEMS.map(g => `<li class="${found.has(g.id) ? 'on' : ''}">${found.has(g.id) ? '✦' : '·'} ${found.has(g.id) ? esc(g.t) : '???'}</li>`).join(''); document.querySelectorAll('.scene .gem').forEach(n => n.classList.toggle('found', found.has(n.dataset.gem))); }
+function openGem(id) { const g = GEMS.find(x => x.id === id); if (!g) return; found.add(id); renderGems(); $id('gemEs').textContent = g.es; $id('gemEn').textContent = g.en; $id('gemCard').hidden = false; talk([g.es], CAST.ines); try { SFX.play('star'); } catch (e) {} }
+
+/* drag-or-click helper: items move into zones; returns nothing, calls onDrop(itemId, zoneEl|null) */
+function dragify(root, itemSel, zoneSel, onDrop, onPick) {
+  root.querySelectorAll(itemSel).forEach(el => { el.addEventListener('click', e => { if (e.detail === 0 && !e.target.closest('button.aplay')) onPick(el.dataset.id); }); if (el.tagName !== 'BUTTON') el.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target === el) { e.preventDefault(); onPick(el.dataset.id); } }); });
+  root.querySelectorAll(itemSel).forEach(el => el.addEventListener('pointerdown', e => {
+    if (e.button > 0 || e.target.closest('[data-noDrag],button.aplay,button.cplay')) return;
+    e.preventDefault(); const x0 = e.clientX, y0 = e.clientY, r0 = el.getBoundingClientRect(); let ghost = null, over = null, lastY = y0, raf = 0;
+    const edge = () => { const v = window.innerHeight, d = lastY < 70 ? -14 : lastY > v - 70 ? 14 : 0; if (d) window.scrollBy(0, d); if (ghost) raf = requestAnimationFrame(edge); };
+    const zoneAt = (x, y) => { const t = document.elementFromPoint(x, y); return t && t.closest(zoneSel); };
+    const mv = ev => {
+      lastY = ev.clientY;
+      if (!ghost && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return;
+      if (!ghost) { ghost = el.cloneNode(true); ghost.classList.add('ghost'); ghost.style.width = r0.width + 'px'; document.body.appendChild(ghost); el.classList.add('dragging'); raf = requestAnimationFrame(edge); }
+      ghost.style.left = (ev.clientX - (x0 - r0.left)) + 'px'; ghost.style.top = (ev.clientY - (y0 - r0.top)) + 'px';
+      const z = zoneAt(ev.clientX, ev.clientY); if (z !== over) { over && over.classList.remove('over'); over = z; over && over.classList.add('over'); }
+    };
+    const up = ev => {
+      window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up);
+      if (!ghost) { onPick(el.dataset.id); return; }
+      cancelAnimationFrame(raf); ghost.remove(); ghost = null; el.classList.remove('dragging'); over && over.classList.remove('over');
+      onDrop(el.dataset.id, zoneAt(ev.clientX, ev.clientY));
+    };
+    window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up);
+  }));
+}
+
+/* ============ 7 · THE DAY ============ */
+async function startGame() {
+  session = newSession(); found.clear(); Object.keys(SOL).forEach(k => delete SOL[k]); clearFb(); ia(''); hideGo();
+  $id('summary').hidden = true; $id('summary').innerHTML = '';
+  Object.assign(APP, { open: { ofertas: true, audios: false, llamada: false, perfil: false }, detail: null, quiz: null, onTapJob: null, onApply: null, applicants: [], call: null, profile: '', profileJob: null, profileCheck: {} });
+  setTab('ofertas'); renderMissions('ofertas'); renderGems(); renderSolicitud();
+  await talk(['Salut ! C’est Inès, ta coloc.', 'On est sur notre balcon, sur le Plateau. Tu vois la croix du mont Royal, là-bas ?', 'Cet été, tu restes à Montréal, et il te faut un emploi d’été.', 'Regarde ton cell : c’est Jobine, une appli pour trouver une jobine. On va voir les offres !'], CAST.ines);
+  await missionOfertas();
+  await missionCandidatos();
+  await missionEntrevista();
+  await missionPerfil();
+  endSession();
+}
+
+/* ---- 1 · read the postings: the app asks, you tap the posting ---- */
+async function missionOfertas() {
+  renderMissions('ofertas'); clearFb(); ia('');
+  setTask('Read the six job postings on the phone. The app will ask five questions out loud: <b>tap the posting</b> that answers each one. Press ⟲ Répéter to hear a question again.', 'Les offres');
+  setHelp(lvl => ['Each posting lists its exigences (requirements) and its horaire (hours). The answer is always in the posting.', '“Il faut savoir…” = you need to know how to…; “avoir travaillé avec…” = to have worked with…'][Math.min(lvl, 1)]);
+  const jobs = shuffle(JOBS).slice(0, 5), qs = jobs.map(j => ({ job: j.id, q: pick(j.q) }));
+  APP.quiz = { done: new Set() }; setTab('ofertas'); let misses = 0;
+  await talk(['Bonjour, ici Jobine. Je vais te poser des questions sur les offres. Touche la bonne offre.'], CAST.app);
+  for (const [n, q] of qs.entries()) {
+    window.__quiz = q;
+    setTask(`Read the postings on the phone and <b>tap the one that answers the question</b>. <span class="cnt">${n + 1}/5</span>`, 'Les offres');
+    const asked = talk([q.q], CAST.app);
+    await new Promise(resolve => {
+      APP.onTapJob = async (id, card) => {
+        if (id === q.job) {
+          APP.onTapJob = null; APP.quiz.done.add(id); card.classList.add('got', 'pulse'); fb('ok', 'Oui !', `${JOB(id).title} · ${JOB(id).company}`); await asked; await wait(500); resolve();
+        } else {
+          misses++; card.classList.remove('nope'); void card.offsetWidth; card.classList.add('nope'); try { SFX.play('wrong'); } catch (e) {}
+          fb('warn', 'Non…', 'Not that one. Listen again and read the exigences.'); talk([q.q], CAST.app, { replay: true });
+        }
+      };
+    });
+  }
+  APP.onTapJob = null; window.__quiz = null; session.stats.misses += misses; session.details.ofertas = misses;
+  finishMission('ofertas', misses <= 1 ? 3 : misses <= 3 ? 2 : 1);
+  await talk([misses <= 1 ? 'Très bien ! Tu as lu les offres avec beaucoup d’attention.' : 'Bien ! Maintenant, tu connais toutes les offres.'], CAST.app);
+}
+
+/* ---- 2 · match the applicants to the jobs, then sé / conozco ---- */
+async function missionCandidatos() {
+  renderMissions('candidatos'); clearFb(); ia('');
+  APP.applicants = shuffle(APPLICANTS).slice(0, 4);
+  banner('4 nouveaux messages vocaux', 'Des candidats pour les offres d’été');
+  setTab('audios', true);
+  await talk(['Regarde ! Tu as quatre nouveaux messages vocaux. Ce sont des gens qui cherchent un emploi.', 'Écoute chaque personne et décide : quel emploi est parfait pour elle ? Attention : il y a six offres et seulement quatre candidats.'], CAST.app);
+  const checks = await matchBoard();
+  const errors = await scSort();
+  session.details.match = checks; session.details.sc = errors;
+  finishMission('candidatos', checks === 1 && errors <= 1 ? 3 : checks <= 2 && errors <= 3 ? 2 : 1);
+}
+function matchBoard() {
+  const apps = APP.applicants, place = {}, ok = new Set(), bad = new Set(); let sel = null, checks = 0;
+  setTask('Listen to each applicant (▶) and <b>drag them onto the job</b> that fits them best, or click an applicant, then a job. Two jobs will stay empty. Then <b>Vérifier</b>.', 'Les candidats');
+  setHelp(lvl => ['Listen for what each person has done (j’ai travaillé…), what they know how to do (je sais…) and the places they know (je connais…). Compare with the exigences.', 'Also listen for the hours they can work: le jour, le matin, l’après-midi, le soir, la fin de semaine.'][Math.min(lvl, 1)]);
+  return new Promise(resolve => {
+    const draw = () => {
+      const placed = new Set(Object.values(place));
+      ia(`<div class="mboard"><div class="mapps"><h4>Candidats</h4>${apps.filter(a => !Object.values(place).includes(a.id)).map(a => appCard(a)).join('') || '<p class="keyhelp">All placed. Press Vérifier.</p>'}</div>
+        <div class="mjobs">${JOBS.map(j => { const a = apps.find(x => place[j.id] === x.id); return `<div class="mjob${a && ok.has(j.id) ? ' good' : ''}${a && bad.has(j.id) ? ' bad' : ''}" data-job="${j.id}">
+          <div class="mjt">${iconSVG(j.id, 28)}<div><b>${esc(j.title)}</b><small>${esc(j.company)}</small></div></div><ul>${j.req.map(r => `<li>${esc(r)}</li>`).join('')}</ul><small class="mh">${esc(j.hours)}</small>
+          <div class="mslot">${a ? appCard(a, ok.has(j.id)) : '<span class="ph">Glisse ici</span>'}</div></div>`; }).join('')}</div></div>
+        <div class="row"><button class="btn primary" type="button" id="checkMatch"${Object.keys(place).length < apps.length ? ' disabled' : ''}>Vérifier</button></div>`);
+      const root = $id('ia');
+      root.querySelectorAll('[data-play]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); playApplicant(b.dataset.play); }));
+      root.querySelectorAll('.mjob').forEach(z => z.addEventListener('click', e => { if (sel && !e.target.closest('[data-play]')) drop(sel, z); }));
+      dragify(root, '.acard:not(.locked)', '.mjob, .mapps', drop, id => { sel = sel === id ? null : id; root.querySelectorAll('.acard').forEach(c => c.classList.toggle('sel', c.dataset.id === sel)); });
+      const cb = $id('checkMatch'); if (cb) cb.addEventListener('click', check);
+    };
+    const drop = (id, zone) => {
+      const from = Object.keys(place).find(k => place[k] === id); if (from && ok.has(from)) return;
+      if (!zone || zone.classList.contains('mapps')) { if (from) { delete place[from]; bad.delete(from); } sel = null; draw(); return; }
+      const jid = zone.dataset.job; if (ok.has(jid)) return;
+      const prev = place[jid]; if (from) delete place[from]; if (prev && from) place[from] = prev;
+      place[jid] = id; bad.delete(jid); if (from) bad.delete(from); sel = null; try { SFX.play('soft'); } catch (e) {} draw();
+    };
+    const check = async () => {
+      checks++; bad.clear(); let right = 0;
+      Object.entries(place).forEach(([jid, aid]) => { if (APPLICANTS.find(a => a.id === aid).job === jid) { ok.add(jid); right++; } else bad.add(jid); });
+      if (right === apps.length) { draw(); $id('checkMatch').disabled = true; fb('ok', 'Parfait !', checks === 1 ? 'Every applicant matched on the first try.' : `All matched after ${checks} tries.`); await wait(900); resolve(checks); return; }
+      try { SFX.play('wrong'); } catch (e) {}
+      if (checks >= 3) { apps.forEach(a => { Object.keys(place).forEach(k => { if (place[k] === a.id) delete place[k]; }); place[a.job] = a.id; ok.add(a.job); }); bad.clear(); draw(); $id('checkMatch').disabled = true; fb('info', 'Les réponses', 'Here are the right matches. Listen to the messages again if you like.'); await goButton('Suivant →'); hideGo(); resolve(checks); return; }
+      fb('warn', `${right}/${apps.length}`, 'The glowing ones are on the wrong job. Green ones are locked in. Listen again and move the others.'); draw();
+    };
+    window.__match = { place, drop: (aid, jid) => drop(aid, jid ? document.querySelector(`.mjob[data-job="${jid}"]`) : null), apps };
+    draw();
+  });
+}
+const appCard = (a, locked) => `<div class="acard${locked ? ' locked' : ''}" data-id="${a.id}" data-a="${a.id}" tabindex="0"><span class="aav">${bustSVG(appStyle(a))}</span><b>${esc(a.name)}</b><button class="aplay small" type="button" data-play="${a.id}" aria-label="Écouter">▶</button></div>`;
+function scSort() {
+  const items = shuffle([...shuffle(SC_ITEMS.filter(i => i[1] === 's')).slice(0, 4), ...shuffle(SC_ITEMS.filter(i => i[1] === 'c')).slice(0, 4)]).map(([t, k], i) => ({ id: 'i' + i, t, k }));
+  const place = {}; let sel = null, errors = 0;
+  clearFb();
+  setTask('What did the applicants say? Sort each phrase: does it go with <b>Je sais…</b> or <b>Je connais…</b>? Click a phrase, then a box (or drag it). Then <b>Vérifier</b>.', 'Savoir ou connaître ?');
+  setHelp(lvl => ['Savoir: knowing how to do something (je sais nager) or knowing a fact (je sais où…, je sais que…).', 'Connaître: being familiar with a place, a thing or a person (je connais Montréal, je connais Marie). It is followed by a noun, never a verb.'][Math.min(lvl, 1)]);
+  return new Promise(resolve => {
+    const draw = () => {
+      const pool = items.filter(o => !place[o.id]);
+      ia(`<div class="sortpool">${pool.map(o => `<button type="button" class="wchip${sel === o.id ? ' sel' : ''}" data-id="${o.id}">… ${esc(o.t)}</button>`).join('') || '<span class="keyhelp">All placed. Check your boxes.</span>'}</div>
+        <div class="buckets two">${[['s', 'Je sais…'], ['c', 'Je connais…']].map(([k, t]) => `<div class="bucket" data-cat="${k}"><h4>${t}</h4>${items.filter(o => place[o.id] === k).map(o => `<button type="button" class="wchip in" data-id="${o.id}">${esc(o.t)}</button>`).join('')}</div>`).join('')}</div>
+        <div class="row"><button class="btn primary" type="button" id="checkSort"${pool.length ? ' disabled' : ''}>Vérifier</button></div>`);
+      const root = $id('ia');
+      root.querySelectorAll('.bucket .wchip').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); delete place[b.dataset.id]; draw(); }));
+      root.querySelectorAll('.bucket').forEach(bk => bk.addEventListener('click', () => { if (!sel) return; place[sel] = bk.dataset.cat; sel = items.find(o => !place[o.id])?.id || null; try { SFX.play('soft'); } catch (e) {} draw(); }));
+      dragify(root, '.sortpool .wchip', '.bucket', (id, z) => { if (z) { place[id] = z.dataset.cat; try { SFX.play('soft'); } catch (e) {} } sel = null; draw(); }, id => { sel = id; draw(); });
+      const cb = $id('checkSort'); if (cb) cb.addEventListener('click', async () => {
+        const wrong = items.filter(o => place[o.id] !== o.k);
+        if (!wrong.length) { fb('ok', 'Parfait !', errors ? `All sorted (${errors} moved back).` : 'All sorted, first try!'); ia(''); await talk(items.map(o => `${o.k === 's' ? 'Je sais' : 'Je connais'} ${o.t}.`).slice(0, 4), CAST.app); resolve(errors); return; }
+        errors += wrong.length; try { SFX.play('wrong'); } catch (e) {}
+        root.querySelectorAll('.bucket .wchip').forEach(b => { if (wrong.some(o => o.id === b.dataset.id)) b.classList.add('bad'); });
+        fb('warn', `${items.length - wrong.length}/${items.length}`, 'The glowing phrases are in the wrong box. They will go back so you can try again.');
+        await wait(1300); wrong.forEach(o => delete place[o.id]); draw();
+      });
+    };
+    window.__sc = { items, place };
+    draw();
+  });
+}
+
+/* ---- 3 · the video interview, about yourself ---- */
+const TU_ADDR = /(?:^| )(et toi|tu)(?= |$)/;
+const lc1 = s => s[0].toLowerCase() + s.slice(1);
+async function missionEntrevista() {
+  renderMissions('entrevista'); clearFb(); ia('');
+  await talk(['Maintenant, c’est à toi ! Choisis l’emploi que tu préfères et postule.', 'Ensuite, tu auras une entrevue par appel vidéo.'], CAST.app);
+  setTask('Which job do you want? <b>Choose one</b> below, or open a posting on the phone and press <b>Postuler</b>. Any job is fine: the interview is about <b>you</b>.', 'L’entrevue');
+  setHelp('Pick the job you’d really like. In the interview, you answer about yourself, so it doesn’t need to match your experience.');
+  setTab('ofertas');
+  const jid = await new Promise(resolve => {
+    APP.onApply = id => resolve(id);
+    ia(`<div class="choices jobpick">${JOBS.map(j => `<button class="choice" type="button" data-j="${j.id}">${iconSVG(j.id, 26)} ${esc(j.title)}<small>${esc(j.company)}</small></button>`).join('')}</div>`);
+    $id('ia').querySelectorAll('[data-j]').forEach(b => b.addEventListener('click', () => resolve(b.dataset.j)));
+    window.__apply = id => resolve(id);
+  });
+  APP.onApply = null; APP.detail = null; ia(''); const J = JOB(jid); SOL.job = jid; APP.profileJob = jid; renderSolicitud(); try { SFX.play('correct'); } catch (e) {}
+  const boss = { name: `${J.boss.name} (${J.company})`, pitch: J.boss.fem ? 1.06 : .84, rate: .95, boss: true }, E = J.boss.fem ? 'e' : '';
+  APP.call = { job: jid, state: 'ringing', caption: '' }; setTab('llamada', true);
+  await wait(1800); APP.call.state = 'live'; renderPhone(); const t0 = Date.now();
+  const timer = setInterval(() => { const e = $id('ctime'); if (!e || APP.call.state !== 'live') return; const s = Math.floor((Date.now() - t0) / 1000); e.textContent = `● ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }, 1000);
+  await talk([`Bonjour ! Je m’appelle ${J.boss.name}, de ${J.company}. Enchanté${E} de faire votre connaissance.`, `Merci d’avoir postulé pour le poste de ${spoken(J.title)}. On commence ?`], boss);
+  const skill = J.req.find(r => /^Savoir/.test(r)) || 'Savoir travailler en équipe', place = J.req.find(r => /connaître/i.test(r));
+  const QS = [
+    { k: 'q1', q: ['Alors, parlez-moi de vous : avez-vous déjà travaillé ? Qu’est-ce que vous avez fait ?'], follow: 'Et qu’est-ce que vous avez fait ? Par exemple, avez-vous gardé des enfants, aidé à la maison, travaillé dans un magasin ?',
+      task: 'Answer about <b>your experience</b>. What have you done? Use the <b>passé composé</b>.', help: ['Passé composé: avoir + participle: j’ai travaillé, j’ai gardé, j’ai aidé, j’ai vendu, j’ai fait.', 'No experience? That’s fine: Je n’ai jamais travaillé, mais j’ai aidé mes parents à…'],
+      test: (raw, r) => r.pc.count >= 1, miss: 'Use the passé composé: j’ai travaillé, j’ai gardé, j’ai aidé…' },
+    { k: 'q2', q: [`Pour cet emploi, il faut ${lc1(skill)}${place ? ` et ${lc1(place)}` : ''}.`, 'Qu’est-ce que vous savez faire ? Et quels endroits connaissez-vous bien ?'],
+      task: 'What do you <b>know how to do</b>, and what <b>places</b> (or people) do you know? Use <b>je sais…</b> and <b>je connais…</b>.', help: ['Je sais + infinitive: je sais nager, je sais cuisiner, je sais parler anglais. Je connais + place or person: je connais Lethbridge, je connais beaucoup de monde.', 'Connaître is never followed by a verb: je sais nager, not je connais nager.'],
+      test: (raw, r) => r.sc.saber.length >= 1 && r.sc.conocer.length >= 1 && !r.sc.slips.some(s => s.mix), miss: null,
+      followFn: r => !r.sc.saber.length ? 'Et qu’est-ce que vous savez faire ? Savez-vous cuisiner, nager, parler d’autres langues ?' : !r.sc.conocer.length ? 'Et quels endroits connaissez-vous ? Connaissez-vous bien votre ville ?' : 'Pardon ? Qu’est-ce que vous savez faire, et quels endroits connaissez-vous ?' },
+    { k: 'q3', q: ['Très bien. Maintenant, parlez-moi de l’été dernier. Qu’est-ce que vous avez fait ?'], follow: 'Et où êtes-vous allé ? Qu’est-ce que vous avez fait d’autre ? Avez-vous travaillé, voyagé ?',
+      task: 'Tell the interviewer what you did <b>last summer</b>. Use the <b>passé composé</b> (at least two verbs).', help: ['Passé composé: j’ai travaillé, j’ai visité, j’ai aidé, j’ai appris, j’ai fait. Movement verbs take être: je suis allé(e), je suis parti(e), je suis resté(e).', 'Two sentences is enough: L’été dernier, je suis allé(e) à… et j’ai travaillé…'],
+      test: (raw, r) => r.pc.count >= 2, miss: 'Use two or more verbs in the passé composé: j’ai travaillé, je suis allé(e), j’ai fait…' },
+    { k: 'q4', q: ['Dernière question : si on vous donne l’emploi, qu’est-ce que vous ferez avec l’argent ? Et qu’est-ce que vous ferez d’autre cet été ?'], follow: 'Et qu’est-ce que vous ferez exactement ? Vous économiserez, vous voyagerez, vous achèterez quelque chose ?',
+      task: 'What <b>will</b> you do with the money, and this summer? Use the <b>futur simple</b> (at least two verbs).', help: ['Futur simple: infinitive + -ai: je travaillerai, j’économiserai, j’achèterai, je voyagerai. Irregular: je ferai, j’irai, j’aurai, je serai, je pourrai.', '“Je vais économiser” is correct French, but here use the futur simple: j’économiserai.'],
+      test: (raw, r) => r.fut.fut.length >= 2, miss: null,
+      followFn: r => r.fut.irA.length ? 'Ah, vous allez… Mais dites-le-moi autrement : qu’est-ce que vous ferez ? Vous économiserez, vous voyagerez ?' : 'Et qu’est-ce que vous ferez exactement ? Vous économiserez, vous voyagerez, vous achèterez quelque chose ?' },
+  ];
+  let issues = 0;
+  for (const Q of QS) {
+    clearFb(); setTask(Q.task, 'L’entrevue'); setHelp(lvl => Q.help[Math.min(lvl, Q.help.length - 1)]);
+    await talk(Q.q, boss);
+    composer({ placeholder: 'Écris ta réponse…' });
+    let tries = 0;
+    await waitSubmit(async raw => {
+      youSaid(raw); session.stats.messages++; logLine('Toi', raw); APP.call.caption = raw; renderPhone();
+      const n = norm(ELIDE(raw));
+      if (looksEnglish(n)) { fb('warn', 'En français, s’il vous plaît', ''); await talk(['Pardon, pouvez-vous me le dire en français ?'], boss); return false; }
+      tries++;
+      const r = { pc: analyzePC(raw), sc: analyzeSC(raw), fut: analyzeFuture(raw) };
+      const slips = [...r.pc.slips, ...r.sc.slips, ...(Q.k === 'q4' ? r.fut.slips : [])];
+      slips.slice(0, 3).forEach(s => fb(s.acc ? 'warn' : 'err', `<span class="fix"><s>${esc(s.wrote)}</s> → ${esc(s.fix)}</span>`, s.note || ''));
+      if (Q.k === 'q4' && r.fut.irA.length && r.fut.fut.length < 2) fb('info', 'Futur proche', `“${esc(r.fut.irA[0])}” is correct, but here use the futur simple: j’économiserai, je voyagerai…`);
+      accentTips(raw);
+      if (TU_ADDR.test(n)) fb('info', 'Vous', 'In an interview, use vous: et vous ? Pouvez-vous… ?');
+      const met = Q.test(raw, r), short = words(raw).length < 4;
+      if (met && !short) {
+        fb('ok', { q1: `Passé composé ✓ ${esc(r.pc.forms.slice(0, 2).map(f => f.text).join(', '))}`, q2: `Je sais ✓ · Je connais ✓`, q3: `Passé composé ✓ ${r.pc.count}`, q4: `Futur ✓ ${esc(r.fut.fut.slice(0, 3).map(f => f.w).join(', '))}` }[Q.k], '');
+        issues += (tries > 1 ? 1 : 0) + (slips.filter(s => !s.acc).length ? 1 : 0); SOL[Q.k] = true; renderSolicitud(); session.writing.push({ scene: `Entrevue (${J.title})`, text: raw });
+        ia(''); await talk([pick(['Très bien !', 'C’est intéressant !', 'Parfait.', 'Excellent !', 'Ah, très bien. Ça nous sera très utile.'])], boss); return raw;
+      }
+      if (short) fb('warn', 'Plus de détails', 'Say a little more: one or two full sentences.');
+      else if (Q.miss) fb('warn', 'Presque', Q.miss);
+      else if (Q.k === 'q4') fb('warn', 'Presque', 'Use two or more verbs in the futur simple: j’économiserai, je voyagerai, je ferai…');
+      else { if (!r.sc.saber.length) fb('warn', 'Je sais…', 'Say what you know how to do: je sais + infinitive.'); if (!r.sc.conocer.length) fb('warn', 'Je connais…', 'Say a place or person you know: je connais…'); }
+      if (tries >= 3) { issues += 2; session.writing.push({ scene: `Entrevue (${J.title})`, text: raw }); ia(''); await talk(['D’accord, merci. Continuons.'], boss); return raw; }
+      await talk([short ? 'Pouvez-vous me donner plus de détails ?' : Q.followFn ? Q.followFn(r) : Q.follow], boss);
+      return false;
+    });
+  }
+  await talk(['Excellent ! Merci beaucoup pour votre temps.', 'Maintenant, complétez votre profil dans l’appli, s’il vous plaît. Nous vous écrirons bientôt ! Au revoir.'], boss);
+  clearInterval(timer); APP.call.state = 'ended'; APP.call.caption = ''; renderPhone();
+  session.details.interview = { job: jid, issues };
+  finishMission('entrevista', issues <= 1 ? 3 : issues <= 3 ? 2 : 1);
+}
+
+/* ---- 4 · your profile ("À propos de moi"), shown live on the phone ---- */
+function profileCheck(raw) {
+  const p = analyzePC(raw), f = analyzeFuture(raw), sc = analyzeSC(raw), n = norm(ELIDE(raw));
+  return { perf: p.count >= 3, pret: /(?:^| )(ete|annee|semaine|mois|hiver) (dernier|derniere|passe|passee)(?= |$)/.test(n), fut: f.fut.length >= 2, se: sc.saber.length >= 1, con: sc.conocer.length >= 1, len: words(raw).length >= 45, _: { p, f, sc } };
+}
+async function missionPerfil() {
+  renderMissions('perfil'); clearFb(); ia(''); setTab('perfil', true);
+  await talk(['Dernière étape : écris la section « À propos de moi » de ton profil. Les employeurs vont la lire.'], CAST.app);
+  setTask(`Write the <b>“À propos de moi”</b> for your profile (about <b>50 words</b>). It appears live on the phone.
+    <ul class="checklist"><li>What you <b>have done</b>, and what you <b>did last summer</b> (<i>L’été dernier…</i>): three or more verbs in the passé composé</li><li>What you <b>will do</b> this summer: two or more in the futur simple</li><li>What you know: <b>je sais…</b> and <b>je connais…</b></li></ul>`, 'Ton profil');
+  setHelp(lvl => ['Start like this: Je m’appelle… J’ai… ans. J’ai travaillé… et j’ai…', 'Reuse what you said in the interview: experience, je sais / je connais, last summer, this summer.'][Math.min(lvl, 1)]);
+  composer({ multiline: true, rows: 7, placeholder: 'Je m’appelle… J’ai travaillé…' });
+  const inp = $id('inp'); let deb = 0;
+  inp.addEventListener('input', () => { clearTimeout(deb); deb = setTimeout(() => { APP.profile = inp.value; APP.profileCheck = profileCheck(inp.value); if (APP.tab === 'perfil') { const t = document.querySelector('#pscreen .pftext'), ck = document.querySelector('#pscreen .pfck'); if (t && ck) { t.textContent = inp.value || 'Écris ton profil plus bas…'; t.classList.toggle('empty', !inp.value); ck.outerHTML = perfilHTML().match(/<ul class="pfck">[\s\S]*?<\/ul>/)[0]; } else renderPhone(); } }, 250); });
+  let tries = 0;
+  await waitSubmit(async raw => {
+    youSaid(raw); session.stats.messages++; logLine('Toi', raw);
+    const n = norm(ELIDE(raw)); if (looksEnglish(n)) { fb('warn', 'En français, s’il te plaît', ''); return false; }
+    tries++; APP.profile = raw; const c = profileCheck(raw); APP.profileCheck = c; renderPhone();
+    const slips = [...c._.p.slips, ...c._.sc.slips, ...c._.f.slips], hard = slips.filter(s => !s.acc);
+    slips.slice(0, 4).forEach(s => fb(s.acc ? 'warn' : 'err', `<span class="fix"><s>${esc(s.wrote)}</s> → ${esc(s.fix)}</span>`, s.note || ''));
+    accentTips(raw);
+    fb(c.perf ? 'ok' : 'warn', `Passé composé : ${c._.p.count}`, c.perf ? '✓' : 'Three or more: j’ai travaillé, je suis allé(e)…');
+    fb(c.pret ? 'ok' : 'warn', 'L’été dernier', c.pret ? '✓' : 'Say what you did last summer: L’été dernier, j’ai…');
+    fb(c.fut ? 'ok' : 'warn', `Futur simple : ${c._.f.fut.length}`, c.fut ? '✓' : 'Two or more: je travaillerai, j’économiserai…');
+    fb(c.se && c.con ? 'ok' : 'warn', 'Je sais · Je connais', c.se && c.con ? '✓' : !c.se ? 'Add je sais + infinitive.' : 'Add je connais + a place or person.');
+    if (!c.len) fb('warn', 'Encore un peu', `A little longer (${words(raw).length} words).`);
+    const met = c.perf && c.pret && c.fut && c.se && c.con && c.len && !c._.sc.slips.some(s => s.mix);
+    if (met || tries >= 3) {
+      session.writing.push({ scene: 'À propos de moi', text: raw }); session.details.profile = { met, slips: hard.length }; SOL.perfil = true; renderSolicitud();
+      finishMission('perfil', met ? (hard.length <= 1 ? 3 : 2) : 1); ia('');
+      return raw;
+    }
+    return false;
+  });
+  const J = JOB(APP.profileJob);
+  await wait(900);
+  banner(J.company, `Félicitations ! Nous voulons vous embaucher comme ${J.title.toLowerCase()}. Vous commencez lundi ?`, 0);
+  try { SFX.celebrate(0); } catch (e) {}
+  await talk([`Regarde ton cell ! Tu as eu l’emploi de ${spoken(J.title)} chez ${J.company} ! Félicitations !`, 'Il faut fêter ça : je vais chercher des bagels chauds, et on mange sur le balcon !'], CAST.ines);
+}
+
+/* ============ 8 · END OF SESSION ============ */
+function endSession() {
+  stopSpeech(); hideGo();
+  const mins = Math.max(1, Math.round((Date.now() - session.started) / 60000)), total = session.missions.reduce((a, m) => a + m.stars, 0), D = session.details;
+  const J = SOL.job ? JOB(SOL.job) : null;
+  const badges = [
+    ['Secrets de Montréal', 'Found all six secrets of Montréal', found.size >= 6],
+    ['Lecture attentive', 'Answered every posting question without a wrong tap', D.ofertas === 0],
+    ['Bonne oreille', 'Matched all four applicants on the first check', D.match === 1],
+    ['Embauché·e !', 'Interview with every answer right the first time', D.interview && D.interview.issues === 0],
+  ];
+  const el = $id('summary');
+  el.innerHTML = `
+    <div><p class="eyebrow">Fin de la journée · Montréal</p><h2>Bravo, tu as une jobine !</h2></div>
+    <div class="stats">
+      <div class="stat"><div class="v">${total}/12</div><div class="k">Étoiles</div></div>
+      <div class="stat"><div class="v">${J ? esc(J.title.split(' / ')[0].split(' ')[0]) : '—'}</div><div class="k">Ton emploi</div></div>
+      <div class="stat"><div class="v">${found.size}/6</div><div class="k">Secrets de Montréal</div></div>
+      <div class="stat"><div class="v">${mins}</div><div class="k">Minutes</div></div>
+    </div>
+    <div class="mrows">${session.missions.map(m => `<div class="mrow"><span>${esc(m.title)}</span><span class="stars">${starStr(m.stars)}</span></div>`).join('')}</div>
+    <div class="badges">${badges.map(([t, d, on]) => `<span class="badge${on ? '' : ' off'}" title="${esc(d)}">★ ${esc(t)}</span>`).join('')}</div>
+    <div><h3 class="lbl">Ce que tu as écrit</h3><ol class="transcript" style="margin-top:8px">${session.writing.map(w => `<li><b>${esc(w.scene)}:</b> ${esc(w.text)}</li>`).join('')}</ol></div>
+    <p class="outcomes">${session.textShown ? 'Text was turned on during this session' + (session.textReason === 'novoice' ? ' (no French voice on this computer).' : session.textReason === 'accommodation' ? ' (accommodation link).' : '.') + ' · ' : 'Played audio-only (postings and sorting phrases are always written). · '}${J ? `Job chosen: ${esc(J.title)} (${esc(J.company)}). ` : ''}French 30-3Y practice: looking for a summer job (postings, applicants, an interview in vous, a profile) · passé composé with avoir and être · futur simple · savoir vs. connaître.</p>
+    <div class="row"><button class="btn primary" type="button" id="againBtn" data-again>Rejouer</button><a class="btn ghost" href="../index.html#30">← Les jeux</a></div>`;
+  el.hidden = false;
+  try { SFX.celebrate(0); } catch (e) {}
+  try { if (window.GVJetons) GVJetons.award('le-job-dete', total / 12); } catch (e) {}
+  $id('againBtn').addEventListener('click', () => { el.hidden = true; $id('pbanner').hidden = true; window.scrollTo({ top: 0, behavior: reduced() ? 'auto' : 'smooth' }); startGame(); });
+  el.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+  setTask('That’s the end of the day. Your summary is below.', 'Fin'); ia('');
+}
+
+/* ============ 9 · BOOT ============ */
+function syncSpeed() { document.querySelectorAll('[data-speed]').forEach(b => b.classList.toggle('on', b.dataset.speed === SETTINGS.speed)); }
+function wireUI() {
+  $id('introFace').innerHTML = bustSVG(INES);
+  $id('sceneHost').innerHTML = sceneSVG();
+  document.querySelectorAll('.scene .gem').forEach(g => { g.addEventListener('click', () => openGem(g.dataset.gem)); g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openGem(g.dataset.gem); } }); });
+  document.querySelectorAll('#ptabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+  $id('startBtn').addEventListener('click', () => { $id('intro').hidden = true; try { SFX.play('whoosh', { force: true }); } catch (e) {} startGame(); });
+  $id('testVoice').addEventListener('click', () => talk(['Salut ! Bienvenue à Montréal.'], CAST.ines, { replay: true }));
+  $id('replay').addEventListener('click', replay);
+  $id('helpBtn').addEventListener('click', onHelp);
+  $id('gemClose').addEventListener('click', () => $id('gemCard').hidden = true);
+  document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => { SETTINGS.speed = b.dataset.speed; saveSettings(); syncSpeed(); }));
+  $id('slow').addEventListener('click', () => { if (!lastSpoken) return; const sp = SETTINGS.speed; SETTINGS.speed = 'lento'; session && session.stats.slow++; talk(lastSpoken.lines, lastSpoken.who, { replay: true }).then(() => { SETTINGS.speed = sp; }); });
+  syncSpeed();
+  $id('settingsBtn').addEventListener('click', () => { const d = $id('settingsDlg'); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); });
+  $id('closeSettings').addEventListener('click', () => { const d = $id('settingsDlg'); if (d.close) d.close(); else d.removeAttribute('open'); });
+  $id('optText').addEventListener('change', e => setText(e.target.checked, 'student'));
+  $id('voiceSel').addEventListener('change', e => { SETTINGS.voice = e.target.value; saveSettings(); loadVoices(); talk(['Voici ma voix.'], CAST.ines, { replay: true }); });
+  const setMute = m => { try { SFX.setMuted(m); } catch (e) {} $id('sfxOn').checked = !m; $id('optSfx').checked = !m; };
+  try { setMute(SFX.muted()); } catch (e) {}
+  $id('sfxOn').addEventListener('change', e => setMute(!e.target.checked));
+  $id('optSfx').addEventListener('change', e => setMute(!e.target.checked));
+  document.querySelectorAll('.libtabs button').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('.libtabs button').forEach(x => x.classList.toggle('on', x === b)); document.querySelectorAll('.libpane').forEach(p => p.hidden = p.id !== b.dataset.pane); }));
+  document.addEventListener('keydown', e => { if (e.key === 'r' && e.altKey) replay(); });
+  initVoices();
+  session = newSession();
+  if (ACCOMMODATION) setText(true, 'accommodation');
+  renderMissions(); renderGems(); renderVocab(); renderSolicitud(); setTab('ofertas'); phoneClock(); setInterval(phoneClock, 5000);
+}
+wireUI();
+window.__jobine = { get session() { return session; }, APP, SOL, JOBS, APPLICANTS, analyzePC, analyzeSC, analyzeFuture, profileCheck, startGame, setText, endSession, setTab, openGem };
+
+})();
+</script>
+<script>
+/* ===== "← Les jeux" button: shared by every game page; takes the student back to the picker screen for their level ===== */
+(function () {
+  if (window.__gvBack) return; window.__gvBack = 1;
+  var m = location.pathname.match(/\/(10|20|30)-3y\/[^\/]*$/); if (!m) return;
+  var href = location.pathname.replace(/\/(10|20|30)-3y\/[^\/]*$/, '/') + 'index.html#' + m[1];
+  function add() {
+    if (document.getElementById('gvBackBtn')) return;
+    var a = document.createElement('a'); a.id = 'gvBackBtn'; a.href = href; a.textContent = '← Les jeux';
+    a.style.cssText = 'position:fixed;left:8px;top:8px;z-index:99998;padding:4px 12px 5px;border-radius:999px;background:rgba(31,42,68,.82);color:#FBF3E4;' +
+      'font:700 14px/1.2 "Baloo 2","Atkinson Hyperlegible",system-ui,sans-serif;text-decoration:none;box-shadow:0 0 0 2px rgba(242,193,78,.9);opacity:.78;transition:opacity .15s,transform .15s';
+    a.onmouseenter = function () { a.style.opacity = 1; a.style.transform = 'translateY(1px)'; };
+    a.onmouseleave = function () { a.style.opacity = .78; a.style.transform = ''; };
+    a.onclick = function (e) { if (!confirm('Quitter ce jeu et retourner à la sélection des jeux ?')) e.preventDefault(); };
+    document.body.appendChild(a);
+  }
+  if (document.body) add(); else addEventListener('DOMContentLoaded', add);
+})();
+
+</script>
+</body>
+</html>
