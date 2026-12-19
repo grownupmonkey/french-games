@@ -23,6 +23,7 @@ Jeux interactifs de français pour les classes d'Alberta. Chaque jeu est un seul
 | 4 | Les tâches de Mamie | `10-3y/taches-de-mamie.html` | https://grownupmonkey.github.io/french-games/10-3y/taches-de-mamie.html |
 | 5 | La valise | `10-3y/la-valise.html` | https://grownupmonkey.github.io/french-games/10-3y/la-valise.html |
 | 6 | Le premier jour au lycée | `10-3y/premier-jour-au-lycee.html` | https://grownupmonkey.github.io/french-games/10-3y/premier-jour-au-lycee.html |
+| 7 | La fête de Camille | `10-3y/la-fete-de-camille.html` | https://grownupmonkey.github.io/french-games/10-3y/la-fete-de-camille.html |
 
 ### Français 20-3Y : Le grand voyage
 
