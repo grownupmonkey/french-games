@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeuses Pâques ! · Jeux de saison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">Prépare-toi !</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>Joyeuses Pâques !</h1>
+    <h2>Pâques</h2>
+    <p><b>How to play:</b> a hint in French pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Commencer ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>C'est fini !</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Rejouer ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "fr", "locales": ["fr-ca", "fr-fr", "fr-be", "fr-ch"], "hintWord": "Indice", "doneLine": "Fin de la partie !", "perfect": "Parfait ! Aucune erreur.", "msgs": ["Continue à pratiquer !", "Bon travail !", "Très bien !", "Excellent !"], "theme": "easter", "words": [{"word": "Pâques", "hint": "C'est une fête au printemps. On cherche des œufs en chocolat.", "en": "Easter"}, {"word": "le lapin", "hint": "C'est un animal avec de longues oreilles. Il saute beaucoup.", "en": "rabbit / bunny"}, {"word": "l'œuf", "hint": "Il est ovale. La poule le pond.", "en": "egg"}, {"word": "le poussin", "hint": "C'est un bébé oiseau, petit et jaune.", "en": "chick"}, {"word": "la poule", "hint": "C'est un oiseau de la ferme. Elle pond des œufs.", "en": "hen"}, {"word": "le canard", "hint": "C'est un oiseau. Il nage et il fait « coin-coin ».", "en": "duck"}, {"word": "le panier", "hint": "On l'utilise pour porter les œufs.", "en": "basket"}, {"word": "le chocolat", "hint": "C'est sucré et brun. Beaucoup de lapins de Pâques sont faits de ça.", "en": "chocolate"}, {"word": "les bonbons", "hint": "Ils ont beaucoup de sucre. Les enfants les adorent.", "en": "candies"}, {"word": "la chasse aux œufs", "hint": "Les enfants courent dans le jardin pour trouver des œufs.", "en": "egg hunt"}, {"word": "les cloches", "hint": "Elles font « ding, dong ». En France, elles volent jusqu'à Rome !", "en": "bells (French Easter bells)"}, {"word": "peindre", "hint": "C'est un verbe. On utilise un pinceau et des couleurs.", "en": "to paint"}, {"word": "le pinceau", "hint": "On l'utilise pour peindre.", "en": "paintbrush"}, {"word": "les couleurs", "hint": "Rouge, bleu, jaune et vert.", "en": "colours"}, {"word": "l'agneau", "hint": "C'est un bébé animal avec de la laine blanche. Il fait « bê ».", "en": "lamb"}, {"word": "le mouton", "hint": "C'est un animal avec de la laine. Il vit à la ferme.", "en": "sheep"}, {"word": "la fleur", "hint": "Elle est jolie et elle sent bon. Elle pousse dans le jardin.", "en": "flower"}, {"word": "la tulipe", "hint": "C'est une fleur des Pays-Bas. Elle a la forme d'une coupe.", "en": "tulip"}, {"word": "le lys", "hint": "C'est une grande fleur blanche. C'est un symbole de Pâques.", "en": "lily"}, {"word": "le printemps", "hint": "C'est la saison après l'hiver.", "en": "spring"}, {"word": "le jardin", "hint": "Il y a des fleurs et des plantes derrière la maison.", "en": "garden / yard"}, {"word": "l'herbe", "hint": "Elle est verte et elle pousse par terre.", "en": "grass"}, {"word": "le dimanche", "hint": "C'est le dernier jour de la semaine. Pâques est toujours ce jour-là.", "en": "Sunday"}, {"word": "l'église", "hint": "C'est un bâtiment. Les gens y vont pour prier.", "en": "church"}, {"word": "la croix", "hint": "Elle a deux lignes : une verticale et une horizontale.", "en": "cross"}, {"word": "le brunch", "hint": "C'est un grand repas tard le matin, souvent le dimanche.", "en": "brunch"}, {"word": "le jambon", "hint": "C'est de la viande de porc. Beaucoup de familles le mangent à Pâques.", "en": "ham"}, {"word": "la cabane à sucre", "hint": "Au Québec, on y va au printemps. C'est une petite maison dans une forêt d'érables.", "en": "sugar shack"}, {"word": "le sirop d'érable", "hint": "Il vient d'un arbre canadien. On le met sur les crêpes.", "en": "maple syrup"}, {"word": "les crêpes", "hint": "Elles sont minces et rondes. On les mange avec du sirop.", "en": "crepes / pancakes"}, {"word": "le chapeau", "hint": "On le porte sur la tête. À Pâques, on le décore avec des fleurs.", "en": "hat"}, {"word": "la robe", "hint": "C'est un vêtement pour les filles et les femmes. C'est une seule pièce.", "en": "dress"}, {"word": "les grands-parents", "hint": "Ce sont les parents de mes parents.", "en": "grandparents"}, {"word": "le papillon", "hint": "C'est un insecte avec des ailes de toutes les couleurs.", "en": "butterfly"}, {"word": "le nid", "hint": "Les oiseaux le font dans l'arbre. Ils y pondent leurs œufs.", "en": "nest"}, {"word": "la plume", "hint": "L'oiseau en a beaucoup. Elles sont douces.", "en": "feather"}, {"word": "les oreilles", "hint": "Le lapin en a deux très longues.", "en": "ears"}, {"word": "la queue", "hint": "Le lapin en a une petite et ronde, comme une boule de coton.", "en": "tail"}, {"word": "sauter", "hint": "C'est un verbe. Le lapin le fait avec ses pattes.", "en": "to jump / hop"}, {"word": "chercher", "hint": "C'est un verbe. On regarde partout pour trouver quelque chose.", "en": "to look for"}, {"word": "cacher", "hint": "C'est un verbe. On met quelque chose dans un endroit secret.", "en": "to hide"}, {"word": "trouver", "hint": "C'est un verbe. Enfin ! Le voilà !", "en": "to find"}, {"word": "la carotte", "hint": "Elle est orange et longue. Le lapin l'adore !", "en": "carrot"}, {"word": "la surprise", "hint": "C'est quelque chose qu'on n'attend pas. Oh !", "en": "surprise"}, {"word": "le gâteau", "hint": "C'est sucré. On le mange aux anniversaires.", "en": "cake"}, {"word": "les vacances", "hint": "Il n'y a pas d'école. On se repose !", "en": "holidays / vacation"}, {"word": "la ferme", "hint": "Il y a des vaches, des poules et des cochons.", "en": "farm"}, {"word": "le nœud", "hint": "On le fait avec un ruban. On le met au cou du lapin.", "en": "bow"}, {"word": "le lundi de Pâques", "hint": "C'est le jour après le dimanche de Pâques. Souvent, il n'y a pas d'école.", "en": "Easter Monday"}, {"word": "décorer", "hint": "C'est un verbe. On rend quelque chose plus joli.", "en": "to decorate"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

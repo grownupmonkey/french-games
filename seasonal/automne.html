@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L'automne ! · Jeux de saison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">Prépare-toi !</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>L'automne !</h1>
+    <h2>Les couleurs de l'automne</h2>
+    <p><b>How to play:</b> a hint in French pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Commencer ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>C'est fini !</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Rejouer ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "fr", "locales": ["fr-ca", "fr-fr", "fr-be", "fr-ch"], "hintWord": "Indice", "doneLine": "Fin de la partie !", "perfect": "Parfait ! Aucune erreur.", "msgs": ["Continue à pratiquer !", "Bon travail !", "Très bien !", "Excellent !"], "theme": "fall", "words": [{"word": "l'automne", "hint": "C'est la saison entre l'été et l'hiver.", "en": "fall / autumn"}, {"word": "la feuille", "hint": "Elle est rouge, jaune ou orange. Elle tombe de l'arbre.", "en": "leaf"}, {"word": "la branche", "hint": "C'est la partie de l'arbre où sont les feuilles.", "en": "branch"}, {"word": "le tronc", "hint": "C'est la grosse partie de l'arbre, en bas.", "en": "trunk"}, {"word": "le gland", "hint": "C'est le fruit du chêne. L'écureuil l'adore.", "en": "acorn"}, {"word": "l'écureuil", "hint": "C'est un petit animal avec une grande queue touffue. Il mange des noix.", "en": "squirrel"}, {"word": "la noix", "hint": "Elle a une coquille dure. L'écureuil la cache.", "en": "nut"}, {"word": "le râteau", "hint": "On l'utilise pour ramasser les feuilles dans la cour.", "en": "rake"}, {"word": "la citrouille", "hint": "Elle est grosse et orange. On en fait de la tarte.", "en": "pumpkin"}, {"word": "la soupe", "hint": "C'est un repas chaud et liquide. On la mange avec une cuillère.", "en": "soup"}, {"word": "la pomme", "hint": "C'est un fruit rouge ou vert. Elle pousse dans un arbre.", "en": "apple"}, {"word": "la récolte", "hint": "On ramasse les fruits et les légumes dans les champs.", "en": "harvest"}, {"word": "la campagne", "hint": "C'est un grand endroit loin de la ville, avec des champs et des animaux.", "en": "countryside"}, {"word": "le fermier", "hint": "Il travaille à la ferme avec les animaux et les plantes.", "en": "farmer"}, {"word": "le maïs", "hint": "Il est jaune et il pousse dans les champs. On le mange en épi.", "en": "corn"}, {"word": "le popcorn", "hint": "On le mange au cinéma. Il fait « pop ! » dans le micro-ondes.", "en": "popcorn"}, {"word": "l'épouvantail", "hint": "Il est dans le champ. Il fait peur aux oiseaux.", "en": "scarecrow"}, {"word": "l'Action de grâce", "hint": "Au Canada, c'est en octobre. On mange de la dinde en famille.", "en": "Thanksgiving"}, {"word": "la dinde", "hint": "C'est un gros oiseau de la ferme. Il fait « glou-glou ».", "en": "turkey"}, {"word": "le vent", "hint": "On ne le voit pas, mais il fait bouger les feuilles.", "en": "wind"}, {"word": "la pluie", "hint": "C'est de l'eau qui tombe des nuages.", "en": "rain"}, {"word": "le brouillard", "hint": "C'est comme un nuage par terre. On ne voit pas bien.", "en": "fog"}, {"word": "le chandail", "hint": "C'est un vêtement chaud en laine. On le porte par-dessus le t-shirt.", "en": "sweater"}, {"word": "la veste", "hint": "C'est un manteau léger.", "en": "jacket"}, {"word": "les bottes", "hint": "On les porte aux pieds quand il y a de la pluie ou de la boue.", "en": "boots"}, {"word": "l'école", "hint": "On y va pour apprendre. On y retourne en septembre.", "en": "school"}, {"word": "le sac à dos", "hint": "On le porte sur le dos avec les livres.", "en": "backpack"}, {"word": "le crayon", "hint": "On écrit avec. Il a une gomme à effacer.", "en": "pencil"}, {"word": "le cahier", "hint": "Il a beaucoup de pages pour écrire.", "en": "notebook"}, {"word": "l'enseignant", "hint": "Il travaille à l'école. Il aide les élèves à apprendre.", "en": "teacher"}, {"word": "l'autobus scolaire", "hint": "Il est jaune et grand. Il amène les enfants à l'école.", "en": "school bus"}, {"word": "septembre", "hint": "C'est le neuvième mois de l'année. Les classes commencent.", "en": "September"}, {"word": "novembre", "hint": "C'est le onzième mois de l'année.", "en": "November"}, {"word": "migrer", "hint": "C'est un verbe. Certains animaux voyagent très loin quand il fait froid.", "en": "to migrate"}, {"word": "l'outarde", "hint": "C'est un grand oiseau. Il vole vers le sud en forme de « V ».", "en": "Canada goose"}, {"word": "le champignon", "hint": "Il pousse dans la forêt après la pluie. Certains sont toxiques.", "en": "mushroom"}, {"word": "la forêt", "hint": "C'est un endroit avec beaucoup d'arbres.", "en": "forest"}, {"word": "le chalet", "hint": "C'est une maison en bois dans la forêt ou au bord d'un lac.", "en": "cottage / cabin"}, {"word": "la cannelle", "hint": "C'est une épice. Elle sent très bon dans les desserts aux pommes.", "en": "cinnamon"}, {"word": "le cidre", "hint": "C'est une boisson faite avec des pommes.", "en": "cider"}, {"word": "tomber", "hint": "C'est un verbe. Les feuilles le font en automne.", "en": "to fall"}, {"word": "ramasser", "hint": "C'est un verbe. On prend les feuilles ou les fruits par terre.", "en": "to pick up / gather"}, {"word": "le hérisson", "hint": "C'est un petit animal avec des piquants sur le dos.", "en": "hedgehog"}, {"word": "l'ours", "hint": "C'est un grand animal fort. Il adore le miel.", "en": "bear"}, {"word": "hiberner", "hint": "C'est un verbe. Certains animaux dorment tout l'hiver.", "en": "to hibernate"}, {"word": "le raisin", "hint": "C'est un petit fruit. On en fait du jus.", "en": "grape"}, {"word": "la poire", "hint": "C'est un fruit vert ou jaune, en forme de guitare.", "en": "pear"}, {"word": "le jour du Souvenir", "hint": "C'est le 11 novembre. On se souvient des soldats.", "en": "Remembrance Day"}, {"word": "le coquelicot", "hint": "C'est une fleur rouge. C'est le symbole du 11 novembre.", "en": "poppy"}, {"word": "l'érable", "hint": "C'est un arbre. Sa feuille est sur le drapeau du Canada.", "en": "maple tree"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

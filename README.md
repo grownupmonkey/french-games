@@ -54,8 +54,16 @@ Art pixel : « Modern Interiors » de LimeZu (https://limezu.itch.io/moderninter
 
 ## Seasonal
 
-`seasonal.html` is the Seasonal page, linked from the ❄ Seasonal button in the hub's top bar. Seasonal games live in `seasonal/`.
+`seasonal.html` is the Seasonal page, linked from the ❄ Seasonal button in the hub's top bar. It marks whichever game is in season. All seasonal games are hint-and-find: a hint pops up in the target language, students click the matching word among 50 themed shapes, one try each, 20 random hints, score at the end.
 
-| Game | File | Notes |
-|---|---|---|
-| Joyeux Noël ! (Noël et l'hiver) | `seasonal/noel.html` | Hint-and-find: 20 random hints from 50 words, one try each, score at the end. GitHub Pages only. |
+Shared files in `seasonal/`: `shapes.js` (shapes, themes, background effects), `game.js` (game logic), `game.css`. Each game page only holds its 50 words and hints.
+
+| Game | File |
+|---|---|
+| L'automne ! | `seasonal/automne.html` |
+| Joyeuse Halloween ! | `seasonal/halloween.html` |
+| Joyeux Noël ! | `seasonal/noel.html` |
+| Le printemps ! | `seasonal/printemps.html` |
+| Joyeuses Pâques ! | `seasonal/paques.html` |
+| Bon été ! | `seasonal/ete.html` |
+

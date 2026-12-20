@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Joyeuse Halloween ! · Jeux de saison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">Prépare-toi !</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>Joyeuse Halloween !</h1>
+    <h2>L'Halloween</h2>
+    <p><b>How to play:</b> a hint in French pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Commencer ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>C'est fini !</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Rejouer ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "fr", "locales": ["fr-ca", "fr-fr", "fr-be", "fr-ch"], "hintWord": "Indice", "doneLine": "Fin de la partie !", "perfect": "Parfait ! Aucune erreur.", "msgs": ["Continue à pratiquer !", "Bon travail !", "Très bien !", "Excellent !"], "theme": "halloween", "words": [{"word": "l'Halloween", "hint": "C'est le 31 octobre. On se déguise.", "en": "Halloween"}, {"word": "la citrouille", "hint": "Elle est grosse et orange. On lui fait un visage.", "en": "pumpkin"}, {"word": "la sorcière", "hint": "C'est une femme avec un chapeau noir. Elle vole sur un balai.", "en": "witch"}, {"word": "le balai", "hint": "On l'utilise pour nettoyer le plancher. La sorcière vole dessus !", "en": "broom"}, {"word": "le fantôme", "hint": "Il est blanc et transparent. Il dit « Bouh ! ».", "en": "ghost"}, {"word": "la chauve-souris", "hint": "C'est un animal noir qui vole la nuit. Elle dort la tête en bas.", "en": "bat"}, {"word": "l'araignée", "hint": "Elle a huit pattes. Elle fait des toiles.", "en": "spider"}, {"word": "la toile d'araignée", "hint": "L'araignée la fait avec des fils très fins.", "en": "spider web"}, {"word": "le squelette", "hint": "Ce sont tous les os du corps.", "en": "skeleton"}, {"word": "l'os", "hint": "Il est dur et blanc. Il est dans le corps. Le chien l'adore !", "en": "bone"}, {"word": "le crâne", "hint": "C'est la tête du squelette.", "en": "skull"}, {"word": "le vampire", "hint": "Il a de longues dents pointues. Il dort dans un cercueil.", "en": "vampire"}, {"word": "le monstre", "hint": "Il est laid et il fait très peur. Il vit sous le lit.", "en": "monster"}, {"word": "la momie", "hint": "Elle est enveloppée de bandes blanches. Elle vient d'Égypte.", "en": "mummy"}, {"word": "le zombie", "hint": "Il marche lentement, les bras devant lui. Il est mort, mais il bouge.", "en": "zombie"}, {"word": "le loup-garou", "hint": "C'est un homme, mais à la pleine lune, il devient un animal.", "en": "werewolf"}, {"word": "le chat noir", "hint": "C'est un animal de la couleur de la nuit. Il porte malheur !", "en": "black cat"}, {"word": "la pleine lune", "hint": "Elle est dans le ciel la nuit. Elle est ronde et très brillante.", "en": "full moon"}, {"word": "la nuit", "hint": "Il n'y a pas de soleil. Il fait noir et on voit les étoiles.", "en": "night"}, {"word": "le cimetière", "hint": "C'est un endroit avec beaucoup de tombes.", "en": "cemetery"}, {"word": "la tombe", "hint": "C'est l'endroit où on enterre une personne morte.", "en": "grave"}, {"word": "la maison hantée", "hint": "C'est une vieille maison avec des fantômes.", "en": "haunted house"}, {"word": "le château", "hint": "C'est un très grand bâtiment avec des tours. Dracula y habite.", "en": "castle"}, {"word": "le costume", "hint": "On le porte le 31 octobre pour devenir un personnage.", "en": "costume"}, {"word": "le masque", "hint": "On le met sur le visage pour le cacher.", "en": "mask"}, {"word": "les bonbons", "hint": "Les enfants en demandent de porte en porte.", "en": "candies"}, {"word": "le sac", "hint": "On l'utilise pour porter les bonbons.", "en": "bag"}, {"word": "Des bonbons ou un sort !", "hint": "Les enfants le disent à la porte le 31 octobre.", "en": "Trick or treat!"}, {"word": "la bougie", "hint": "On l'allume dans la citrouille.", "en": "candle"}, {"word": "la peur", "hint": "On la sent quand quelque chose nous fait sursauter. Ah !", "en": "fear"}, {"word": "effrayer", "hint": "C'est un verbe. Bouh ! On fait sursauter quelqu'un.", "en": "to scare"}, {"word": "crier", "hint": "C'est un verbe. On parle très, très fort : « Aaah ! »", "en": "to scream"}, {"word": "l'obscurité", "hint": "Il n'y a pas de lumière. On ne voit rien.", "en": "darkness"}, {"word": "le hibou", "hint": "C'est un oiseau de nuit. Il fait « hou, hou ».", "en": "owl"}, {"word": "le rat", "hint": "C'est un animal gris avec une longue queue. Il est plus gros qu'une souris.", "en": "rat"}, {"word": "le corbeau", "hint": "C'est un grand oiseau tout noir.", "en": "crow"}, {"word": "le chaudron", "hint": "C'est une grande marmite noire. La sorcière y cuisine.", "en": "cauldron"}, {"word": "la potion", "hint": "C'est une boisson magique de la sorcière.", "en": "potion"}, {"word": "la baguette magique", "hint": "C'est un petit bâton pour faire de la magie.", "en": "magic wand"}, {"word": "l'automne", "hint": "C'est la saison des feuilles qui tombent.", "en": "fall / autumn"}, {"word": "octobre", "hint": "C'est le dixième mois de l'année.", "en": "October"}, {"word": "la lampe de poche", "hint": "On l'utilise pour voir dans le noir. Elle marche avec des piles.", "en": "flashlight"}, {"word": "l'ombre", "hint": "Elle est noire. Elle me suit quand il y a du soleil.", "en": "shadow"}, {"word": "l'œil", "hint": "On l'utilise pour voir. On en a deux.", "en": "eye"}, {"word": "le cercueil", "hint": "C'est une boîte en bois pour une personne morte.", "en": "coffin"}, {"word": "la Toussaint", "hint": "C'est le 1er novembre. On se souvient des morts.", "en": "All Saints' Day"}, {"word": "la pomme au caramel", "hint": "C'est un fruit rouge couvert de sucre collant, sur un bâton.", "en": "candy apple"}, {"word": "l'épouvantail", "hint": "Il est fait de paille. Il fait peur aux oiseaux dans le champ.", "en": "scarecrow"}, {"word": "la cape", "hint": "Le vampire la porte sur le dos. Elle est longue et noire.", "en": "cape"}, {"word": "le chapeau pointu", "hint": "La sorcière le porte sur la tête.", "en": "pointy hat"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

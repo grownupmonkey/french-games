@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bon été ! · Jeux de saison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">Prépare-toi !</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>Bon été !</h1>
+    <h2>L'été</h2>
+    <p><b>How to play:</b> a hint in French pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Commencer ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>C'est fini !</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Rejouer ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "fr", "locales": ["fr-ca", "fr-fr", "fr-be", "fr-ch"], "hintWord": "Indice", "doneLine": "Fin de la partie !", "perfect": "Parfait ! Aucune erreur.", "msgs": ["Continue à pratiquer !", "Bon travail !", "Très bien !", "Excellent !"], "theme": "summer", "words": [{"word": "l'été", "hint": "C'est la saison la plus chaude de l'année.", "en": "summer"}, {"word": "la plage", "hint": "Il y a du sable, de l'eau et du soleil. On y nage.", "en": "beach"}, {"word": "la mer", "hint": "C'est de l'eau salée, très grande et bleue.", "en": "sea"}, {"word": "le sable", "hint": "Il est jaune et il est sur la plage. On fait des châteaux avec.", "en": "sand"}, {"word": "le château de sable", "hint": "On le fait sur la plage avec un seau et une pelle.", "en": "sandcastle"}, {"word": "la vague", "hint": "L'eau de la mer monte et descend et arrive sur la plage.", "en": "wave"}, {"word": "le maillot de bain", "hint": "On le porte pour nager.", "en": "swimsuit"}, {"word": "les lunettes de soleil", "hint": "On les porte sur les yeux quand il y a beaucoup de soleil.", "en": "sunglasses"}, {"word": "la crème solaire", "hint": "On la met sur la peau pour ne pas brûler.", "en": "sunscreen"}, {"word": "la serviette", "hint": "On l'utilise pour se sécher après la baignade.", "en": "towel"}, {"word": "le parasol", "hint": "C'est un grand parapluie pour la plage. Il nous donne de l'ombre.", "en": "beach umbrella"}, {"word": "la casquette", "hint": "On la porte sur la tête contre le soleil. Elle a une visière.", "en": "cap"}, {"word": "les sandales", "hint": "Ce sont des chaussures ouvertes pour l'été.", "en": "sandals"}, {"word": "la piscine", "hint": "C'est un endroit avec de l'eau pour nager, dans la cour ou à l'hôtel.", "en": "swimming pool"}, {"word": "nager", "hint": "C'est un verbe. On bouge dans l'eau avec les bras et les jambes.", "en": "to swim"}, {"word": "plonger", "hint": "C'est un verbe. On saute dans l'eau, la tête en premier.", "en": "to dive"}, {"word": "la crème glacée", "hint": "Elle est froide et sucrée. Il y en a au chocolat, à la vanille...", "en": "ice cream"}, {"word": "la sucette glacée", "hint": "C'est de la glace aux fruits sur un petit bâton.", "en": "popsicle"}, {"word": "la limonade", "hint": "C'est une boisson froide avec du citron, de l'eau et du sucre.", "en": "lemonade"}, {"word": "le melon d'eau", "hint": "C'est un gros fruit, vert dehors et rouge dedans.", "en": "watermelon"}, {"word": "la fraise", "hint": "C'est un petit fruit rouge avec des graines dehors.", "en": "strawberry"}, {"word": "l'ananas", "hint": "C'est un fruit tropical, jaune dedans, avec des feuilles en haut.", "en": "pineapple"}, {"word": "le barbecue", "hint": "On fait cuire la viande dehors, sur le feu.", "en": "barbecue"}, {"word": "le camp de vacances", "hint": "Beaucoup d'enfants y vont en juillet pour faire des activités dehors.", "en": "summer camp"}, {"word": "la tente", "hint": "C'est une maison en tissu. On dort dedans dans la forêt.", "en": "tent"}, {"word": "le feu de camp", "hint": "C'est un feu dehors. On y fait griller des guimauves.", "en": "campfire"}, {"word": "la guimauve", "hint": "Elle est blanche, molle et sucrée. On la fait griller sur le feu.", "en": "marshmallow"}, {"word": "le lac", "hint": "C'est de l'eau douce. Il est plus petit que la mer.", "en": "lake"}, {"word": "le canot", "hint": "C'est un petit bateau. On utilise une pagaie.", "en": "canoe"}, {"word": "le bateau", "hint": "Il va sur l'eau. Il peut être grand ou petit.", "en": "boat"}, {"word": "le poisson", "hint": "Il vit dans l'eau et il a des nageoires.", "en": "fish"}, {"word": "le coquillage", "hint": "On le trouve sur la plage. Un animal de la mer vivait dedans.", "en": "seashell"}, {"word": "le crabe", "hint": "C'est un animal de la mer. Il marche de côté et il a des pinces.", "en": "crab"}, {"word": "le requin", "hint": "C'est un gros poisson avec beaucoup de dents.", "en": "shark"}, {"word": "le dauphin", "hint": "C'est un animal de la mer très intelligent. Il saute et il joue.", "en": "dolphin"}, {"word": "la mouette", "hint": "C'est un oiseau blanc de la plage.", "en": "seagull"}, {"word": "la chaleur", "hint": "C'est le contraire du froid. En été, il y en a beaucoup.", "en": "heat"}, {"word": "la sueur", "hint": "C'est de l'eau qui sort de la peau quand on a chaud.", "en": "sweat"}, {"word": "les vacances", "hint": "Il n'y a pas d'école. On voyage et on se repose !", "en": "vacation"}, {"word": "voyager", "hint": "C'est un verbe. On va dans un autre pays ou une autre ville.", "en": "to travel"}, {"word": "l'avion", "hint": "Il vole dans le ciel avec beaucoup de passagers.", "en": "airplane"}, {"word": "la valise", "hint": "On y met les vêtements pour un voyage.", "en": "suitcase"}, {"word": "le passeport", "hint": "C'est un document pour voyager dans un autre pays.", "en": "passport"}, {"word": "les feux d'artifice", "hint": "Ils explosent dans le ciel la nuit, avec beaucoup de couleurs.", "en": "fireworks"}, {"word": "juillet", "hint": "C'est le septième mois de l'année.", "en": "July"}, {"word": "août", "hint": "C'est le huitième mois de l'année.", "en": "August"}, {"word": "le maringouin", "hint": "C'est un petit insecte. Il pique et ça gratte !", "en": "mosquito (Québec)"}, {"word": "le soleil", "hint": "C'est une grosse étoile chaude. Il nous donne de la lumière.", "en": "sun"}, {"word": "la fête du Canada", "hint": "C'est le 1er juillet. On porte du rouge et du blanc.", "en": "Canada Day"}, {"word": "le hamac", "hint": "C'est un lit en tissu entre deux arbres.", "en": "hammock"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>

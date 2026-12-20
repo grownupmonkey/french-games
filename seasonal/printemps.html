@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Le printemps ! · Jeux de saison</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="back" href="../seasonal.html">← Seasonal</a>
+  <div class="hint"><div class="card" id="hintCard" aria-live="polite"><div class="lbl" id="hintLbl"> </div><div class="txt" id="hintTxt">Prépare-toi !</div><button class="say" id="say" type="button" aria-label="Listen again" title="Listen again" hidden>🔊</button></div></div>
+  <div class="score"><span class="chip" id="qChip">0 / 20</span><span class="chip">★ <b id="ok">0</b></span></div>
+</header>
+
+<main id="board" aria-label="Words"></main>
+
+<div class="ov" id="start">
+  <div class="panel">
+    <div class="shapes" id="startShapes"></div>
+    <h1>Le printemps !</h1>
+    <h2>Le printemps</h2>
+    <p><b>How to play:</b> a hint in French pops up at the top of the screen. Find the word it describes and click it.</p>
+    <p>You get <b>one try</b> per hint. Right answers light up in colour. Wrong answers buzz and wiggle, and the right word glows so you can learn it.</p>
+    <p>20 hints, picked at random from 50 words. Every game is different.</p>
+    <button class="big" id="go" type="button">Commencer ▸</button>
+    <div class="opt"><label><input type="checkbox" id="voiceOn" checked> Read the hints aloud</label></div>
+  </div>
+</div>
+
+<div class="ov" id="end" hidden>
+  <div class="panel">
+    <h2>C'est fini !</h2>
+    <div class="res" id="res"></div>
+    <div class="stars" id="stars"></div>
+    <p id="msg"></p>
+    <div id="missWrap"></div>
+    <button class="big" id="again" type="button">Rejouer ↻</button>
+    <div><a class="sm" href="../seasonal.html">← Seasonal</a></div>
+  </div>
+</div>
+
+<script src="shapes.js"></script>
+<script>window.GAME = {"lang": "fr", "locales": ["fr-ca", "fr-fr", "fr-be", "fr-ch"], "hintWord": "Indice", "doneLine": "Fin de la partie !", "perfect": "Parfait ! Aucune erreur.", "msgs": ["Continue à pratiquer !", "Bon travail !", "Très bien !", "Excellent !"], "theme": "spring", "words": [{"word": "le printemps", "hint": "C'est la saison entre l'hiver et l'été.", "en": "spring"}, {"word": "la fleur", "hint": "Elle est jolie et elle sent bon. Les abeilles la visitent.", "en": "flower"}, {"word": "la pluie", "hint": "C'est de l'eau qui tombe des nuages.", "en": "rain"}, {"word": "le parapluie", "hint": "On l'ouvre quand il pleut pour ne pas être mouillé.", "en": "umbrella"}, {"word": "l'imperméable", "hint": "C'est un manteau spécial pour la pluie.", "en": "raincoat"}, {"word": "les bottes de pluie", "hint": "On les porte aux pieds pour sauter dans les flaques.", "en": "rain boots"}, {"word": "la flaque d'eau", "hint": "C'est un peu d'eau par terre après la pluie.", "en": "puddle"}, {"word": "le nuage", "hint": "Il est blanc ou gris et il est dans le ciel.", "en": "cloud"}, {"word": "l'arc-en-ciel", "hint": "Il a sept couleurs. Il apparaît quand le soleil sort après la pluie.", "en": "rainbow"}, {"word": "le soleil", "hint": "Il est jaune, grand et chaud. Il est dans le ciel le jour.", "en": "sun"}, {"word": "le vent", "hint": "On ne le voit pas, mais il fait bouger les feuilles.", "en": "wind"}, {"word": "le cerf-volant", "hint": "On le fait voler dans le ciel quand il y a du vent.", "en": "kite"}, {"word": "l'orage", "hint": "Il y a beaucoup de pluie, du tonnerre et des éclairs.", "en": "thunderstorm"}, {"word": "le tonnerre", "hint": "C'est le grand bruit pendant un orage : BOUM !", "en": "thunder"}, {"word": "l'éclair", "hint": "C'est une lumière très brillante dans le ciel pendant un orage.", "en": "lightning"}, {"word": "le jardin", "hint": "Il y a des fleurs et des plantes derrière la maison.", "en": "garden / yard"}, {"word": "la graine", "hint": "Elle est toute petite. On la met dans le sol et une plante pousse.", "en": "seed"}, {"word": "la plante", "hint": "Elle est verte. Elle a besoin d'eau et de soleil pour grandir.", "en": "plant"}, {"word": "la terre", "hint": "Elle est brune. Les plantes poussent dedans.", "en": "soil / earth"}, {"word": "l'arbre", "hint": "Il est grand et il a des feuilles et des branches.", "en": "tree"}, {"word": "la feuille", "hint": "Elle est verte et elle est sur l'arbre.", "en": "leaf"}, {"word": "la branche", "hint": "C'est la partie de l'arbre où sont les feuilles.", "en": "branch"}, {"word": "l'oiseau", "hint": "Il a des ailes et des plumes. Il chante dans l'arbre.", "en": "bird"}, {"word": "l'abeille", "hint": "C'est un insecte jaune et noir. Elle fait du miel.", "en": "bee"}, {"word": "le miel", "hint": "Il est sucré et doré. L'abeille le fabrique.", "en": "honey"}, {"word": "le papillon", "hint": "C'est un insecte avec des ailes de toutes les couleurs.", "en": "butterfly"}, {"word": "la chenille", "hint": "C'est un petit insecte long. Plus tard, elle devient un papillon.", "en": "caterpillar"}, {"word": "le ver de terre", "hint": "Il est long et mince, sans pattes. Il vit dans le sol.", "en": "earthworm"}, {"word": "la coccinelle", "hint": "C'est un insecte rouge avec des points noirs.", "en": "ladybug"}, {"word": "la grenouille", "hint": "Elle est verte. Elle saute et elle vit près de l'eau.", "en": "frog"}, {"word": "l'escargot", "hint": "Il est très lent. Il porte sa maison sur son dos.", "en": "snail"}, {"word": "la tulipe", "hint": "C'est une fleur en forme de coupe. Il y en a beaucoup à Ottawa en mai.", "en": "tulip"}, {"word": "la rose", "hint": "C'est une fleur rouge avec des épines.", "en": "rose"}, {"word": "la marguerite", "hint": "C'est une fleur blanche avec le centre jaune.", "en": "daisy"}, {"word": "le tournesol", "hint": "C'est une très grande fleur jaune. Elle regarde le soleil.", "en": "sunflower"}, {"word": "arroser", "hint": "C'est un verbe. On donne de l'eau aux plantes.", "en": "to water"}, {"word": "planter", "hint": "C'est un verbe. On met une graine dans le sol.", "en": "to plant"}, {"word": "pousser", "hint": "C'est un verbe. Les plantes deviennent plus grandes.", "en": "to grow"}, {"word": "fleurir", "hint": "C'est un verbe. Les fleurs s'ouvrent.", "en": "to bloom"}, {"word": "pleuvoir", "hint": "C'est un verbe. De l'eau tombe du ciel.", "en": "to rain"}, {"word": "l'arrosoir", "hint": "On l'utilise pour donner de l'eau aux plantes.", "en": "watering can"}, {"word": "la pelle", "hint": "On l'utilise pour faire un trou dans le sol.", "en": "shovel"}, {"word": "le vélo", "hint": "Il a deux roues et des pédales.", "en": "bicycle"}, {"word": "le parc", "hint": "C'est un endroit avec des arbres, du gazon et des jeux pour enfants.", "en": "park"}, {"word": "le pique-nique", "hint": "On mange dehors, dans le parc, sur une couverture.", "en": "picnic"}, {"word": "mars", "hint": "C'est le troisième mois de l'année. Le printemps commence ce mois-là.", "en": "March"}, {"word": "avril", "hint": "C'est le quatrième mois de l'année. Le premier jour, on fait des blagues !", "en": "April"}, {"word": "mai", "hint": "C'est le cinquième mois de l'année.", "en": "May"}, {"word": "la fête des Mères", "hint": "C'est un jour spécial pour maman. En mai, on lui donne des fleurs.", "en": "Mother's Day"}, {"word": "le grand ménage", "hint": "On nettoie toute la maison après l'hiver.", "en": "spring cleaning"}]};</script>
+<script src="game.js"></script>
+</body>
+</html>
