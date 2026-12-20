@@ -52,7 +52,9 @@ header{position:relative;z-index:30;display:flex;align-items:center;justify-cont
 .pill{background:rgba(20,28,48,.35);color:var(--cream);border:2px solid rgba(251,243,228,.7);border-radius:999px;padding:7px 18px;font-weight:700;font-size:16px;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease)}
 .pill:hover{background:var(--cream);color:var(--navy);transform:translateY(-2px)}
 .hslot{min-width:120px;display:flex}
-.hslot.r{justify-content:flex-end}
+.hslot.r{justify-content:flex-end;gap:8px}
+.pill.seasonal{text-decoration:none;display:inline-flex;align-items:center;white-space:nowrap}
+@media (max-width:760px){.pill.seasonal{padding:6px 11px}.pill.seasonal span{display:none}}
 .tokens{display:flex;align-items:center;gap:8px;font-family:'Baloo 2',sans-serif;font-weight:800;font-size:20px;padding:4px 16px 4px 6px}
 .coin{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff4c2,#F2C14E 55%,#c9981f);border:3px solid var(--ink);display:grid;place-items:center;color:var(--ink);font-size:16px;box-shadow:inset -3px -3px 0 rgba(0,0,0,.15)}
 .tokens.bump .coin{animation:bump .6s var(--ease)}
@@ -295,7 +297,7 @@ header{position:relative;z-index:30;display:flex;align-items:center;justify-cont
 <header>
   <div class="hslot"><button class="pill" id="back" hidden>← Retour</button></div>
   <h1 class="logo">Le grand <span>voyage</span></h1>
-  <div class="hslot r"><button class="pill tokens" id="tokens" aria-label="Jetons : ouvrir la boîte mystère"><span class="coin">★</span><span id="tokN">0</span></button></div>
+  <div class="hslot r"><a class="pill seasonal" href="seasonal.html" aria-label="Seasonal">❄<span> Seasonal</span></a><button class="pill tokens" id="tokens" aria-label="Jetons : ouvrir la boîte mystère"><span class="coin">★</span><span id="tokN">0</span></button></div>
 </header>
 
 <div class="titles">

@@ -51,3 +51,11 @@ Les élèves créent leur voyageur (prénom, genre, teint) dans `voyage.html`. L
 ## Crédits (30-3Y)
 
 Art pixel : « Modern Interiors » de LimeZu (https://limezu.itch.io/moderninteriors), licence achetée ; les fichiers de l'ensemble ne sont pas dans ce dépôt, seulement les pages de jeu construites. Personnages : Character Generator (0a3r). Police : Jersey 15 (SIL OFL).
+
+## Seasonal
+
+`seasonal.html` is the Seasonal page, linked from the ❄ Seasonal button in the hub's top bar. Seasonal games live in `seasonal/`.
+
+| Game | File | Notes |
+|---|---|---|
+| Joyeux Noël ! (Noël et l'hiver) | `seasonal/noel.html` | Hint-and-find: 20 random hints from 50 words, one try each, score at the end. GitHub Pages only. |
